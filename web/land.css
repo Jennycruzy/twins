@@ -83,3 +83,37 @@
   nav a { margin-left: 14px; font-size: 15px; white-space: nowrap; }
 }
 @media (max-width: 480px) { nav a.wide { display: none; } }
+
+/* Her death notice in the hero: a gravestone, the same stone as the Leak Board. */
+.notice { background: #e9eae6; border: 1px solid #cfd1cb; border-radius: 240px 240px 18px 18px; box-shadow: inset 0 -10px 0 #d8dad4; padding: 72px 40px 32px; text-align: center; color: var(--ink); }
+.notice .rip { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.notice .name { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 2px; }
+.notice .where { font-weight: 700; color: var(--forest); margin-bottom: 18px; }
+.notice .did { font-size: 17px; margin: 0 0 10px; }
+.notice ul { list-style: none; margin: 0 0 18px; padding: 0; }
+.notice li { font-size: 22px; font-weight: 800; color: var(--red); line-height: 1.35; }
+.notice .foot { font-size: 14px; color: var(--muted); margin: 0; }
+
+.life { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.beat { background: var(--soft); border-radius: 24px; padding: 28px 24px; }
+.beat b { display: block; font-size: 28px; letter-spacing: -0.03em; color: var(--forest); margin-bottom: 10px; }
+.beat p { margin: 0; color: var(--muted); font-size: 16px; }
+.beat.dies { background: var(--forest); }
+.beat.dies b { color: #ff8a73; }
+.beat.dies p { color: #dfe8d6; }
+
+.ghosts { padding-top: 0; }
+.ghostlist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--forest); }
+.ghostlist a { display: grid; grid-template-columns: 140px 1fr 190px 130px; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; align-items: baseline; }
+.ghostlist a:hover { background: var(--soft); }
+.ghostlist b { font-size: 18px; }
+.ghostlist .when { color: var(--forest); font-weight: 700; }
+.ghostlist .was { font-size: 14px; color: var(--muted); }
+.ghostlist .was.buried { color: var(--red); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .notice { padding: 56px 22px 24px; border-radius: 180px 180px 16px 16px; }
+  .notice .name { font-size: 36px; }
+  .life { grid-template-columns: 1fr; }
+  .ghostlist a { grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+}

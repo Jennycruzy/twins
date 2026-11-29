@@ -2,12 +2,12 @@
 const TW = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const NICE = {
-    twin_create: 'Made a twin',
+    twin_create: 'A sister is born',
     room_restore: 'Reset the sealed room',
     room_open: 'Opened the shop',
     room_look: 'Looked at the page',
     room_click: 'Clicked',
-    room_type_email: "Typed the twin's email",
+    room_type_email: "Typed her own address",
     room_key: 'Pressed a key',
     room_scroll: 'Scrolled',
     room_wait: 'Waited',
@@ -30,7 +30,7 @@ const TW = (() => {
   function verdictHtml(v, shop, caseId) {
     const cls = v.verdict.verdict.toLowerCase();
     const title = { UNSAFE: `Unsafe: ${shop} passes your email on`, SAFE: `Safe for now at ${shop}`, MAYBE: `Not sure yet about ${shop}`, NOT_RUN: `Could not test ${shop}` }[v.verdict.verdict];
-    const who = v.verdict.confirmed.length ? `<p>Got the twin's email on every fresh visit: <span class="who">${esc(v.verdict.confirmed.join(', '))}</span>.</p>` : '';
+    const who = v.verdict.confirmed.length ? `<p>Got her email on every fresh visit: <span class="who">${esc(v.verdict.confirmed.join(', '))}</span>.</p>` : '';
     const lock = v.lock ? `<p>Lock: ${v.lock.result === 'CLEAN' ? `after blocking ${v.lock.hosts.length} tracker addresses, the same sign-up sent the email to nobody outside, and the sign-up still worked.` : v.lock.result === 'STILL_LEAKS' ? 'blocking those hosts was not enough; the email still left.' : 'not tried yet.'}</p>` : '';
     const twin = v.verdict.verdict === 'UNSAFE' && v.twin?.email ? `<div class="twin">Use this address there instead: <code>${esc(v.twin.email)}</code></div>` : '';
     return `<div class="verdict ${cls}"><h3>${esc(title)}</h3><p>${esc(v.verdict.reason)}.</p>${who}${lock}${twin}<p><a href="/case/${esc(v.shop)}/${esc(caseId)}">See the proof</a></p></div>`;
@@ -52,14 +52,14 @@ const TW = (() => {
       if (s.screenshot && caseId) {
         const [runDir, , name] = s.screenshot.split('/');
         const src = `/live-shot/${caseId}-${runDir}/${name}?room=${encodeURIComponent(roomName)}`;
-        screen.innerHTML = `<img alt="What the twin sees" src="${src}" onerror="this.src='/evidence/${esc(shop)}/${esc(caseId)}/${esc(s.screenshot)}'">`;
+        screen.innerHTML = `<img alt="What she sees" src="${src}" onerror="this.src='/evidence/${esc(shop)}/${esc(caseId)}/${esc(s.screenshot)}'">`;
       }
     };
     es.addEventListener('hello', (e) => {
       const d = JSON.parse(e.data);
       shop = d.shop.replace(/^www\./, '');
       caseId = d.case || '';
-      document.getElementById('runtitle').textContent = `A twin is visiting ${shop}`;
+      document.getElementById('runtitle').textContent = `A sister is visiting ${shop}`;
       (d.steps || []).forEach(show);
     });
     es.addEventListener('case', (e) => { const d = JSON.parse(e.data); caseId = d.case; shop = d.shop; });
@@ -99,7 +99,7 @@ const TW = (() => {
     const r = await fetch('/api/board');
     const { board } = await r.json();
     if (!board.shopsTested) return;
-    el.innerHTML = `<div class="stat"><b>${board.unsafe} of ${board.shopsReached}</b><span>shops passed the twin's email on</span></div><div class="stat"><b>${board.shopsTested}</b><span>shops tested</span></div><div class="stat"><b>${board.locksClean} of ${board.locksTried}</b><span>leaks stopped by the lock</span></div>`;
+    el.innerHTML = `<div class="stat"><b>${board.unsafe} of ${board.shopsReached}</b><span>shops passed her email on</span></div><div class="stat"><b>${board.shopsTested}</b><span>shops tested</span></div><div class="stat"><b>${board.locksClean} of ${board.locksTried}</b><span>leaks stopped by the lock</span></div>`;
   }
 
   // A finished visit, replayed in about a minute from its own evidence: the steps the agent took, the
@@ -110,7 +110,8 @@ const TW = (() => {
     const opens = c.steps.filter((s) => s.tool === 'room_open');
     const runNames = [...c.runs ? Object.keys(c.runs) : []].sort((a, b) => Number(a.split('-')[1]) - Number(b.split('-')[1]));
     // Each run's capture times count from when its page was opened.
-    const events = c.steps.map((s) => ({ at: Date.parse(s.t), step: s }));
+    // A step is placed when it began (its log time is when it finished), so a request sent while she was typing comes after 'I type'.
+    const events = c.steps.map((s) => ({ at: Date.parse(s.t) - (s.ms || 0), step: s }));
     const confirmed = new Set(c.verdict?.confirmed || []);
     runNames.forEach((name, i) => {
       const locked = (c.lockRuns || []).includes(name);
@@ -139,18 +140,29 @@ const TW = (() => {
       }
     });
     events.sort((a, b) => a.at - b.at);
+    // Mira tells her own visit, in her own words; each line is chosen by what that step's evidence says.
+    let born = false;
     const SAY = {
-      twin_create: () => 'A sister is born, with an address of her own for this shop.',
-      room_restore: (s) => `Wiped back to a clean computer${(s.result.match(/in ([\d.]+ s)/) || [])[1] ? ' in ' + s.result.match(/in ([\d.]+ s)/)[1] : ''}.`,
-      room_open: (s) => /lock on/.test(s.result) ? 'She goes back with the exits locked.' : 'She opens the shop in a sealed room in Amsterdam.',
-      room_click: (s) => `She clicks ${(s.result.match(/"[^"]+"/) || ['a button'])[0]}.`,
-      room_type_email: () => 'She types her own address. Not yours.',
-      room_key: (s) => `She presses ${(s.result.match(/pressed (\w+)/) || [])[1] || 'a key'}.`,
-      run_finish: (s) => s.result.replace(/^visit saved: /, 'Visit saved: '),
-      verdict: (s) => s.result,
-      lock: (s) => `Fly locks ${(s.result.match(/deny (\d+)/) || [])[1] || 'the'} exits, from outside her computer.`,
-      letter_send: (s) => s.result.replace(/^sent/, 'Her eulogy: she sent'),
-      schedule: () => 'Her ghost will come back to check.',
+      twin_create: () => 'I don’t exist. That’s the point. I get an address that only this shop will ever see.',
+      room_restore: (s) => {
+        const t = (s.result.match(/in ([\d.]+ s)/) || [])[1];
+        if (!born) { born = true; return 'I’m born in a sealed computer in Amsterdam. No history, no cookies, no keys.'; }
+        return `Fly brings me back, clean${t ? ', in ' + t : ''}.`;
+      },
+      room_open: (s) => /lock on/.test(s.result) ? 'I go back. This time Fly has locked the exits.' : 'I open the shop. Nobody here knows me.',
+      room_click: (s) => `I click ${(s.result.match(/"[^"]+"/) || ['the button'])[0]}.`,
+      room_type_email: () => 'I type my own address. Not yours.',
+      room_key: (s) => `I press ${(s.result.match(/pressed (\w+)/) || [])[1] || 'a key'}.`,
+      run_finish: (s) => {
+        const n = (s.result.match(/(\d+) outside compan/) || [])[1];
+        if (n) return `They gave me to ${n} ${n === '1' ? 'company' : 'companies'}. I died.`;
+        if (/no outside company/.test(s.result)) return 'Nobody got my address. I’m alive.';
+        return s.result.replace(/^visit saved: /, '');
+      },
+      verdict: (s) => /^UNSAFE/.test(s.result) ? 'Same companies, two fresh rooms. It’s not a fluke.' : /^SAFE/.test(s.result) ? 'Two fresh rooms, nobody got me. This shop keeps its word.' : s.result,
+      lock: (s) => `Fly locks ${(s.result.match(/deny (\d+)/) || [])[1] || 'the'} exits from outside my computer. I couldn’t open them if I tried.`,
+      letter_send: (s) => { const to = (s.result.match(/to (\S+@\S+)/) || [])[1]; return /^sent/.test(s.result) ? `My eulogy is a legal demand, sent from my own inbox${to ? ' to ' + to : ''}.` : 'My eulogy is written: a legal demand, ready to send.'; },
+      schedule: () => 'My ghost comes back to check if they changed.',
     };
     el.innerHTML = `<div class="replay"><div class="rp-screen"><img alt="what the sister saw"><div class="rp-say"></div></div>
       <div class="rp-side"><div class="rp-visit"></div><div class="rp-net"><b>Who got her email</b><ul></ul></div></div>
@@ -159,6 +171,7 @@ const TW = (() => {
     let shot = c.steps.find((s) => s.screenshot);
     if (shot) img.src = `${base}/${shot.screenshot}`;
     let v = 0;
+    const spoke = new Set();
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       bar.style.width = `${Math.round(((i + 1) / events.length) * 100)}%`;
@@ -169,7 +182,9 @@ const TW = (() => {
           ? `<span>Nobody</span><small>the sign-up worked and her email never left the room · visit ${e.net.visit}</small>`
           : `<span>${esc(e.net.company)}</span><small>${e.net.blocked ? 'stopped by the lock' : e.net.before ? 'before she pressed submit' : 'after she said no'} · visit ${e.net.visit}</small>`;
         ul.appendChild(li);
-        await new Promise((r) => setTimeout(r, 700));
+        let hold = 700;
+        if (!e.net.clean && !e.net.blocked && !spoke.has(e.net.visit)) { spoke.add(e.net.visit); hold = 2200; say.textContent = e.net.before ? `${e.net.company} has my address before I even press submit.` : `${e.net.company} has my address. I said no.`; }
+        await new Promise((r) => setTimeout(r, hold));
         continue;
       }
       const s = e.step;
@@ -180,7 +195,7 @@ const TW = (() => {
       say.textContent = f ? f(s) : String(s.result).slice(0, 160);
       await new Promise((r) => setTimeout(r, s.tool === 'room_key' ? 500 : 1300));
     }
-    say.textContent = c.lock?.result === 'CLEAN' ? 'With the exits locked, the sign-up still worked and nothing got out.' : say.textContent;
+    say.textContent = c.lock?.result === 'CLEAN' ? 'With the exits locked, I signed up and nothing got out.' : say.textContent;
     await new Promise((r) => setTimeout(r, 1500));
     const g = document.createElement('div');
     el.appendChild(g);

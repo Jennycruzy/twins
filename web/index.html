@@ -12,11 +12,11 @@
 
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Her browser said “do not sell or share”. Allbirds gave her email to Meta anyway.</h1>
-    <p class="lede">TWINS sends a sister who does not exist to a shop before you do. She refuses cookies, signs up with her own address, and a recorder she cannot touch writes down every company her email reaches. Your real address never goes near the shop.</p>
-    <div class="cta"><button class="btn go" id="watchbtn">Watch her last visit · 1 min</button><a class="btn ghost" href="/room">Send a sister to a shop</a></div>
+    <h1>Mira dies so your email doesn’t.</h1>
+    <p class="lede">Mira is a woman who does not exist. Before you sign up anywhere, one of her sisters goes first, in a sealed computer on Fly. If the shop hands her email to Meta after she said no, she dies. She gets a gravestone that names who did it, and her eulogy is a legal demand. Fly brings her back clean in seconds, and her ghost goes back to check.</p>
+    <div class="cta"><button class="btn go" id="watchbtn">Watch her die · 1 min</button><a class="btn ghost" href="/room">Send a sister to a shop</a></div>
   </div>
-  <div class="catch" id="catch" hidden></div>
+  <div class="notice" id="catch" hidden></div>
 </div></section>
 
 <section class="sec" id="rpsec" hidden style="padding-top:0"><div class="wrap"><div id="rp"></div></div></section>
@@ -30,14 +30,22 @@
 <section class="numbers"><div class="wrap" id="nums"></div></section>
 
 <section class="sec"><div class="wrap">
-  <h2>A sister for every shop</h2>
-  <p class="intro">Mira does not exist. Each shop meets a different sister, with an address that belongs to that shop alone. The agent runs every step itself and writes down why.</p>
-  <div class="steps4">
-    <div class="step"><h3>She is born clean</h3><p>A fresh Fly Sprite in Amsterdam, wiped back to the same clean checkpoint before every visit. The shop sees an EU visitor with no history.</p></div>
-    <div class="step"><h3>She says no</h3><p>She clicks “Reject all”, or sends Global Privacy Control, then signs up to the newsletter like a careful person would.</p></div>
-    <div class="step"><h3>The network can’t lie</h3><p>Every request that carries her address is recorded, plain or hashed, before and after submit. A company counts only if it shows up on two fresh visits.</p></div>
-    <div class="step"><h3>She fights back</h3><p>The exits are locked from outside her computer. A legal demand goes from her own inbox, quoting the shop’s own policy. Her ghost goes back later to check.</p></div>
+  <h2>Her life, every visit</h2>
+  <p class="intro">Every part of her story is a real part of the machine. Nothing here is acted.</p>
+  <div class="life">
+    <div class="beat"><b>Born</b><p>A fresh Fly Sprite in Amsterdam, restored to the same clean checkpoint. No history, no cookies, no keys.</p></div>
+    <div class="beat"><b>Says no</b><p>She clicks “Reject all”, or her browser sends Global Privacy Control. Then she signs up like a careful person would.</p></div>
+    <div class="beat dies"><b>Dies</b><p>A recorder she cannot touch logs every request carrying her address, plain or hashed. The same company in two fresh rooms, and she is dead.</p></div>
+    <div class="beat"><b>Funeral</b><p>A gravestone names who got her, next to the shop’s own privacy-policy sentence. Her eulogy is a legal demand, sent from her own inbox.</p></div>
+    <div class="beat"><b>Reborn</b><p>Fly locks the exits from outside her computer and restores her clean. She signs up again, and nothing gets out.</p></div>
+    <div class="beat"><b>Haunts</b><p>The agent sends her ghost back later to check. You use her address at that shop instead of yours: receipts reach you, marketing stays with her.</p></div>
   </div>
+</div></section>
+
+<section class="sec ghosts"><div class="wrap">
+  <h2>Ghosts walking</h2>
+  <p class="intro">Each sister the agent has scheduled to go back, and when. The agent set these dates itself.</p>
+  <ul class="ghostlist" id="ghosts"></ul>
 </div></section>
 
 <section class="sec fly"><div class="wrap">
@@ -74,11 +82,14 @@ cd twins && npm ci && npx twins verify</pre>
   const [{ board }, fam] = await Promise.all([fetch('/api/board').then(r => r.json()), fetch('/api/family').then(r => r.json())]);
   const T = fam.totals;
   document.getElementById('nums').innerHTML = [
-    [`${board.unsafe} of ${board.shopsReached}`, 'shops passed a sister’s email on after she said no'],
-    [`${board.locksClean} of ${board.locksTried}`, 'of those leaks stopped by the lock'],
-    [`${T.deaths}`, 'times Mira has died and been reborn clean'],
-    [`${T.letters}`, `legal demand${T.letters === 1 ? '' : 's'} sent from a woman who does not exist`],
+    [`${T.deaths}`, 'times Mira has died, and been reborn clean'],
+    [`${board.unsafe} of ${board.shopsReached}`, 'shops killed her after she said no'],
+    [`${board.locksClean} of ${board.locksTried}`, 'of those deaths stopped next time by the lock'],
+    [`${T.letters}`, `legal demand${T.letters === 1 ? '' : 's'} from a woman who does not exist`],
   ].map(([b, s]) => `<div class="num"><b>${e(b)}</b><span>${e(s)}</span></div>`).join('');
+  const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  document.getElementById('ghosts').innerHTML = fam.sisters.filter(m => m.ghost?.due).sort((a, b) => a.ghost.due.localeCompare(b.ghost.due)).map(m =>
+    `<li><a href="/case/${e(m.shop)}/${e(m.case)}"><b>${e(m.name)} #${m.n}</b><span>${e(m.shop)}</span><span class="when">returns ${e(day(m.ghost.due))}</span><span class="was ${m.state}">${m.state === 'buried' ? 'died there' : m.state === 'living' ? 'lived' : 'was turned away'}</span></a></li>`).join('');
 
   // The headline case: the latest Allbirds visit made with Global Privacy Control, else the latest leak.
   const rows = board.rows.filter(r => r.verdict === 'UNSAFE');
@@ -93,10 +104,12 @@ cd twins && npm ci && npx twins verify</pre>
   });
   const sister = fam.sisters.find(m => m.case === row.case);
   const box = document.getElementById('catch');
-  box.innerHTML = `<div class="meta"><span>${e(row.shop)} · visitor ${e(row.visitor)}</span><span>${e(row.finishedAt.slice(0, 16).replace('T', ' '))} UTC</span></div>
-    <p class="did">${sister ? `${e(sister.name)} #${sister.n}` : 'The sister'} ${/GPC/.test(row.consent) ? 'sent <b>Global Privacy Control</b> and clicked <b>' + e((row.consent.match(/"([^"]+)"/) || [])[1] || 'Decline') + '</b>' : e(row.consent)}. Her email went to:</p>
-    <ul>${row.confirmed.map(x => `<li><b>${e(x)}</b><span>on 2 of 2 fresh visits</span></li>`).join('')}</ul>
-    <p class="foot">${before.length ? `Before she pressed submit, it had already gone to ${e(before.join(', '))}. ` : ''}<a href="/case/${e(row.shop)}/${e(row.case)}">See every request</a></p>`;
+  const clicked = (row.consent.match(/"([^"]+)"/) || [])[1] || 'Decline';
+  box.innerHTML = `<div class="rip">Here lies</div><div class="name">${sister ? `${e(sister.name)} #${sister.n}` : 'Her sister'}</div>
+    <div class="where">died at ${e(row.shop)} · ${e(day(row.finishedAt))}</div>
+    <p class="did">${/GPC/.test(row.consent) ? `Her browser said “do not sell or share”. She clicked “${e(clicked)}”.` : e(row.consent) + '.'} ${e(row.shop)} gave her to</p>
+    <ul>${row.confirmed.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+    <p class="foot">${before.length ? `Before she pressed submit, she was already at ${e(before.join(', '))}. ` : ''}2 of 2 fresh visits. <a href="/case/${e(row.shop)}/${e(row.case)}">Every request</a></p>`;
   box.hidden = false;
   document.getElementById('watchbtn').onclick = (ev) => {
     ev.target.disabled = true;
@@ -108,7 +121,7 @@ cd twins && npm ci && npx twins verify</pre>
 
   const gpc = sister?.ownWords?.quotes?.find(q => q.about === 'gpc') || sister?.ownWords?.quotes?.[0];
   if (gpc) {
-    document.getElementById('pwho').innerHTML = `From ${e(row.shop)}’s own privacy policy (<a href="${e(gpc.url)}">read it</a>):`;
+    document.getElementById('pwho').innerHTML = `Why she died at ${e(row.shop)}. Their own privacy policy (<a href="${e(gpc.url)}">read it</a>):`;
     document.getElementById('pquote').textContent = `“${gpc.text}”`;
     document.getElementById('pthen').innerHTML = `Her browser sent that signal. She clicked “${e((row.consent.match(/"([^"]+)"/) || [])[1] || 'Decline')}”. ${e(row.shop)} gave her email to ${e(row.confirmed.join(', '))} on 2 of 2 fresh visits. <a href="/case/${e(row.shop)}/${e(row.case)}">The proof</a>`;
     document.getElementById('promise').hidden = false;
