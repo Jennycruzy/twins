@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "awaytravel.com",
+ "url": "https://www.awaytravel.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "",
+ "bannerText": "",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4959,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 5.0 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": false,
+ "submitted": false,
+ "startedAt": "2026-11-29T05:32:15.060Z",
+ "twinEmailSha256": "c3cc54c56ccc322c62e07b7c957ee67f8a41329f2cdbb8779b69daa78f058506",
+ "chainHead": ""
+}

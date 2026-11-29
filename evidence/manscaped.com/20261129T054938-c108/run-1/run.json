@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "manscaped.com",
+ "url": "https://www.manscaped.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Reject Non-Essential",
+ "bannerText": "Your Privacy Choices Welcome to Manscaped! We’re glad you’re here and want you to know that we respect your privacy and your right to control how we collect, use, and share your personal data. Please read our Privacy Policy to learn about our privacy practices. Customize Settings Reject Non-Essential Accept All",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4222,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.2 s (room ready 1.0 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T05:51:05.343Z",
+ "twinEmailSha256": "23b632586d999cd4322a388a5b72ce2e64e5a0319cb3900849c4b7cb204cc7bd",
+ "chainHead": "7a04a2ad0502e71217a55e4bdae95a1782d285d8b1709943e649ad12b40b7aca"
+}

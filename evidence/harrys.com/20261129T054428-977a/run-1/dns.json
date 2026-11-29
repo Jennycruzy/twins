@@ -1,0 +1,11 @@
+{
+ "checkout-de.harrys.com": [
+  "checkout-de.harrys.com",
+  "shops.myshopify.com"
+ ],
+ "monorail-edge.shopifysvc.com": [
+  "monorail-edge.shopifysvc.com",
+  "monorail-edge.tm.shopifysvc.com",
+  "apps.cloudflare-edge.edge.shopifynetwork.com"
+ ]
+}

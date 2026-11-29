@@ -1,0 +1,58 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.parachutehome.com"
+ },
+ {
+  "name": "_shopify_essential",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "_shopify_analytics",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "_shopify_marketing",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "localization",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "ig-location",
+  "domain": "parachutehome.com"
+ },
+ {
+  "name": "ig-id",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "ig-fv",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "ig-pv",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "ig-vars",
+  "domain": ".parachutehome.com"
+ },
+ {
+  "name": "cart",
+  "domain": "parachutehome.com"
+ }
+]

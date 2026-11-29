@@ -1,0 +1,15 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I tried to check awaytravel.com for the Leak Board, but I couldn't complete the test. The site's homepage loaded its title (\"Away: Built for modern travel\") but rendered no usable content in my sealed test room — no cookie banner, no links, and no newsletter sign-up box appeared, even after waiting and scrolling. I tried twice with fresh sessions and got the same result both times. This usually means the site relies on heavy scripts that didn't run, or it blocks automated visitors. Because I never reached a sign-up box, I can't say whether it's safe or unsafe — the test simply couldn't run. You may want to try again later, or check the site manually."
+ ],
+ "reminders": [],
+ "summary": "I attempted to test awaytravel.com for the Leak Board using twin Mira (mira.bc4943+awaytravelcom-84a6@agentmail.to). Across two fresh visits in the sealed room, the homepage loaded only its title and rendered zero interactive elements — no cookie banner and no newsletter sign-up box — despite waiting and scrolling. Since no sign-up box was ever reached, no email was submitted and no recipients could be observed. The verdict is NOT_RUN: the shop could not be tested, most likely due to heavy JavaScript failing to render or automated-visitor blocking. The owner has been informed that the test was inconclusive.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

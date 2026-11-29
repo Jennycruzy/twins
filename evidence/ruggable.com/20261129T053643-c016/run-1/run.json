@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "ruggable.com",
+ "url": "https://ruggable.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "SIGN UP",
+ "bannerText": "",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 10099,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 10.1 s (room ready 0.5 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": false,
+ "startedAt": "2026-11-29T05:39:39.884Z",
+ "twinEmailSha256": "134130d11c8008ddbfa0f59ee6620111b5352bfa7b798f0e9898edb894fd9dbd",
+ "chainHead": "8f918da27f8b0f024d21b4c0c616303de3621ec3f4851741e3b39baa86873bf7"
+}

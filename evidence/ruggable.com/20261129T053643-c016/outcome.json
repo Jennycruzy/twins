@@ -1,0 +1,29 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [],
+  "policyUrl": "https://ruggable.com/policies/privacy-policy",
+  "pages": 11
+ },
+ "policyLines": {
+  "Pinterest": "Your privacy policy says: \"…account name and password, photo, and video. You Other Parties: Shopify, Klaviyo, Google Analytics, Google Adwords, Yotpo, and via Google Tag Manager: Meta, Pinterest, AspireIQ, Google Adwords, Reddit, TikTok, Blotout, Applovin, The Trade Desk, Amplitude Customer records identified by state law (including the California Customer Records statute (Cal. Civ. Code § 1798.80€))…\" (https://ruggable.com/pages/privacy-policy).",
+  "identity graph data": "Your privacy policy (https://ruggable.com/policies/privacy-policy) does not name identity graph data (checked: identity graph data; 11 pages).",
+  "contact email privacy": "Your privacy policy (https://ruggable.com/policies/privacy-policy) does not name contact email privacy (checked: contact email privacy; 11 pages)."
+ },
+ "letters": [],
+ "said": [
+  "Ruggable.com is NOT safe to sign up to. I sent a stand-in (twin) with its own inbox and refused nothing because no cookie banner ever appeared. The moment the twin's email went into the sign-up box, the shop sent it (scrambled/hashed) to outside companies with no consent asked or given. On two fresh visits this repeated: an identity-graph company (p3.identitygraphdata.com) and Pinterest (ct.pinterest.com) both got it. AppLovin got it once. Notably, the identity-graph company is not even named in Ruggable's own privacy policy. I have locked those hosts so they are now blocked, and I proved the block works (no one got the email on a locked visit). I could not send an erasure demand because Ruggable lists no privacy or contact email on its policy/contact pages. The twin's address was mira.bc4943+ruggablecom-7de2@agentmail.to. My advice: do not sign up with your real email here."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test ruggable.com in 30 days to check whether the email leak to the identity-graph domain and Pinterest still happens and whether a consent banner has been added."
+  }
+ ],
+ "summary": "Ruggable.com is UNSAFE to sign up to. I sent a twin (Mira, mira.bc4943+ruggablecom-7de2@agentmail.to) into a sealed room. No cookie/consent banner ever appeared, so there was nothing to refuse. As soon as the twin's email was typed into the newsletter sign-up box, the shop leaked it (sha256-hashed) to outside companies with no consent asked or given. On two fresh visits this repeated: an identity-graph domain (p3.identitygraphdata.com) and Pinterest (ct.pinterest.com) both received it; AppLovin received it once. The identity-graph recipient is not even named in Ruggable's own privacy policy. The verdict was UNSAFE. I locked the confirmed hosts and proved the lock works — on a locked visit no outside company got the email. I could not send an erasure demand because Ruggable lists no privacy or contact email on its policy/contact pages. I told the owner and scheduled a re-test in 30 days. Advice: do not sign up with a real email address on ruggable.com.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

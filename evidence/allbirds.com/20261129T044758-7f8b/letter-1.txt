@@ -1,0 +1,20 @@
+To: help@allbirds.com
+Subject: Erasure request for mira.bc4943+allbirdscom-ffa6@agentmail.to
+
+To the privacy team at allbirds.com,
+
+I signed up to your newsletter at https://www.allbirds.com/ with the address mira.bc4943+allbirdscom-ffa6@agentmail.to on 2026-11-29 04:49 UTC, from NL (EU). Before typing it I clicked "Decline" on your cookie banner ("CloseTerms of serviceLast Updated: August 6, 2026Welcome to Allbirds, operated by AB Dnam, LLC, doing business as Allbir…").
+
+Your site then sent this address (sha256) to: Meta (Facebook) (www.facebook.com); Pinterest (ct.pinterest.com); TikTok (analytics-ipv6.tiktokw.us, analytics.tiktok.com).
+Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name Meta.
+Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name Pinterest.
+Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name TikTok.
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/allbirds.com/20261129T044758-7f8b
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+allbirdscom-ffa6@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Eli

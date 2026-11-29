@@ -1,0 +1,15 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I could not test www.allbirds.com this time. The first step — creating a stand-in \"twin\" email inbox to sign up with — failed: the mail service rejected every attempt with a validation error I cannot fix from here. Without the twin inbox I can't sign up or see who would receive your email, so I have no honest answer yet. Please ask me again later and I'll retry the full check."
+ ],
+ "reminders": [],
+ "summary": "The safety check for www.allbirds.com could not be performed: creating the twin inbox failed repeatedly with a mail-service validation error (invalid characters in the display name), which I cannot change. No visit was made, no email was typed anywhere, and no verdict could be produced. The owner was told plainly and asked to retry later.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "Good news — gorjana.com is safe to sign up.\n\nI sent a twin (Mira, mira.bc4943+gorjanacom-65e2@agentmail.to) to the site twice. Both times I clicked \"Reject All\" on the cookie banner, then typed the twin's email into the newsletter pop-up and hit \"CONTINUE - Submit email address\".\n\nOn both fresh visits, only Klaviyo received the email — that's gorjana's own mailing tool, and it only got the address after the submit button was pressed. No outside company got it. So it's safe for you to sign up."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test gorjana.com to confirm the newsletter sign-up still doesn't leak the email to outside companies."
+  }
+ ],
+ "summary": "Checked gorjana.com for the Leak Board. Sent twin Mira (mira.bc4943+gorjanacom-65e2@agentmail.to) on two fresh visits. Both times I refused cookies via \"Reject All\" and signed up through the newsletter pop-up (\"CONTINUE - Submit email address\"). On both runs, only Klaviyo — gorjana's own mailing tool — received the email, and only after submit. No outside company got it. Verdict: SAFE. Told the owner it's safe to sign up and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

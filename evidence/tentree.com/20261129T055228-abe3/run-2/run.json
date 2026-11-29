@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "tentree.com",
+ "url": "https://www.tentree.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "Hey, are you in the right place? Canada, EN [$CAD] Canada, FR [$CAD] United States, EN [$USD] Europe, EN [€EUR] United Kingdom, EN [£GBP] International, EN [$USD] If you change stores, your shopping cart will be emptied.",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 3300,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 3.3 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T05:54:49.400Z",
+ "twinEmailSha256": "a758c14ecf64b89779688022cab7f5b6858b07f96608ed18a92cd3b8e5fe00f7",
+ "chainHead": "e2c3b1bc4a6a75e494d97a908639d23cd6e99787b917be03dea0cf2a2a05321f"
+}

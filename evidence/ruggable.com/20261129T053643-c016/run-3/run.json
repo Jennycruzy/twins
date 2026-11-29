@@ -1,0 +1,67 @@
+{
+ "run": "run-3",
+ "shop": "ruggable.com",
+ "url": "https://ruggable.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "SIGN UP",
+ "bannerText": "",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 3962,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.0 s (room ready 0.7 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [
+  {
+   "action": "deny",
+   "domain": "p3.identitygraphdata.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ct.pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "identitygraphdata.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.identitygraphdata.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinimg.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinimg.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinterest.co.uk"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinterest.co.uk"
+  },
+  {
+   "action": "allow",
+   "domain": "*"
+  }
+ ],
+ "reachedBox": true,
+ "submitted": false,
+ "startedAt": "2026-11-29T05:41:24.048Z",
+ "twinEmailSha256": "134130d11c8008ddbfa0f59ee6620111b5352bfa7b798f0e9898edb894fd9dbd",
+ "chainHead": "363df6ded11b5a98f7ee16cdd8592532f674003df3e2a37023f6211f752200af"
+}

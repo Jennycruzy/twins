@@ -1,0 +1,21 @@
+{
+ "events.attentivemobile.com": [
+  "events.attentivemobile.com",
+  "perimeter-ingress.attentivemobile.com.cdn.cloudflare.net"
+ ],
+ "www.facebook.com": [
+  "www.facebook.com",
+  "star-mini.c10r.facebook.com"
+ ],
+ "www.allbirds.com": [
+  "www.allbirds.com",
+  "shops.myshopify.com"
+ ],
+ "ct.pinterest.com": [
+  "ct.pinterest.com",
+  "www.pinterest.com",
+  "www-pinterest-com.gslb.pinterest.com",
+  "www.gslb.pinterest.net",
+  "prod.pinterest.global.map.fastly.net"
+ ]
+}

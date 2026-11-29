@@ -1,0 +1,18 @@
+{
+ "folder": "442331029769",
+ "filedAt": "2026-11-29T14:28:36.051Z",
+ "files": {
+  "case.json": {
+   "id": "2622795013449",
+   "sha256": "606f669ba1e2f187ae241ec3c479d4712e86b2db4cef218f31ccff930f1effbd"
+  },
+  "outcome.json": {
+   "id": "2622790899846",
+   "sha256": "80156e63b3f7ec0ecf740641d1819abf848a9ccfeb22aad7ab4ea4424e2a98f7"
+  },
+  "steps.jsonl": {
+   "id": "2622793117609",
+   "sha256": "f0f7d9160d84ce0d4db14840b44b131ebb865b3860a8d4277f21e80118f32226"
+  }
+ }
+}

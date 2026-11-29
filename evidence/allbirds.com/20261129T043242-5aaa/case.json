@@ -1,0 +1,42 @@
+{
+ "case": "20261129T043242-5aaa",
+ "shop": "allbirds.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to www.allbirds.com? Protect me there.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3",
+  "run-4"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Attentive",
+   "Meta (Facebook)",
+   "Pinterest",
+   "TikTok"
+  ],
+  "maybe": [],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "khmms.allbirds.com",
+   "www.facebook.com",
+   "ct.pinterest.com",
+   "analytics-ipv6.tiktokw.us",
+   "analytics.tiktok.com"
+  ],
+  "result": "STILL_LEAKS",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T04:39:10.600Z"
+}

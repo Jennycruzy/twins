@@ -1,0 +1,47 @@
+{
+ "run": "run-4",
+ "shop": "allbirds.com",
+ "url": "https://www.allbirds.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "Cookie consent banner with Decline and Accept options",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4821,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v12 in 4.8 s (room ready 0.4 s later)",
+  "checkpoint": "v12"
+ },
+ "lock": [
+  {
+   "action": "deny",
+   "domain": "khmms.allbirds.com"
+  },
+  {
+   "action": "deny",
+   "domain": "www.facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ct.pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics-ipv6.tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics.tiktok.com"
+  },
+  {
+   "action": "allow",
+   "domain": "*"
+  }
+ ],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T04:38:16.281Z",
+ "twinEmailSha256": "73c4b8b3b2afc2f122bc96df5630525f367d5d08985357df52010034444db736",
+ "chainHead": "bb6f510131320ad99907de968418816ac1c07c682fab2a4f04653a9e01371c2d"
+}

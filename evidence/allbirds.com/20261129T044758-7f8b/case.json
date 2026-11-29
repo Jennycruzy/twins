@@ -1,0 +1,65 @@
+{
+ "case": "20261129T044758-7f8b",
+ "shop": "allbirds.com",
+ "twin": {
+  "name": "Eli",
+  "email": "mira.bc4943+allbirdscom-ffa6@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to www.allbirds.com? Protect me there.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Meta (Facebook)",
+   "Pinterest",
+   "TikTok"
+  ],
+  "maybe": [
+   "Attentive"
+  ],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "www.facebook.com",
+   "ct.pinterest.com",
+   "analytics-ipv6.tiktokw.us",
+   "analytics.tiktok.com",
+   "facebook.com",
+   "*.facebook.com",
+   "facebook.net",
+   "*.facebook.net",
+   "fbcdn.net",
+   "*.fbcdn.net",
+   "instagram.com",
+   "*.instagram.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk",
+   "tiktok.com",
+   "*.tiktok.com",
+   "tiktokw.us",
+   "*.tiktokw.us",
+   "tiktokv.com",
+   "*.tiktokv.com",
+   "byteoversea.com",
+   "*.byteoversea.com",
+   "ttwstatic.com",
+   "*.ttwstatic.com"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T04:51:50.786Z"
+}

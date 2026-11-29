@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "gorjana.com",
+ "url": "https://www.gorjana.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Reject All",
+ "bannerText": "Search Shop By Shop By New Arrivals The Holiday Gift Guide Featured Shop All JewelryFine JewelryBest SellersNew ArrivalsThe Classicsgorjana Sports ClubSun Devil® CollectionHoliday CatalogBlack Friday Collections Initial JewelryBirthstone JewelryBridal JewelryShimmer StylesZodiac JewelryAnkletsAccessories Material 14K Gold JewelryWhite Gold JewelryGold Plated JewelrySilver Plated JewelryBest SellersNecklaces Necklaces Initials Fine Necklaces Shop By Type All NecklacesChainsInitial NecklacesPendan",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 3763,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 3.8 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T05:58:58.523Z",
+ "twinEmailSha256": "865396dc67c3342bb96afaf1072164966de310b5699e465a72166f5ca3746255",
+ "chainHead": "8aac77ec3aed5f260b453210a9794b27f3b5536003f9a470c9c9170a838460a7"
+}

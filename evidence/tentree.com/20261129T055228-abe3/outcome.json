@@ -1,0 +1,37 @@
+{
+ "research": {
+  "privacyEmails": [
+   "privacy@tentree.ca",
+   "privacy@tentree.com"
+  ],
+  "otherEmails": [],
+  "policyUrl": "https://www.tentree.com/policies/privacy-policy",
+  "pages": 6
+ },
+ "policyLines": {
+  "Attentive": "Your privacy policy (https://www.tentree.com/policies/privacy-policy) does not name Attentive (checked: attentive, attentivemobile, attn, attntags; 6 pages)."
+ },
+ "letters": [
+  {
+   "to": "privacy@tentree.com",
+   "subject": "Erasure request for mira.bc4943+tentreecom-6d14@agentmail.to",
+   "sent": true,
+   "id": "<010001a225e01701-ba02a0bd-949c-48d1-a78a-16590d5ba33e-000000@email.amazonses.com>"
+  }
+ ],
+ "said": [
+  "tentree.com is NOT safe to sign up. I sent a twin (Mira, mira.bc4943+tentreecom-6d14@agentmail.to) to the site twice. Both times I clicked \"Decline\" on the cookie banner, then typed the twin's email into the newsletter box. Before the submit button was even pressed, the email was sent to Attentive (a marketing company), hidden behind a tentree.com subdomain (aehvf.tentree.com) and base64-encoded. Tentree's own privacy policy does not name Attentive at all. I blocked Attentive's hosts and proved the leak stops, and I sent a GDPR erasure demand to privacy@tentree.com from the twin's address. I'll re-test later to check if anything changes."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test tentree.com to check whether the Attentive pre-submit email leak is still happening and whether tentree responded to the erasure demand."
+  }
+ ],
+ "summary": "tentree.com is UNSAFE to sign up. On two fresh visits, the twin Mira declined cookies and typed her email into the newsletter box; both times the email was sent to Attentive (a marketing company) before the submit button was pressed, base64-encoded and hidden behind the look-alike host aehvf.tentree.com. Tentree's privacy policy never names Attentive. I locked Attentive's hosts and proved on a third visit that the leak stops (no outside company received the email). A GDPR erasure demand was sent from the twin to privacy@tentree.com, the owner was told the result and the twin's address, and a re-test is scheduled in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

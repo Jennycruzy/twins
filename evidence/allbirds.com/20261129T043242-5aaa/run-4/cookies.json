@@ -1,0 +1,110 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "localization",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "allbirds-inferred-user-country",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "cart",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "_fbp",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "_ga",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "IDE",
+  "domain": ".doubleclick.net"
+ },
+ {
+  "name": "allbirds-selected-user-shop",
+  "domain": "www.allbirds.com"
+ },
+ {
+  "name": "_gcl_au",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.allbirds.com"
+ },
+ {
+  "name": "_ga_KB1068K0E6",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__attentive_id",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__attentive_session_id",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "_attn_",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__attentive_cco",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".attentivemobile.com"
+ },
+ {
+  "name": "__attentive_dv",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__attentive_pv",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "__attentive_ss_referrer",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".pxf.io"
+ },
+ {
+  "name": "irtps",
+  "domain": ".pxf.io"
+ },
+ {
+  "name": "IR_PI",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "IR_13831",
+  "domain": ".allbirds.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".ojrq.net"
+ }
+]

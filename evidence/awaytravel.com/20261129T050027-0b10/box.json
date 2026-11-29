@@ -1,0 +1,26 @@
+{
+ "folder": "442332081255",
+ "filedAt": "2026-11-29T14:28:40.422Z",
+ "files": {
+  "case.json": {
+   "id": "2622791656644",
+   "sha256": "d7d1a04aa4734c67ca8a1a8730849cc0e9c973f652e923d349f2ddcdea0a2635"
+  },
+  "outcome.json": {
+   "id": "2622794058871",
+   "sha256": "38f4d0bce68ef4f367e4c6ce7679d02347c03cabe6f0be10322bab69802963b6"
+  },
+  "run-1/capture.jsonl": {
+   "id": "2622792466815",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "run-1/cookies.json": {
+   "id": "2622798661470",
+   "sha256": "7fcc5a81275ec829950971be86e472460edf3c84b0eab8171a9b2f06fa67bc33"
+  },
+  "steps.jsonl": {
+   "id": "2622798640496",
+   "sha256": "1edefef9ffb2af60fe319c515667dcda987a83367d00a07a70372583cd233654"
+  }
+ }
+}

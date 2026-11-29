@@ -1,0 +1,46 @@
+{
+ "case": "20261129T053643-c016",
+ "shop": "ruggable.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+ruggablecom-7de2@agentmail.to"
+ },
+ "goal": "Check ruggable.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "an identity-graph domain",
+   "Pinterest"
+  ],
+  "maybe": [
+   "AppLovin"
+  ],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "p3.identitygraphdata.com",
+   "ct.pinterest.com",
+   "identitygraphdata.com",
+   "*.identitygraphdata.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:41:55.797Z"
+}

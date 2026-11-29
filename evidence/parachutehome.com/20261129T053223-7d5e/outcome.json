@@ -1,0 +1,15 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I checked parachutehome.com for the Leak Board, but I could not complete the test. The shop's page loads with the right title, yet it shows no clickable content at all to my browser — no cookie banner, no sign-up box — on two separate fresh visits. This is consistent with bot protection that blocks automated browsers, and I don't try to get around those checks. Because I never reached a newsletter sign-up box, I could not see which companies would receive an email address, so the safety question is officially NOT_RUN — untested, not safe and not unsafe. If you'd like, I can try again later, or you could sign up yourself and watch which companies contact you."
+ ],
+ "reminders": [],
+ "summary": "I tested parachutehome.com for the Leak Board using twin Mira (mira.bc4943+parachutehomecom-0f97@agentmail.to). Across two fresh visits in the sealed room, the homepage loaded with the correct title but rendered zero interactive elements — no consent banner and no newsletter sign-up box — a pattern consistent with bot protection blocking the automated browser. Per policy I did not attempt to bypass it. No sign-up was completed and no recipients were observed, so the official verdict is NOT_RUN: the shop could not be tested and is neither confirmed safe nor unsafe. I informed the owner and suggested a retry later or a manual sign-up as alternatives.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

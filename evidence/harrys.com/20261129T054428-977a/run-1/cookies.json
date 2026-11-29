@@ -1,0 +1,126 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "_shopify_analytics",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "_shopify_marketing",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "__harrys_session",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".fonts.net"
+ },
+ {
+  "name": "FPID",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "CookieConsent",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "CookieConsent",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "dd_rum_session",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "FLAGSHIP_CONSENT",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "_starter_kit_last_completed_step",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "cart",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".de.harrys.com"
+ },
+ {
+  "name": "_dd_s",
+  "domain": "de.harrys.com"
+ },
+ {
+  "name": "_shopify_essential",
+  "domain": "checkout-de.harrys.com"
+ },
+ {
+  "name": "_shopify_analytics",
+  "domain": "checkout-de.harrys.com"
+ },
+ {
+  "name": "_shopify_marketing",
+  "domain": "checkout-de.harrys.com"
+ },
+ {
+  "name": "shopify_client_id",
+  "domain": "checkout-de.harrys.com"
+ },
+ {
+  "name": "_ga",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_gcl_au",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_ga_DUMMYVALUE",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_ama",
+  "domain": "checkout-de.harrys.com"
+ },
+ {
+  "name": "ABTastySession",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "ABTasty",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_ga_FVCWRZ0BCV",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "NID",
+  "domain": ".google.com"
+ },
+ {
+  "name": "ad-id",
+  "domain": ".amazon-adsystem.com"
+ },
+ {
+  "name": "ad-privacy",
+  "domain": ".amazon-adsystem.com"
+ },
+ {
+  "name": "_fbp",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_ga_09MXXNPMP1",
+  "domain": ".harrys.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".harrys.com"
+ }
+]

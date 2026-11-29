@@ -1,0 +1,23 @@
+{
+ "case": "20261129T055623-fae6",
+ "shop": "gorjana.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+gorjanacom-65e2@agentmail.to"
+ },
+ "goal": "Check gorjana.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "SAFE",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no outside company got the email on 2 fresh runs"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:59:04.773Z"
+}

@@ -1,0 +1,2 @@
+{"seq":0,"t":29641,"phase":"submit","method":"POST","url":"https://a.klaviyo.com/client/subscriptions/?company_id=HKBi7d&onsite=true","host":"a.klaviyo.com","encoding":"plain","where":"body","chain":"f482e49c3751ee98ed2f6dca7630b1558a582bedd481dda39ac78be098f19656"}
+{"seq":1,"t":29979,"phase":"submit","method":"POST","url":"https://a.klaviyo.com/onsite/track-analytics?company_id=HKBi7d","host":"a.klaviyo.com","encoding":"plain","where":"body","chain":"9450759800aad6f435cf6e3f78ebabde518bcf8628f0e54558030babb18da6e2"}

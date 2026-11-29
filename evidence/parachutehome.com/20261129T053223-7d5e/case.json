@@ -1,0 +1,23 @@
+{
+ "case": "20261129T053223-7d5e",
+ "shop": "parachutehome.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+parachutehomecom-0f97@agentmail.to"
+ },
+ "goal": "Check parachutehome.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "NOT_RUN",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no run reached the sign-up box"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:36:39.850Z"
+}

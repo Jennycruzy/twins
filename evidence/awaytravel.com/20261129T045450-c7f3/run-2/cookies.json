@@ -1,0 +1,90 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "localization",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-location",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "ig-id",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-fv",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-pv",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-vars",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "away_cookiebanner",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "cart",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "ship-to-notification-show",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "closest_store_cache_60",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.awaytravel.com"
+ },
+ {
+  "name": "uuid",
+  "domain": ".getrockerbox.com"
+ },
+ {
+  "name": "rbuid",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv6.mmapiws.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv4.mmapiws.com"
+ },
+ {
+  "name": "globalId",
+  "domain": ".fbot.me"
+ },
+ {
+  "name": "_Elevar-apex",
+  "domain": ".awaytravel.com"
+ }
+]

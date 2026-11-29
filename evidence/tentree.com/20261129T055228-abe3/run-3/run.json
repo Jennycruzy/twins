@@ -1,0 +1,55 @@
+{
+ "run": "run-3",
+ "shop": "tentree.com",
+ "url": "https://www.tentree.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "Hey, are you in the right place? Canada, EN [$CAD] Canada, FR [$CAD] United States, EN [$USD] Europe, EN [€EUR] United Kingdom, EN [£GBP] International, EN [$USD] If you change stores, your shopping cart will be emptied.",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 3562,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 3.6 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [
+  {
+   "action": "deny",
+   "domain": "aehvf.tentree.com"
+  },
+  {
+   "action": "deny",
+   "domain": "attentivemobile.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.attentivemobile.com"
+  },
+  {
+   "action": "deny",
+   "domain": "attn.tv"
+  },
+  {
+   "action": "deny",
+   "domain": "*.attn.tv"
+  },
+  {
+   "action": "deny",
+   "domain": "attntags.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.attntags.com"
+  },
+  {
+   "action": "allow",
+   "domain": "*"
+  }
+ ],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T05:55:54.277Z",
+ "twinEmailSha256": "a758c14ecf64b89779688022cab7f5b6858b07f96608ed18a92cd3b8e5fe00f7",
+ "chainHead": "66638595a546e26d3be2ddf43c2b920261b9532fd7674feaa12851dc115c2f17"
+}

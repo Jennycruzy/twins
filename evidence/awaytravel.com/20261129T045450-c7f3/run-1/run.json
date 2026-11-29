@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "awaytravel.com",
+ "url": "https://www.awaytravel.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "",
+ "bannerText": "Enable accessibility Skip to content Topside’s biggest sale yet: 25% off. Shop now.* Help Select store Store Away: Built for modern travel SALE BEST SELLERS LUGGAGE BAGS ACCESSORIES NEW ARRIVALS Gifts Search Log in Cart 0 {{ count }} items Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10% off orders $750+. Extra 10",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 5368,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v12 in 5.4 s (room ready 2.0 s later)",
+  "checkpoint": "v12"
+ },
+ "lock": [],
+ "reachedBox": false,
+ "submitted": false,
+ "startedAt": "2026-11-29T04:56:29.947Z",
+ "twinEmailSha256": "b5df25b6e9a25e2d3a24666a52f6b9e3b790467d4662222b903f8c7c98f1f6a8",
+ "chainHead": ""
+}

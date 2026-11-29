@@ -11,6 +11,7 @@ import { LocalRoom, SpriteRoom, type Room } from '../room/client.ts';
 import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
 import { handleInbound, startPolling } from './mailroom.ts';
 import { fileCase } from '../connectors/box.ts';
+import { family, dueGhosts } from './family.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -187,6 +188,7 @@ const server = createServer(async (req, res) => {
       req.on('close', () => l.listeners.delete(res));
       return;
     }
+    if (p === '/api/family') return json(res, family());
     if (p === '/api/board') {
       const { board, problems } = buildBoard();
       return json(res, { board, verified: problems.length === 0, problems });
@@ -256,6 +258,21 @@ function triedAt(id: string): number {
   return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0;
 }
 
+// The agent's own re-checks ("come back in 7 days"). Each one runs once: any later attempt at that shop,
+// finished or not, counts as done. They spend from the same limit and never touch the reserve.
+async function ghosts() {
+  for (const g of dueGhosts()) {
+    const tries = existsSync(join(EVIDENCE, g.shop)) ? readdirSync(join(EVIDENCE, g.shop)).map(triedAt) : [];
+    if (tries.some((t) => t > triedAt(g.case))) continue;
+    if (budgetLeft().calls <= Number(process.env.TWINS_RESERVE_CALLS ?? 0) + 60) return;
+    const url = normaliseShop(g.shop);
+    if (!url) continue;
+    const l = startGoal(url, `You set yourself a reminder to come back to ${g.shop}: ${g.why}. Check it again and tell the owner what changed.`, undefined, true);
+    while (!l.done) await new Promise((r) => setTimeout(r, 5000));
+    console.log(JSON.stringify({ ghost: g.shop, case: l.caseId, error: l.error ?? '' }));
+  }
+}
+
 async function sweep(lists: string[]) {
   const skip = Number(process.env.TWINS_SWEEP_SKIP_HOURS ?? 20) * 3600_000;
   const shops = lists.flatMap((f) => readFileSync(join(here, '..', '..', f), 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')));
@@ -286,6 +303,7 @@ async function sweep(lists: string[]) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const inboxes = [process.env.TWINS_FRONT_INBOX, process.env.TWINS_TWIN_INBOX].filter((x): x is string => Boolean(x));
   if (inboxes.length) startPolling(inboxes);
+  if (process.env.TWINS_GHOSTS !== 'off') setInterval(() => ghosts().catch((e) => console.error('ghosts', e)), 3600_000);
   if (process.env.TWINS_SWEEP_LISTS) setTimeout(() => sweep(process.env.TWINS_SWEEP_LISTS!.split(',')).catch((e) => console.error('sweep', e)), 5000);
   server.listen(PORT, '0.0.0.0', () => console.log(`TWINS home on :${PORT} (rooms: ${rooms.map((r) => `${r.name}/${r.kind}`).join(', ')})`));
 }

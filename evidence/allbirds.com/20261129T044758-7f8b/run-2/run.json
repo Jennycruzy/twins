@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "allbirds.com",
+ "url": "https://www.allbirds.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "CloseTerms of serviceLast Updated: August 6, 2026Welcome to Allbirds, operated by AB Dnam, LLC, doing business as Allbirds (\"Allbirds,\" \"we,\" or \"us\"). These Terms of Use (\"Terms\") apply to your access and use of our online services, including the Allbirds website located at allbirds.com (the \"Site\"), our online customer support channels, and our social media platforms (collectively, the \"Platform\"). The Terms govern your use of the Platform, including the purchase of any products or services ma",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4199,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v12 in 4.2 s (room ready 0.6 s later)",
+  "checkpoint": "v12"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T04:50:13.959Z",
+ "twinEmailSha256": "55152af928c4047160588bc96cb38c0914ceeab6359bb570adb05981ae5e95de",
+ "chainHead": "dd6344a8f5a88a351d0d192be4b3394b2144709f6c470468f303907fe3df27bd"
+}

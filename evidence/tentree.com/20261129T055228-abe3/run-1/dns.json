@@ -1,0 +1,10 @@
+{
+ "aehvf.tentree.com": [
+  "aehvf.tentree.com",
+  "fallback.attntags.com"
+ ],
+ "pma.tentree.com": [
+  "pma.tentree.com",
+  "pmaproduction-env.eba-bqpvtxnm.us-west-2.elasticbeanstalk.com"
+ ]
+}

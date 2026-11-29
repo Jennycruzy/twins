@@ -1,0 +1,20 @@
+{
+ "case": "20261129T050027-0b10",
+ "shop": "awaytravel.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+awaytravelcom-8fc7@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to www.awaytravel.com? Protect me there.",
+ "runs": [],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "NOT_RUN",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no run reached the sign-up box"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:06:39.256Z"
+}

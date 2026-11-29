@@ -1,0 +1,20 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "Good news: mvmt.com looks safe to sign up for. I sent a stand-in (twin) to the site twice, refused cookies both times by clicking \"Use Required Cookies Only,\" and signed up to the newsletter with the twin's email. On both fresh visits, no outside company received the email address. So it's safe for a visitor in the EU (NL) to sign up. The twin's address was mira.bc4943+mvmtcom-ef0d@agentmail.to."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test mvmt.com to confirm it still does not leak the sign-up email to outside companies."
+  }
+ ],
+ "summary": "Checked mvmt.com for the Leak Board. Sent a twin (Mira) to the site on two fresh visits, refused cookies both times by clicking \"Use Required Cookies Only,\" and signed up to the newsletter with the twin's email. On both runs, no outside company received the email address. Verdict: SAFE for an EU (NL) visitor to sign up. Told the owner and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

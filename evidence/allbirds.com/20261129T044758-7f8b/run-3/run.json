@@ -1,0 +1,139 @@
+{
+ "run": "run-3",
+ "shop": "allbirds.com",
+ "url": "https://www.allbirds.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "CloseTerms of serviceLast Updated: August 6, 2026Welcome to Allbirds, operated by AB Dnam, LLC, doing business as Allbirds (\"Allbirds,\" \"we,\" or \"us\"). These Terms of Use (\"Terms\") apply to your access and use of our online services, including the Allbirds website located at allbirds.com (the \"Site\"), our online customer support channels, and our social media platforms (collectively, the \"Platform\"). The Terms govern your use of the Platform, including the purchase of any products or services ma",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4559,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v12 in 4.6 s (room ready 0.4 s later)",
+  "checkpoint": "v12"
+ },
+ "lock": [
+  {
+   "action": "deny",
+   "domain": "www.facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ct.pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics-ipv6.tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics.tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "facebook.net"
+  },
+  {
+   "action": "deny",
+   "domain": "*.facebook.net"
+  },
+  {
+   "action": "deny",
+   "domain": "fbcdn.net"
+  },
+  {
+   "action": "deny",
+   "domain": "*.fbcdn.net"
+  },
+  {
+   "action": "deny",
+   "domain": "instagram.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.instagram.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinterest.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinimg.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinimg.com"
+  },
+  {
+   "action": "deny",
+   "domain": "pinterest.co.uk"
+  },
+  {
+   "action": "deny",
+   "domain": "*.pinterest.co.uk"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktokv.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktokv.com"
+  },
+  {
+   "action": "deny",
+   "domain": "byteoversea.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.byteoversea.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ttwstatic.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.ttwstatic.com"
+  },
+  {
+   "action": "allow",
+   "domain": "*"
+  }
+ ],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T04:51:05.898Z",
+ "twinEmailSha256": "55152af928c4047160588bc96cb38c0914ceeab6359bb570adb05981ae5e95de",
+ "chainHead": "65f4d25f3cd87b0ed37d75b41f1f48da10bd15d35b45371f661a6bccec0e73ed"
+}

@@ -1,0 +1,26 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [
+  {
+   "to": "help@allbirds.com",
+   "subject": "Erasure request for mira.bc4943@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "No — it is not safe to sign up to www.allbirds.com right now.\n\nI sent a twin (Mira, mira.bc4943@agentmail.to) to test it twice. Both times I clicked \"Decline\" on the cookie banner, then typed the email into the newsletter box and clicked \"SIGN UP\".\n\nEven after refusing cookies, 4 outside companies received the email on both visits:\n- Attentive (got it before you even press submit, hidden as khmms.allbirds.com)\n- Meta (Facebook)\n- Pinterest\n- TikTok\n\nI then turned on a lock that blocks those companies. On a fresh visit with the lock on, no outside company got the email — only Allbirds itself. So the protection works.\n\nI also wrote an erasure demand to Allbirds' privacy address (help@allbirds.com) asking them to delete the twin's data, though sending is switched off on this machine.\n\nMy advice: don't sign up with your real email on Allbirds until they stop sharing it. If you want, I can re-test later."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test Allbirds in 30 days to check whether they stopped sharing the email with Attentive, Meta, Pinterest and TikTok after refused cookies."
+  }
+ ],
+ "summary": "I tested whether it is safe to sign up to www.allbirds.com by sending a twin (Mira, mira.bc4943@agentmail.to) into a sealed room twice. On both fresh visits I declined the cookie banner and signed up to the newsletter. Both times, even after refusing cookies, four outside companies received the twin's email: Attentive (before submit, hidden as khmms.allbirds.com), Meta (Facebook), Pinterest, and TikTok. The verdict was UNSAFE. I locked those hosts and proved on a fresh visit that the lock stops the leaks — only Allbirds itself received the email. I wrote an erasure demand to help@allbirds.com (sending is switched off on this machine), told the owner it is not safe to sign up with a real email right now, and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

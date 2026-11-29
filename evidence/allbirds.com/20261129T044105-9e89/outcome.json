@@ -1,0 +1,15 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I couldn't test whether it's safe to sign up to www.allbirds.com. To check a shop, I send a stand-in \"twin\" with its own email inbox, refuse cookies, sign up, and watch which companies receive the address. But the inbox service refused to create a twin — the account's limit of 3 inboxes is already full, and I can't delete or upgrade it myself. I never use a real person's address, so the test can't run until an inbox slot is freed or the plan is raised. Nothing was sent to Allbirds and no consent was given on your behalf."
+ ],
+ "reminders": [],
+ "summary": "The safety check for www.allbirds.com could not be performed. Creating a twin failed twice: the email-inbox service returned a 403 \"inbox limit exceeded\" error (plan limit of 3 inboxes already used). Since the whole method depends on signing up with a twin's own address — never a real person's — no visit, no cookie choice, and no sign-up was possible. The owner was told plainly that nothing was sent to Allbirds and that the test can run once an inbox slot is freed or the plan is upgraded.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

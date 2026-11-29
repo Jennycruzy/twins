@@ -1,0 +1,14 @@
+{
+ "ct.pinterest.com": [
+  "ct.pinterest.com",
+  "www.pinterest.com",
+  "www-pinterest-com.gslb.pinterest.com",
+  "www.gslb.pinterest.net",
+  "www.pinterest.com.edgesuite.net",
+  "a978.r.akamai.net"
+ ],
+ "p3.identitygraphdata.com": [
+  "p3.identitygraphdata.com",
+  "pixel-web-api-alb-91774073.us-west-2.elb.amazonaws.com"
+ ]
+}

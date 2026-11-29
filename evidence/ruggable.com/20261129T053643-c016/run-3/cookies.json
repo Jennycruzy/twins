@@ -1,0 +1,274 @@
+[
+ {
+  "name": "locale_mismatch",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "uuid_pix",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "georegion",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "turing-score",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "verified-bot",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "signed-agent",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "__cflb",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "locale_mismatch_ack",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "PRICE_RATE",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "strictly_necessary_cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "functional_cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "performance_cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "retargeting_cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".postscript.io"
+ },
+ {
+  "name": "cf-ray",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "__Host-next-auth.csrf-token",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "__Secure-next-auth.callback-url",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "nt_profile_id",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "AMP_MKTG_206cb2f5d5",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "tag_user_id",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "tag_session",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "dfw_nid",
+  "domain": ".datafw.io"
+ },
+ {
+  "name": "_ga",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_axwrt_ts",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_axwrt",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "cjConsent",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "arc_id",
+  "domain": ".mgln.ai"
+ },
+ {
+  "name": "IDE",
+  "domain": ".doubleclick.net"
+ },
+ {
+  "name": "_ttp",
+  "domain": ".tiktok.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".sjv.io"
+ },
+ {
+  "name": "irtps",
+  "domain": ".sjv.io"
+ },
+ {
+  "name": "IR_PI",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "axcrt",
+  "domain": ".applovin.com"
+ },
+ {
+  "name": "TapAd_TS",
+  "domain": ".tapad.com"
+ },
+ {
+  "name": "TapAd_DID",
+  "domain": ".tapad.com"
+ },
+ {
+  "name": "_tracking_consent",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "IR_56645",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "bdmsessid",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "bdmlastvisit",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "TapAd_3WAY_SYNCS",
+  "domain": ".tapad.com"
+ },
+ {
+  "name": "ndp_session_id",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".ojrq.net"
+ },
+ {
+  "name": "_rdt_uuid",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".ldpns.ruggable.com"
+ },
+ {
+  "name": "tatari-cookie-test",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "tatari-session-cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_sp_ses.8e27",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_sp_id.8e27",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "__kla_id",
+  "domain": "ruggable.com"
+ },
+ {
+  "name": "MUID",
+  "domain": ".bing.com"
+ },
+ {
+  "name": "bito",
+  "domain": ".bidr.io"
+ },
+ {
+  "name": "bitoIsSecure",
+  "domain": ".bidr.io"
+ },
+ {
+  "name": "_tt_enable_cookie",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_ttp",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ffvisitorids",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ffvendorids",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_uetsid",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_uetvid",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ConstructorioID_client_id",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ConstructorioID_session_id",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ConstructorioID_session",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ttcsid_CK8V9BJC77U0N39KV600",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ax_visitor",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "ttcsid",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_ga_04B81SYDDX",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "_gcl_au",
+  "domain": ".ruggable.com"
+ },
+ {
+  "name": "AMP_206cb2f5d5",
+  "domain": ".ruggable.com"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [],
+ "reminders": [],
+ "summary": "",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

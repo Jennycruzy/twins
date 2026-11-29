@@ -1,0 +1,82 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.mvmt.com"
+ },
+ {
+  "name": "_shopify_essential",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "localization",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "cart",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "__apex_test__",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".forms.em.mvmt.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".cordial.com"
+ },
+ {
+  "name": "lastRskxRun",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "rskxRunCookie",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "rCookie",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "onsite_visit_count",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "onsite_pageviews",
+  "domain": "mvmt.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "OptanonConsent",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "OptanonAlertBoxClosed",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".mvmt.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".hcaptcha.com"
+ },
+ {
+  "name": "hmt_id",
+  "domain": "api.hcaptcha.com"
+ },
+ {
+  "name": "__cflb",
+  "domain": "api.hcaptcha.com"
+ }
+]

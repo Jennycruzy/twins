@@ -48,22 +48,22 @@ async function frontDoor(id: string, from: string, subject: string, text: string
   if (isOwner && /\b(start|protect me)\b/i.test(`${subject} ${text}`)) {
     writeFileSync(OWNER, JSON.stringify({ messageId: id, since: new Date().toISOString() }));
     if (!shop) {
-      await mail.reply(FRONT, id, 'Done. Receipts your twins receive will come to you in this thread. Send me any shop, like "check allbirds.com".');
+      await mail.reply(FRONT, id, 'Done. Receipts Mira\'s sisters receive will come to you in this thread. Send me any shop, like "check allbirds.com".');
       return;
     }
   }
   if (!shop) {
-    await mail.reply(FRONT, id, 'Send me a shop\'s website, like "check allbirds.com", and I will send a twin there first and tell you who gets your email.');
+    await mail.reply(FRONT, id, 'Send me a shop\'s website, like "check allbirds.com", and I will send one of Mira\'s sisters there first and tell you who gets your email.');
     return;
   }
-  await mail.reply(FRONT, id, `On it. A twin is going to ${new URL(shop).hostname} now. I'll write back in a few minutes.`);
+  await mail.reply(FRONT, id, `On it. One of Mira's sisters is going to ${new URL(shop).hostname} for you now, so you never have to give them your email. I'll write back in a few minutes.`);
   const said: string[] = [];
   const l = startGoal(shop, `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.`, (t) => said.push(t));
   const public_ = process.env.TWINS_PUBLIC_URL ?? '';
   const wait = async () => {
     while (!l.done) await new Promise((r) => setTimeout(r, 3000));
     const proof = l.caseId ? `${public_}/case/${new URL(shop).hostname.replace(/^www\./, '')}/${l.caseId}` : '';
-    await mail.reply(FRONT, id, `${said.join('\n\n') || 'The twin could not finish this time.'}\n\nProof: ${proof}`);
+    await mail.reply(FRONT, id, `${said.join('\n\n') || 'Her visit could not finish this time.'}\n\nProof: ${proof}`);
   };
   wait().catch((e) => note({ kind: 'front-error', error: String(e) }));
 }
@@ -129,12 +129,12 @@ async function twinMail(inbox: string, id: string, from: string, subject: string
   let forwarded = false;
   if (kind === 'receipt' && existsSync(OWNER)) {
     const { messageId } = JSON.parse(readFileSync(OWNER, 'utf8'));
-    await mail.reply(FRONT, messageId, `Your twin at ${shop} got this. Forwarding it to you.\n\nFrom: ${fromDomain}\nSubject: ${subject}\n\n${text}`);
+    await mail.reply(FRONT, messageId, `Your sister at ${shop} got this. Forwarding it to you.\n\nFrom: ${fromDomain}\nSubject: ${subject}\n\n${text}`);
     forwarded = true;
   }
   if (who !== 'shop' && existsSync(OWNER)) {
     const { messageId } = JSON.parse(readFileSync(OWNER, 'utf8'));
-    await mail.reply(FRONT, messageId, `Your twin address for ${shop} just got mail from ${fromDomain} ("${subject}"), a company you never gave it to.${commonBuyer ? ' ' + commonBuyer + '.' : ''} That is proof the address travelled.`);
+    await mail.reply(FRONT, messageId, `Your sister's address for ${shop} just got mail from ${fromDomain} ("${subject}"), a company you never gave it to.${commonBuyer ? ' ' + commonBuyer + '.' : ''} That is proof the address travelled.`);
   }
   note({ kind: 'twin', inbox, shop, how: at.how, from_domain: fromDomain, subject, who, mailKind: kind, forwarded, commonBuyer, judgedBy: 'model' });
 }

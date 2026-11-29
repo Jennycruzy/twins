@@ -1,0 +1,20 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I couldn't test parachutehome.com this time. The site's page loaded its title, but no interactive content (buttons, links, or the email sign-up box) rendered in my sealed test room — on two separate fresh visits. Because I never reached a sign-up box, I couldn't sign up the twin or see which companies would receive the email. So there's no leak verdict yet: it's neither proven safe nor unsafe. This is usually a temporary site/loading issue. I'd suggest we re-test it later."
+ ],
+ "reminders": [
+  {
+   "days": 3,
+   "why": "The page rendered no interactive elements on two fresh visits, so the sign-up could not be tested. Re-test in 3 days to see if the site loads and a leak verdict can be reached."
+  }
+ ],
+ "summary": "I tested parachutehome.com for the Leak Board but could not reach a verdict. On two separate fresh visits inside the sealed room, the site's homepage loaded its title (\"Parachute – Home happens here...\") but rendered zero interactive elements — no cookie banner, no links, and no email sign-up box — even after waiting and scrolling. Because no sign-up box was ever reached, I could not sign up the twin (Mira) or observe which companies would receive the email, so the self-check returned NOT_RUN. The shop is therefore neither proven safe nor unsafe; this is most likely a temporary loading/rendering issue. I told the owner plainly and scheduled a re-test in 3 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

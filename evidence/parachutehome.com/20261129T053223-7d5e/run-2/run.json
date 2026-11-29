@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "parachutehome.com",
+ "url": "https://www.parachutehome.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "",
+ "bannerText": "",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 3748,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 3.7 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": false,
+ "submitted": false,
+ "startedAt": "2026-11-29T05:36:33.930Z",
+ "twinEmailSha256": "35a4d8f9303b4962ae352b3996a9af05c2affbdd11a483f071220b75e14d01b9",
+ "chainHead": ""
+}

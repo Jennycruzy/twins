@@ -1,0 +1,50 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "localization",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "away_cookiebanner",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "ig-location",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "ig-id",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-fv",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-pv",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "ig-vars",
+  "domain": ".awaytravel.com"
+ },
+ {
+  "name": "cart",
+  "domain": "www.awaytravel.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.awaytravel.com"
+ }
+]

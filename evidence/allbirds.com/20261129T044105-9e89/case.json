@@ -1,0 +1,20 @@
+{
+ "case": "20261129T044105-9e89",
+ "shop": "allbirds.com",
+ "twin": {
+  "name": "",
+  "email": ""
+ },
+ "goal": "Is it safe to sign up to www.allbirds.com? Protect me there.",
+ "runs": [],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "NOT_RUN",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no run reached the sign-up box"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T04:41:14.330Z"
+}

@@ -1,0 +1,37 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [
+   "help@allbirds.com"
+  ],
+  "policyUrl": "https://www.allbirds.com/policies/privacy-policy",
+  "pages": 4
+ },
+ "policyLines": {
+  "Meta (Facebook)": "Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name Meta.",
+  "Pinterest": "Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name Pinterest.",
+  "TikTok": "Your privacy policy (https://www.allbirds.com/policies/privacy-policy) does not name TikTok."
+ },
+ "letters": [
+  {
+   "to": "help@allbirds.com",
+   "subject": "Erasure request for mira.bc4943+allbirdscom-ffa6@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "Allbirds (www.allbirds.com) is NOT safe to sign up to right now. I sent a twin (stand-in email: mira.bc4943+allbirdscom-ffa6@agentmail.to) to the site twice. Both times I clicked \"Decline\" on the cookie banner, then typed the twin's email into the footer \"Email Address\" box and clicked \"SIGN UP\". Even though cookies were refused, the email was sent to Meta (Facebook), Pinterest and TikTok on both visits — hashed, but still shared. On the first visit it also went to Attentive (their mailing tool) before the sign-up button was even pressed, hidden behind an Allbirds subdomain. Allbirds' own privacy policy does not name Meta, Pinterest or TikTok. I have now blocked those companies' hosts in the sealed room, and a third visit with the block on leaked to no one. I also wrote a GDPR erasure demand to Allbirds (help@allbirds.com — they list no privacy address) asking them to delete the twin's data; sending is switched off on this machine, so the letter is saved but not sent. My advice: don't sign up with your real email at Allbirds until they fix this. I'll re-test in 30 days."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test www.allbirds.com sign-up to check whether the email still leaks to Meta, Pinterest and TikTok after refusing cookies."
+  }
+ ],
+ "summary": "Allbirds (www.allbirds.com) is UNSAFE to sign up to. Across two fresh visits, the twin's email (mira.bc4943+allbirdscom-ffa6@agentmail.to) was sent to Meta (Facebook), Pinterest and TikTok even after clicking \"Decline\" on the cookie banner — and on the first visit it also went to Attentive before the sign-up button was pressed, hidden behind an Allbirds subdomain. Allbirds' privacy policy names none of these companies. I locked the confirmed recipients' hosts in the sealed room and proved with a third visit that the leak stops; only Allbirds and its own mailing tool then received the email. A GDPR erasure demand was written to help@allbirds.com (no privacy address exists; sending is switched off on this machine). The owner was told not to sign up with a real email for now, and a re-test is scheduled in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

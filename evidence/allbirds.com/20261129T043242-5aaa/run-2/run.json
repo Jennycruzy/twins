@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "allbirds.com",
+ "url": "https://www.allbirds.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Decline",
+ "bannerText": "Cookie consent banner with Decline and Accept options",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 5056,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v12 in 5.1 s (room ready 0.4 s later)",
+  "checkpoint": "v12"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T04:36:27.156Z",
+ "twinEmailSha256": "73c4b8b3b2afc2f122bc96df5630525f367d5d08985357df52010034444db736",
+ "chainHead": "eddb5d616dfe79c9b6c14c7884c42a44972ce878e1bee56902338d0a5beb6d27"
+}

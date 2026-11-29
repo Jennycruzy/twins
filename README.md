@@ -1,12 +1,38 @@
 # TWINS
 
-TWINS is a personal agent that sends a fake you to every shop first, catches who your email really goes to, and fights back so the real you never gets sold.
+**The cookie banner can lie. The network can't.**
 
-> You clicked "Decline". Allbirds sent your email to Facebook anyway, and sent it to Attentive while you were still typing.
+You never give a shop your email again. TWINS sends one of Mira's sisters instead: a woman who does not exist, born in a sealed Fly Sprite in Amsterdam, with her own address for that one shop. The agent clicks "Decline" on the cookie banner like a careful person, signs her up, and watches every company her address reaches. When a shop hands her to Meta anyway, she is buried on the [Leak Board](https://twins-home-b65di.sprites.app/board) with the names of who got her. Fly locks the exits and proves the shop still works without the leak. Her eulogy is a legal demand that quotes the shop's own privacy policy, and her ghost comes back to check whether the shop changed. Receipts still reach you; nobody ever sees your real address.
 
-**Try it:** paste a shop into the Twin Room, or email `twins@agentmail.to` with "check allbirds.com".
+> She clicked "Decline". Allbirds gave her to Meta, Pinterest and TikTok anyway.
+
+**Try it:** open the [Twin Room](https://twins-home-b65di.sprites.app) and paste a shop, or email `twins@agentmail.to` with "check allbirds.com".
+
+## What we show
+
+Every line below is written by `twins readme` from the evidence in this repo, and every one of them is re-checked by `npx twins verify` with no keys.
+
+<!-- SHOW -->
+- **3 of 7 shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: allbirds.com → Meta (Facebook), Pinterest, TikTok; ruggable.com → an identity-graph domain, Pinterest; tentree.com → Attentive.
+- **Fly's network lock stopped 3 of 3 of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.
+- **Mira has died 36 times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.
+- **14 sisters, one address per shop.** No shop has ever seen the owner's real email.
+- **1 legal demand sent from a woman who does not exist, and tentree.com wrote back.** Replies are read and judged by the agent.
+- **417 evidence files filed in Box,** one folder per case; `twins verify --box` downloads every copy and checks its hash.
+- **9 re-checks the agent scheduled for itself;** home wakes them when they fall due.
+<!-- /SHOW -->
 
 <!-- RESULTS -->
+**3 of 7** shops a twin could sign up to sent its email to an ad network or identity company, or to an outside company before submit, on two fresh visits, after the twin refused cookies or was offered no choice. Visitor: Netherlands (EU). The lock stopped 3 of 3 of those leaks.
+
+| Shop | Who got the email | What the twin clicked |
+|---|---|---|
+| allbirds.com | Meta (Facebook), Pinterest, TikTok | clicked "Decline" |
+| ruggable.com | an identity-graph domain, Pinterest | no cookie choice offered |
+| tentree.com | Attentive | clicked "Decline" |
+
+Every row is recomputed by `npx twins verify` from `evidence/`. 4 shops were clean; 2 could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.
+<!-- /RESULTS -->
 
 ## What it does
 
@@ -18,7 +44,8 @@ TWINS is a personal agent that sends a fake you to every shop first, catches who
 6. **It checks itself.** Fresh restore, second visit. A company counts only if it shows up both times. Disguised hosts are unmasked through DNS (`khmms.allbirds.com` is really Attentive).
 7. **It locks the door.** It sets the room's Sprite network policy to refuse those exact hosts, restores the clean checkpoint, and signs up again to prove the sign-up still works and nothing leaves.
 8. **It fights back.** It reads the shop's own privacy policy (Apify), finds the line about each company (Pinecone), and writes an erasure demand from the twin's inbox under GDPR, UK GDPR or CCPA, quoting the policy and linking the public proof.
-9. **It keeps watching.** Mail to the twin's inbox is sorted: receipts come to you in your own thread, marketing is held, and mail from a company the twin never met is flagged as proof the address travelled.
+9. **It keeps watching.** Mail to each sister is tied to her shop by her own address: receipts come to you in your own thread, marketing is held, replies to her legal demands are read and judged (done, asks for more, refused, or auto-reply), and mail from a company she never met is flagged.
+10. **It files and comes back.** Each case is filed in your Box, and the agent sets its own date to re-check the shop; home wakes it when it falls due.
 
 ## Why it only makes sense on Fly Sprites
 
@@ -36,7 +63,7 @@ Fly's pitch for connectors is that "credentials never enter the computer". TWINS
 ### Three Sprites
 
 ```
- you ──► twins-home  (the agent, the page, the evidence)        connectors: Ollama, AgentMail, Apify, Pinecone, warden
+ you ──► twins-home  (the agent, the page, the evidence)        connectors: Ollama, AgentMail, Apify, Pinecone, Box, warden
             │
             │  warden connector (home holds no key)
             ▼
@@ -56,6 +83,7 @@ Fly's gateway will not let a connector point back at the Sprites API itself, so 
 | **AgentMail** | A real inbox for every twin; the front door `twins@agentmail.to`; erasure demands sent from the twin; replies and new mail coming back. |
 | **Apify** | Website Content Crawler reads each shop's privacy, cookie and contact pages. |
 | **Pinecone** | Holds those pages so the agent can find the exact line about Meta or TikTok in the shop's own policy, and holds twin mail so the same campaign reaching two twins points at a common buyer. |
+| **Box** | Every finished case is filed in the owner's Box, file for file (`Twins/Cases/<shop>/<case>/`), with the verdict and each file's SHA-256 in its description. `twins verify --box` downloads every copy back and checks it. Only `twins-home` holds the grant. |
 | **warden** (custom API) | Lets home reset, lock and drive the room without holding a key. |
 
 ## It's an agent
@@ -71,7 +99,7 @@ git clone https://github.com/Jennycruzy/twins
 cd twins && npm ci && npx twins verify
 ```
 
-`verify` recomputes every verdict and every number on the Leak Board from the raw captures in `evidence/`, checks every file against its SHA-256 manifest and every capture against its hash chain, and fails if anything was edited after its run.
+`verify` runs in well under a second. It recomputes every verdict and every number on the Leak Board from the raw captures in `evidence/`, checks every file against its SHA-256 manifest and every capture against its hash chain, and fails if anything was edited after its run.
 
 ## How we check (the published method)
 
@@ -84,11 +112,11 @@ cd twins && npm ci && npx twins verify
 1. Create three Sprites: `twins-home`, `twins-room`, `twins-warden`.
 2. In the room: copy the repo, `npm ci`, install Chromium headless shell, add the `roomd` service, take a checkpoint.
 3. In the warden: put a Sprites token in `/home/sprite/.warden/sprites.token`, the SHA-256 of a gate secret in `gate.sha256`, add the `warden` service, set its network policy to allow only `api.sprites.dev`, make its URL public.
-4. Add connectors for Ollama, AgentMail, Apify and Pinecone, and a Custom API connector `warden` (base URL = the warden URL, token = the gate secret). Allow them for `twins-home` only.
+4. Add connectors for Ollama, AgentMail, Apify, Pinecone and Box (OAuth), and a Custom API connector `warden` (base URL = the warden URL, token = the gate secret). Allow them for `twins-home` only.
 5. In home: write connection ids to `/home/sprite/twins.env` and start the `home` service on port 8080.
 
 ## Tests
 
-`npm test`: needles and hashes, role table, CNAME unmask, self-check, letters, the warden allowlist, and the full agent loop on local test shops (a leaky shop and a clean control), plus a tamper test.
+`npm test` (19 tests): needles and hashes, role table, CNAME unmask, self-check, letters, the warden allowlist, the full agent loop on local test shops (a leaky shop and a clean control), a tamper test, mail tied to the right shop, Box filing with a tampered Box copy caught, and the spending limit.
 
 Built during Fly.io Hacksgiving 2026. MIT licence.

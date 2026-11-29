@@ -1,0 +1,15 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I tried to test www.awaytravel.com for you, but I could not complete the check. The shop's page loaded its title but never showed any content or sign-up box in my test room — it appears to block automated access. Because I could not reach the newsletter sign-up, I could not see who would receive your email. So I cannot confirm whether it is safe or unsafe right now. I'd suggest being cautious: if you sign up, use a spare or masked email address rather than your main one."
+ ],
+ "reminders": [],
+ "summary": "I attempted to test whether it is safe to sign up to www.awaytravel.com by sending a twin (Mira) into a sealed room. However, the shop's homepage repeatedly loaded only its title with zero interactive elements, despite multiple waits, scrolls, and reloads — indicating the site blocks automated access. No cookie banner appeared and no email sign-up box could be reached, so the visit could not be completed. The verdict came back NOT_RUN (no run reached the sign-up box). I informed the owner that the test could not be completed and advised caution, suggesting they use a spare or masked email address if they choose to sign up.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

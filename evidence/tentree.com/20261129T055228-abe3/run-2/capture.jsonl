@@ -1,0 +1,2 @@
+{"seq":0,"t":30278,"phase":"typing","method":"POST","url":"https://aehvf.tentree.com/sst-ev","host":"aehvf.tentree.com","encoding":"base64","where":"body","chain":"3eecf85bcf5d239bb23c9c6125b4f8d923bf9b449daa40ebd1066f7093560d70"}
+{"seq":1,"t":34970,"phase":"submit","method":"POST","url":"https://pma.tentree.com/api/subscriber/US/create","host":"pma.tentree.com","encoding":"plain","where":"body","chain":"e2c3b1bc4a6a75e494d97a908639d23cd6e99787b917be03dea0cf2a2a05321f"}

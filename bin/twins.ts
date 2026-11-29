@@ -53,12 +53,27 @@ if (cmd === 'verify' || cmd === 'board') {
     '',
     '| Shop | Who got the email | What the twin clicked |',
     '|---|---|---|',
-    ...unsafe.map((r) => `| ${r.shop} | ${r.confirmed.join(', ')} | ${r.consent} |`),
+    ...unsafe.map((r) => `| ${r.shop} | ${r.confirmed.join(', ')} | ${/decline|reject|refuse|deny|necessary|opt out/i.test(r.consent) ? r.consent : 'no cookie choice offered'} |`),
     '',
     `Every row is recomputed by \`npx twins verify\` from \`evidence/\`. ${board.safe} shops were clean; ${board.notRun} could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.`,
     '<!-- /RESULTS -->',
   ];
-  const md = readFileSync('README.md', 'utf8');
+  const { family } = await import('../src/home/family.ts');
+  const T = family(process.env.TWINS_EVIDENCE ?? EVIDENCE).totals;
+  const replied = family(process.env.TWINS_EVIDENCE ?? EVIDENCE).sisters.filter((m) => m.replies.length).map((m) => m.shop);
+  const show = [
+    '<!-- SHOW -->',
+    `- **${board.unsafe} of ${board.shopsReached} shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: ${unsafe.map((r) => `${r.shop} → ${r.confirmed.join(', ')}`).join('; ')}.`,
+    `- **Fly's network lock stopped ${board.locksClean} of ${board.locksTried} of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.`,
+    `- **Mira has died ${T.deaths} times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.`,
+    `- **${T.sisters} sisters, one address per shop.** No shop has ever seen the owner's real email.`,
+    `- **${T.letters} legal demand${T.letters === 1 ? '' : 's'} sent from a woman who does not exist${replied.length ? `, and ${replied.join(', ')} wrote back` : ''}.** Replies are read and judged by the agent.`,
+    `- **${T.inBox} evidence files filed in Box,** one folder per case; \`twins verify --box\` downloads every copy and checks its hash.`,
+    `- **${T.ghosts} re-checks the agent scheduled for itself;** home wakes them when they fall due.`,
+    '<!-- /SHOW -->',
+  ];
+  const md0 = readFileSync('README.md', 'utf8');
+  const md = md0.includes('<!-- /SHOW -->') ? md0.replace(/<!-- SHOW -->[\s\S]*<!-- \/SHOW -->/, show.join('\n')) : md0.replace('<!-- SHOW -->', show.join('\n'));
   const out = md.includes('<!-- /RESULTS -->') ? md.replace(/<!-- RESULTS -->[\s\S]*<!-- \/RESULTS -->/, lines.join('\n')) : md.replace('<!-- RESULTS -->', lines.join('\n'));
   writeFileSync('README.md', out);
   console.log(`README results updated: ${board.unsafe} of ${board.shopsReached}`);

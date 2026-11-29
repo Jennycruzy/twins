@@ -1,0 +1,18 @@
+To: help@allbirds.com
+Subject: Erasure request for mira.bc4943@agentmail.to
+
+To the privacy team at allbirds.com,
+
+I signed up to your newsletter at https://www.allbirds.com/ with the address mira.bc4943@agentmail.to on 2026-11-29 04:35 UTC, from NL (EU). Before typing it I clicked "Decline" on your cookie banner ("Cookie consent banner with Decline and Accept options…").
+
+Your site then sent this address (base64, sha256) to: Attentive (khmms.allbirds.com, before I pressed submit); Meta (Facebook) (www.facebook.com); Pinterest (ct.pinterest.com); TikTok (analytics-ipv6.tiktokw.us, analytics.tiktok.com).
+
+Evidence (network log, hashes, screenshots and run record): /case/allbirds.com/20261129T043242-5aaa
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

@@ -1,0 +1,18 @@
+To: privacy@tentree.com
+Subject: Erasure request for mira.bc4943+tentreecom-6d14@agentmail.to
+
+To the privacy team at tentree.com,
+
+I signed up to your newsletter at https://www.tentree.com/ with the address mira.bc4943+tentreecom-6d14@agentmail.to on 2026-11-29 05:53 UTC, from NL (EU). Before typing it I clicked "Decline" on your cookie banner ("Hey, are you in the right place? Canada, EN [$CAD] Canada, FR [$CAD] United States, EN [$USD] Europe, EN [€EUR] United K…").
+
+Your site then sent this address (base64) to: Attentive (aehvf.tentree.com, before I pressed submit).
+Your privacy policy (https://www.tentree.com/policies/privacy-policy) does not name Attentive (checked: attentive, attentivemobile, attn, attntags; 6 pages).
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/tentree.com/20261129T055228-abe3
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+tentreecom-6d14@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

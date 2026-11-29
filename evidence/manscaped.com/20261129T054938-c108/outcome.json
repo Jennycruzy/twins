@@ -1,0 +1,20 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "manscaped.com is SAFE to sign up for this visitor (NL/EU). I sent a twin (Mira, mira.bc4943+manscapedcom-a2d5@agentmail.to) twice. Both times I refused cookies by clicking \"Reject Non-Essential\" on the privacy banner, typed the twin's email into the newsletter box, and submitted. On both fresh runs no outside company received the email — only the shop itself (www.manscaped.com). One note: after submitting, the confirmation page sat behind a Cloudflare \"Just a moment...\" check, so I could not see the final confirmation screen, but the recorder showed no leak to any third party."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test manscaped.com in 30 days to confirm the newsletter sign-up still does not leak the email to outside companies."
+  }
+ ],
+ "summary": "manscaped.com is SAFE to sign up for this NL/EU visitor. I sent twin Mira (mira.bc4943+manscapedcom-a2d5@agentmail.to) on two fresh visits. Each time I refused cookies via \"Reject Non-Essential\" on the privacy banner, typed the twin's email into the newsletter sign-up box, and submitted. On both runs the recorder showed no outside company received the email — only the shop itself (www.manscaped.com). The verdict check returned SAFE. One caveat: after submitting, the confirmation page stayed behind a Cloudflare \"Just a moment...\" bot check, so I could not view the final confirmation screen, but no third-party leak was detected. I told the owner the result and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

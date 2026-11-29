@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "mvmt.com",
+ "url": "https://www.mvmt.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Use Required Cookies Only",
+ "bannerText": "#onetrust-banner-sdk .onetrust-vendors-list-handler{cursor:pointer;color:#1f96db;font-size:inherit;font-weight:bold;text-decoration:none;margin-left:5px;white-space:normal;word-wrap:break-word;text-align:left}#onetrust-banner-sdk .onetrust-vendors-list-handler:hover{color:#1f96db}#onetrust-banner-sdk:focus{outline:2px solid #000;outline-offset:-2px}#onetrust-banner-sdk a:focus{outline:2px solid #000}#onetrust-banner-sdk #onetrust-accept-btn-handler,#onetrust-banner-sdk #onetrust-reject-all-handl",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4549,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.5 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T05:44:21.501Z",
+ "twinEmailSha256": "e66d0afc44938ab0dd5611e500f291b025c4fed715d7069114785c0c0c5a5b22",
+ "chainHead": ""
+}

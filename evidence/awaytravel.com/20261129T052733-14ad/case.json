@@ -1,0 +1,23 @@
+{
+ "case": "20261129T052733-14ad",
+ "shop": "awaytravel.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+awaytravelcom-6b7c@agentmail.to"
+ },
+ "goal": "Check awaytravel.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "NOT_RUN",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no run reached the sign-up box"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:32:21.497Z"
+}

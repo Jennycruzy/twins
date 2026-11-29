@@ -1,0 +1,23 @@
+{
+ "case": "20261129T054938-c108",
+ "shop": "manscaped.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+manscapedcom-a2d5@agentmail.to"
+ },
+ "goal": "Check manscaped.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "SAFE",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "no outside company got the email on 2 fresh runs"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:52:22.433Z"
+}

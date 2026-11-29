@@ -1,0 +1,20 @@
+{
+ "research": null,
+ "policyLines": {},
+ "letters": [],
+ "said": [
+  "I could not test awaytravel.com for the Leak Board this time. I sent a twin (Mira, mira.bc4943+awaytravelcom-6b7c@agentmail.to) to the site twice in a clean room, but both times the page only loaded its title (\"Away: Built for modern travel\") and showed no content at all — no cookie banner and no newsletter sign-up box to type the email into. This usually means the page did not fully render in the test room (heavy scripts, a bot check, or a block for the NL visitor). Because I never reached a sign-up box, I cannot say whether it is safe or unsafe. No email was shared with anyone. I'd suggest we try again later."
+ ],
+ "reminders": [
+  {
+   "days": 7,
+   "why": "Re-test awaytravel.com in 7 days; the page did not render this time so the sign-up could not be tested."
+  }
+ ],
+ "summary": "I checked awaytravel.com for the Leak Board but could not complete the test. I created a twin (Mira, mira.bc4943+awaytravelcom-6b7c@agentmail.to) and made two fresh visits in a clean sealed room. Both times the homepage loaded only its title (\"Away: Built for modern travel\") and rendered zero interactive elements — no cookie/consent banner appeared and no newsletter sign-up box could be found or typed into. This points to the page not fully rendering in the room (heavy scripts, a bot check, or a block for the NL visitor), which I did not try to bypass. The verdict was NOT_RUN: no run reached the sign-up box, so no email was shared with any company and I cannot judge the shop safe or unsafe. I told the person plainly, and scheduled a re-test in 7 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

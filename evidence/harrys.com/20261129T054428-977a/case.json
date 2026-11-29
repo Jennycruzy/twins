@@ -1,0 +1,22 @@
+{
+ "case": "20261129T054428-977a",
+ "shop": "harrys.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+harryscom-d6d1@agentmail.to"
+ },
+ "goal": "Check harrys.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "SAFE",
+  "confirmed": [],
+  "maybe": [],
+  "reason": "only one run finished; a leak needs two"
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:49:36.679Z"
+}

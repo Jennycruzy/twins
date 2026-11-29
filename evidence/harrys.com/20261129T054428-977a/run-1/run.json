@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "harrys.com",
+ "url": "https://www.harrys.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Use necessary cookies only",
+ "bannerText": ".cookieconsent-optin-preferences,.cookieconsent-optin-statistics,.cookieconsent-optin-marketing,.cookieconsent-optin{display:none;}.cookieconsent-optout-preferences,.cookieconsent-optout-statistics,.cookieconsent-optout-marketing,.cookieconsent-optout{display:block;display:initial;}",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4371,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.4 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": false,
+ "startedAt": "2026-11-29T05:47:42.619Z",
+ "twinEmailSha256": "07fc9712e7054aae7c47436f1343482a6b5d2e000475f9172294baa6fe0e771a",
+ "chainHead": "172e92418df01b7e7c90dd18250c4c7ab7c5a55120e88e91953842fea1201168"
+}

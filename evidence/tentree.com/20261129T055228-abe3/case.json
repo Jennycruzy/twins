@@ -1,0 +1,40 @@
+{
+ "case": "20261129T055228-abe3",
+ "shop": "tentree.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+tentreecom-6d14@agentmail.to"
+ },
+ "goal": "Check tentree.com for the Leak Board: is it safe to sign up?",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Attentive"
+  ],
+  "maybe": [],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "aehvf.tentree.com",
+   "attentivemobile.com",
+   "*.attentivemobile.com",
+   "attn.tv",
+   "*.attn.tv",
+   "attntags.com",
+   "*.attntags.com"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T05:56:19.005Z"
+}
