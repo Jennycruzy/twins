@@ -6,10 +6,11 @@ import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Agent, type Step } from '../agent/agent.ts';
-import { OllamaModel } from '../connectors/ollama.ts';
+import { OllamaModel, budgetLeft } from '../connectors/ollama.ts';
 import { LocalRoom, SpriteRoom, type Room } from '../room/client.ts';
 import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
 import { handleInbound, startPolling } from './mailroom.ts';
+import { fileCase } from '../connectors/box.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -114,6 +115,12 @@ export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => 
       send(l, 'case', { case: agent.caseId, shop: agent.shop });
       const c = await agent.run();
       send(l, 'verdict', { verdict: c.verdict, twin: c.twin, lock: c.lock, case: c.case, shop: c.shop });
+      // A copy of the whole case goes to the owner's Box. A Box problem never spoils the run.
+      if (process.env.TWINS_CONN_BOX) {
+        fileCase(agent.dir, c.shop, c.case, c.verdict.verdict)
+          .then((r) => send(l, 'box', { folder: r.folder, files: Object.keys(r.files).length }))
+          .catch((e) => console.error('box', String(e).slice(0, 300)));
+      }
     } catch (e) {
       l.error = String((e as Error).message ?? e);
       send(l, 'error', { error: l.error });
@@ -243,6 +250,12 @@ const server = createServer(async (req, res) => {
 
 // The board sweep: the agent works through the shop lists by itself, re-testing nothing it checked
 // in the last TWINS_SWEEP_SKIP_HOURS. Started by TWINS_SWEEP_LISTS="shops/us-dtc.txt,shops/eu-uk.txt".
+// Case folders are named by start time: 20261129T053643-c016.
+function triedAt(id: string): number {
+  const m = id.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
+  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0;
+}
+
 async function sweep(lists: string[]) {
   const skip = Number(process.env.TWINS_SWEEP_SKIP_HOURS ?? 20) * 3600_000;
   const shops = lists.flatMap((f) => readFileSync(join(here, '..', '..', f), 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')));
@@ -250,13 +263,20 @@ async function sweep(lists: string[]) {
     const url = normaliseShop(sh);
     if (!url) continue;
     const host = new URL(url).hostname.replace(/^www\./, '');
-    const last = loadCases().filter(({ c }) => c.shop === host && c.verdict.verdict !== 'NOT_RUN').map(({ c }) => Date.parse(c.finishedAt));
-    if (last.length && Date.now() - Math.max(...last) < skip) continue;
+    // Any attempt counts, finished or not, so a restart never pays for the same shop twice.
+    const tries = existsSync(join(EVIDENCE, host)) ? readdirSync(join(EVIDENCE, host)).map(triedAt).filter((t) => t > 0) : [];
+    if (tries.length && Date.now() - Math.max(...tries) < skip) continue;
+    // Money kept back for recording and judge runs is never spent by the sweep.
+    const reserve = Number(process.env.TWINS_RESERVE_CALLS ?? 0);
+    if (budgetLeft().calls <= reserve + 60) {
+      console.log(JSON.stringify({ sweep: 'stopped', why: `only the reserve is left (${budgetLeft().calls} calls)` }));
+      return;
+    }
     const l = startGoal(url, `Check ${host} for the Leak Board: is it safe to sign up?`, undefined, true);
     while (!l.done) await new Promise((r) => setTimeout(r, 5000));
     console.log(JSON.stringify({ sweep: host, case: l.caseId, error: l.error ?? '' }));
     // No model, no agent: stop instead of marking the rest of the list as failed.
-    if (/\b402\b|usage credits/i.test(l.error ?? '')) {
+    if (/\b402\b|usage credits|spending limit/i.test(l.error ?? '')) {
       console.log(JSON.stringify({ sweep: 'stopped', why: 'the model connector is out of credit' }));
       return;
     }

@@ -4,7 +4,7 @@
 
 export const GATEWAY = process.env.TWINS_GATEWAY ?? 'https://api.sprites.dev/v1/gateway';
 
-export type Provider = 'ollama' | 'agentmail' | 'apify' | 'pinecone' | 'warden';
+export type Provider = 'ollama' | 'agentmail' | 'apify' | 'pinecone' | 'warden' | 'box';
 
 interface Conn {
   provider: string; // gateway provider slug
@@ -17,7 +17,7 @@ let table: Partial<Record<Provider, Conn>> | null = null;
 export async function connections(): Promise<Partial<Record<Provider, Conn>>> {
   if (table) return table;
   const t: Partial<Record<Provider, Conn>> = {};
-  const names: Provider[] = ['ollama', 'agentmail', 'apify', 'pinecone', 'warden'];
+  const names: Provider[] = ['ollama', 'agentmail', 'apify', 'pinecone', 'warden', 'box'];
   for (const n of names) {
     const v = process.env['TWINS_CONN_' + n.toUpperCase().replaceAll('-', '_')];
     if (v && v.includes('/')) {
@@ -42,7 +42,12 @@ export async function call(name: Provider, path: string, init: RequestInit & { j
     headers.set('content-type', 'application/json');
     body = JSON.stringify(init.json);
   }
-  const res = await fetch(url, { ...init, headers, body, signal: init.signal ?? AbortSignal.timeout(180_000) });
+  // The gateway sometimes answers 502/503 for a moment ("sprite lookup temporarily unavailable"); try again.
+  let res = await fetch(url, { ...init, headers, body, signal: init.signal ?? AbortSignal.timeout(180_000) });
+  for (let i = 1; i <= 4 && (res.status === 502 || res.status === 503); i++) {
+    await new Promise((r) => setTimeout(r, 1500 * i));
+    res = await fetch(url, { ...init, headers, body, signal: init.signal ?? AbortSignal.timeout(180_000) });
+  }
   if (res.status === 401) throw new NeedsSprite(`connector "${name}" answered 401: connector calls only work from inside a Sprite`);
   return res;
 }

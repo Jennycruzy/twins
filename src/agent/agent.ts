@@ -106,6 +106,9 @@ How to work:
 - Write to the person in plain, short words. Name the shop, what you clicked, and who got the email.`;
 }
 
+const RECENT = 6;
+const KEEP_FULL = new Set(['run_finish', 'verdict', 'research', 'policy_lookup', 'twin_create', 'lock']);
+
 export class Agent {
   o: AgentOptions;
   caseId: string;
@@ -151,7 +154,7 @@ export class Agent {
       { role: 'system', content: systemPrompt(this.o.shopUrl, this.o.goal, visitor) },
       { role: 'user', content: this.o.goal },
     ];
-    const max = this.o.maxSteps ?? 70;
+    const max = this.o.maxSteps ?? Number(process.env.TWINS_MAX_STEPS ?? 40);
     let finished = false;
     for (let n = 1; n <= max && !finished; n++) {
       const reply = await this.o.model.chat(messages, TOOLS);
@@ -173,7 +176,7 @@ export class Agent {
         }
         const { reason, ...rest } = args;
         this.log({ n, t: new Date().toISOString(), tool: name, reason: String(reason ?? ''), args: rest, result: result.text, screenshot: result.screenshot, ms: Math.round(performance.now() - t0) });
-        messages.push({ role: 'tool', tool_name: name, content: JSON.stringify({ result: result.text, ...(result.data ? { data: result.data } : {}) }).slice(0, 12000) });
+        messages.push({ role: 'tool', tool_name: name, content: JSON.stringify({ result: result.text, ...(result.data ? { data: result.data } : {}) }).slice(0, KEEP_FULL.has(name) ? 6000 : 4000) });
         if (name === 'done') finished = true;
       }
       // Keep context small: old page looks are dropped once newer ones exist.
@@ -182,9 +185,17 @@ export class Agent {
     return this.save();
   }
 
+  // Every call resends the conversation, so old results are shortened. The last few stay whole;
+  // results later steps still need (hosts, addresses, verdicts) keep their first part.
   private trim(messages: ChatMessage[]) {
-    const looks = messages.map((m, i) => (m.role === 'tool' && m.tool_name === 'room_look' ? i : -1)).filter((i) => i >= 0);
+    const tools = messages.map((m, i) => (m.role === 'tool' ? i : -1)).filter((i) => i >= 0);
+    const looks = tools.filter((i) => messages[i].tool_name === 'room_look');
     for (const i of looks.slice(0, -2)) messages[i] = { ...messages[i], content: '{"result":"(older page view removed)"}' };
+    for (const i of tools.slice(0, -RECENT)) {
+      const m = messages[i];
+      const cap = KEEP_FULL.has(m.tool_name ?? '') ? 1500 : 300;
+      if (m.content.length > cap) messages[i] = { ...m, content: m.content.slice(0, cap) + '…(shortened)' };
+    }
   }
 
   // Only visits made with the final lock decide whether the lock works.
