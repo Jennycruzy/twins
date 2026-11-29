@@ -88,7 +88,7 @@ async function open(body: any): Promise<object> {
   if (blocked.length) {
     await ctx.route('**/*', (route) => {
       const h = new URL(route.request().url()).hostname.toLowerCase();
-      if (blocked.some((b) => h === b || h.endsWith('.' + b))) return route.abort('blockedbyclient');
+      if (blocked.map((b) => b.replace(/^\*\./, '')).some((b) => h === b || h.endsWith('.' + b))) return route.abort('blockedbyclient');
       return route.continue();
     });
   }

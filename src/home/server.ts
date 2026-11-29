@@ -1,5 +1,6 @@
 // Home: the agent's always-on Sprite. Serves the Twin Room and Leak Board, takes goals from
 // the page and from email, streams every agent step live, and keeps the evidence.
+import '../config.ts';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, normalize, extname, dirname } from 'node:path';
@@ -12,9 +13,6 @@ import { handleInbound } from './mailroom.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-// Non-secret config (connection ids, room names) for the home Sprite.
-const ENV_FILE = process.env.TWINS_ENV_FILE ?? '/home/sprite/twins.env';
-if (existsSync(ENV_FILE)) for (const l of readFileSync(ENV_FILE, 'utf8').split('\n')) { const i = l.indexOf('='); if (i > 0 && !process.env[l.slice(0, i)]) process.env[l.slice(0, i)] = l.slice(i + 1); }
 const WEB = join(here, '..', '..', 'web');
 const PORT = Number(process.env.PORT ?? 8080);
 

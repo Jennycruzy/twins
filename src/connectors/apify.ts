@@ -34,12 +34,14 @@ export async function crawlPolicies(shopUrl: string, maxPages = 12): Promise<Pag
 }
 
 // Facts the letter needs, pulled from crawled text by fixed patterns (the model may add, never replace).
-export function facts(pages: Page[]): { privacyEmails: string[]; policyUrl: string } {
-  const emails = new Set<string>();
+export function facts(pages: Page[]): { privacyEmails: string[]; otherEmails: string[]; policyUrl: string } {
+  const privacy = new Set<string>();
+  const other = new Set<string>();
   for (const p of pages) for (const m of p.text.matchAll(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)) {
-    const e = m[0].toLowerCase();
-    if (/privacy|dpo|data|legal|gdpr|compliance/.test(e)) emails.add(e);
+    const e = m[0].toLowerCase().replace(/\.$/, '');
+    if (/privacy|dpo|dataprotection|data-protection|gdpr|legal|compliance/.test(e)) privacy.add(e);
+    else other.add(e);
   }
   const policy = pages.find((p) => /privacy/i.test(p.url)) ?? pages[0];
-  return { privacyEmails: [...emails], policyUrl: policy?.url ?? '' };
+  return { privacyEmails: [...privacy], otherEmails: [...other].slice(0, 5), policyUrl: policy?.url ?? '' };
 }

@@ -31,7 +31,8 @@ export async function handleInbound(payload: any): Promise<void> {
   const subject: string = String(m.subject ?? '');
   const text: string = String(m.extracted_text ?? m.text ?? '').slice(0, 6000);
   if (inbox === FRONT) return frontDoor(m.message_id, from, subject, text);
-  return twinMail(inbox, m.message_id, from, subject, text);
+  const to: string[] = Array.isArray(m.to) ? m.to.map(String) : [String(m.to ?? '')];
+  return twinMail(inbox, m.message_id, from, subject, text, to);
 }
 
 async function frontDoor(id: string, from: string, subject: string, text: string) {
@@ -70,8 +71,9 @@ async function classify(question: string, options: string[]): Promise<string> {
   return options.find((o) => w.startsWith(o)) ?? options[options.length - 1];
 }
 
-async function twinMail(inbox: string, id: string, from: string, subject: string, text: string) {
-  const c = loadCases().find(({ c }) => c.twin.email && c.twin.email.split('@')[0] === inbox.split('@')[0]);
+async function twinMail(inbox: string, id: string, from: string, subject: string, text: string, toAddrs: string[]) {
+  // The address the mail was sent to names the shop: base+<shop>-<code>@agentmail.to.
+  const c = loadCases().reverse().find(({ c }) => c.twin.email && toAddrs.some((t) => t.toLowerCase().includes(c.twin.email.toLowerCase())));
   const shop = c?.c.shop ?? 'the shop';
   const fromDomain = from.split('@')[1]?.replace(/>.*/, '') ?? '';
   const who = await classify(`This address was only ever given to ${shop}. A message arrived from the domain "${fromDomain}" with subject "${subject}". Text: "${text.slice(0, 1500)}". Is the sender the shop itself (or its own mail service), a stranger (a different company), or a scam?`, ['shop', 'stranger', 'scam']);

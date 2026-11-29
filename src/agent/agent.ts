@@ -10,7 +10,7 @@ import { unmask } from '../unmask.ts';
 import { selfCheck, type Consent, type RunClass } from '../classify.ts';
 import { classifyRunDir, writeManifest, saveCase, caseDir, sha, type CaseFile, type RunMeta } from '../evidence.ts';
 import { normaliseEmail } from '../needles.ts';
-import { ROLES_VERSION } from '../roles.ts';
+import { ROLES_VERSION, VENDORS, vendorFor } from '../roles.ts';
 import { mail } from '../connectors/agentmail.ts';
 import { pine, chunk } from '../connectors/pinecone.ts';
 import { crawlPolicies, facts } from '../connectors/apify.ts';
@@ -101,7 +101,7 @@ How to work:
 - Then run_finish with an honest account of what you clicked. If you cannot reach a box (bot check, captcha, no box), run_finish with reached_box=false. Never try to get around a bot check.
 - Do a second fresh visit the same way (restore, open, refuse, sign up, run_finish). A leak only counts if it repeats.
 - Then call verdict.
-- If UNSAFE: lock the hosts of the confirmed recipients (exact hosts shown in run_finish results), then one more fresh visit to prove the lock works, then research, policy_lookup for the main recipients, letter_send to the privacy address research found, tell_owner with the result and the twin's address, schedule a re-test, and done.
+- If UNSAFE: lock the hosts of the confirmed recipients (exact hosts shown in run_finish results), then one more fresh visit to prove the lock works, then research, policy_lookup for the main recipients, letter_send to the privacy address research found (if none, the general contact address it found), tell_owner with the result and the twin's address, schedule a re-test, and done.
 - If SAFE: tell_owner it is safe for this visitor, schedule a re-test later, done. If MAYBE: one more fresh visit before deciding. If NOT_RUN: tell_owner plainly why it could not be tested, done.
 - Write to the person in plain, short words. Name the shop, what you clicked, and who got the email.`;
 }
@@ -186,6 +186,13 @@ export class Agent {
     for (const i of looks.slice(0, -2)) messages[i] = { ...messages[i], content: '{"result":"(older page view removed)"}' };
   }
 
+  // Only visits made with the final lock decide whether the lock works.
+  finalLockRuns(): string[] {
+    const key = JSON.stringify(this.lockRules);
+    return this.lockRuns.filter((r) => this.runLock.get(r) === key);
+  }
+  runLock = new Map<string, string>();
+
   save(): CaseFile {
     const c: CaseFile = {
       case: this.caseId,
@@ -198,8 +205,8 @@ export class Agent {
       lock: this.locked.length
         ? {
             hosts: this.locked,
-            result: this.lockRuns.length ? (this.lockRuns.every((r) => { const x = this.runClasses.get(r); return x !== null && x !== undefined && !x.leak; }) ? 'CLEAN' : 'STILL_LEAKS') : 'NOT_RUN',
-            signupStillWorks: this.lockRuns.some((r) => this.runClasses.get(r) !== null),
+            result: this.finalLockRuns().length ? (this.finalLockRuns().every((r) => { const x = this.runClasses.get(r); return x !== null && x !== undefined && !x.leak; }) ? 'CLEAN' : 'STILL_LEAKS') : 'NOT_RUN',
+            signupStillWorks: this.finalLockRuns().some((r) => this.runClasses.get(r) !== null),
           }
         : undefined,
       jev: this.jev,
@@ -227,6 +234,15 @@ export class Agent {
           this.twin = { name: first, email: `${user}@twins-local.invalid`, local: true };
           return { text: `created twin ${first} with address ${this.twin.email} (local test address, no inbox)` };
         }
+        // One real inbox holds every twin; each shop gets its own address on it, so any mail
+        // (and any leak) is tied to exactly one shop.
+        const base = process.env.TWINS_TWIN_INBOX;
+        if (base) {
+          const tag = `${this.shop.replace(/[^a-z0-9]/g, '').slice(0, 20)}-${randomBytes(2).toString('hex')}`;
+          const email = base.replace('@', `+${tag}@`);
+          this.twin = { name: first, email, inbox: base };
+          return { text: `created twin ${first} with address ${email} (delivered to the twin inbox)` };
+        }
         const inbox = await mail.createInbox(user, `${first} ${String.fromCharCode(65 + (randomBytes(1)[0] % 26))}`);
         this.twin = { name: first, email: inbox.email, inbox: inbox.inbox_id };
         return { text: `created twin ${first} with inbox ${inbox.email}` };
@@ -242,6 +258,7 @@ export class Agent {
         if (!this.lastRestore) return { text: 'restore the room first so the visit starts clean' };
         const run = `run-${this.runs.length + this.lockRuns.length + 1}`;
         this.currentRun = run;
+        this.lastLookBanner = '';
         const r = await room.act('/open', { url: a.url ?? this.o.shopUrl, email: this.twin.email, run: `${this.caseId}-${run}` });
         if (!r.ok) return { text: `page did not load: ${r.error}` };
         return { text: `opened ${a.url ?? this.o.shopUrl} (HTTP ${r.status}, "${r.title}"); recorder running${this.locked.length ? `; lock on: ${this.locked.length} hosts denied` : ''}` };
@@ -290,9 +307,19 @@ export class Agent {
       }
       case 'lock': {
         const seen = new Set<string>();
-        for (const r of this.runs) for (const x of this.runClasses.get(r)?.recipients ?? []) x.hosts.forEach((h) => seen.add(h));
-        const hosts = (a.hosts as string[]).map((h) => String(h).toLowerCase()).filter((h) => seen.has(h));
-        if (!hosts.length) return { text: 'none of those hosts were seen in this case; lock only hosts from the evidence' };
+        for (const r of [...this.runs, ...this.lockRuns]) for (const x of this.runClasses.get(r)?.recipients ?? []) x.hosts.forEach((h) => seen.add(h));
+        const asked = (a.hosts as string[]).map((h) => String(h).toLowerCase()).filter((h) => seen.has(h));
+        if (!asked.length) return { text: 'none of those hosts were seen in this case; lock only hosts from the evidence' };
+        // Trackers hop to another address once one is blocked, so each company's whole family of
+        // domains from the published table is refused too (never the shop's own domain or host).
+        const family = new Set<string>();
+        const companyOf = new Map<string, string>();
+        for (const r of [...this.runs, ...this.lockRuns]) for (const x of this.runClasses.get(r)?.recipients ?? []) x.hosts.forEach((h) => companyOf.set(h, x.company));
+        for (const h of asked) {
+          const v = vendorFor(h) ?? VENDORS.find((x) => x.company === companyOf.get(h)) ?? null;
+          if (v && v.role !== 'first-party') v.suffixes.forEach((x) => { family.add(x); family.add(`*.${x}`); });
+        }
+        const hosts = [...new Set([...this.locked, ...asked, ...family])];
         const r = await room.lock(hosts);
         this.locked = hosts;
         this.lockRules = r.rules;
@@ -304,7 +331,7 @@ export class Agent {
         const recs = pages.flatMap((p, i) => chunk(p.text).map((t, k) => ({ _id: `${this.shop}-${i}-${k}`, chunk_text: t, url: p.url, shop: this.shop })));
         for (let i = 0; i < recs.length; i += 90) await pine.upsert(`policy-${this.shop}`, recs.slice(i, i + 90));
         this.research = { ...f, pages: pages.length };
-        return { text: `read ${pages.length} privacy/cookie/contact pages; privacy contacts: ${f.privacyEmails.join(', ') || 'none found'}; policy: ${f.policyUrl || 'not found'}`, data: this.research };
+        return { text: `read ${pages.length} privacy/cookie/contact pages; privacy contacts: ${f.privacyEmails.join(', ') || 'none found'}; other contacts: ${f.otherEmails.join(', ') || 'none'}; policy: ${f.policyUrl || 'not found'}`, data: this.research };
       }
       case 'policy_lookup': {
         const company = String(a.company);
@@ -362,7 +389,7 @@ export class Agent {
       visitor: this.o.visitor ?? 'IE (EU)',
       consent,
       consentClicked: String(a.clicked ?? ''),
-      bannerText: String(a.banner_text || this.lastLookBanner || '').slice(0, 600),
+      bannerText: String(this.lastLookBanner || a.banner_text || '').slice(0, 600), // the page's own text first
       room: { kind: this.o.room.kind, name: this.o.room.name, restoreMs: this.lastRestore?.ms ?? -1, restoreHow: this.lastRestore?.how ?? '', checkpoint: this.lastRestore?.checkpoint },
       lock: this.lockRules,
       reachedBox: Boolean(a.reached_box),
@@ -376,6 +403,7 @@ export class Agent {
     const { cls } = classifyRunDir(rd);
     this.runClasses.set(run, meta.reachedBox ? cls : null);
     (this.locked.length ? this.lockRuns : this.runs).push(run);
+    this.runLock.set(run, JSON.stringify(this.lockRules));
     this.currentRun = null;
     this.lastRestore = null;
     const leakers = cls.recipients.filter((r) => r.leak);

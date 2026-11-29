@@ -163,7 +163,12 @@ export function verifyCase(dir: string, c: CaseFile): { problems: Problem[]; ver
   }
   let lockClean: boolean | null = null;
   if (c.lock && c.lockRuns.length) {
-    const lr = classOf(c.lockRuns);
+    // Only visits made with the final lock rules count for the lock result.
+    const rulesOf = (r: string) => JSON.stringify(JSON.parse(readFileSync(join(dir, r, 'run.json'), 'utf8')).lock);
+    const last = rulesOf(c.lockRuns[c.lockRuns.length - 1]);
+    const finalRuns = c.lockRuns.filter((r) => rulesOf(r) === last);
+    classOf(c.lockRuns.filter((r) => !finalRuns.includes(r)));
+    const lr = classOf(finalRuns);
     lockClean = lr.every((x) => x !== null && !x.leak);
     const stored = c.lock.result === 'CLEAN';
     if (lockClean !== stored) problems.push({ where: `${c.shop}/${c.case}`, what: `stored lock result ${c.lock.result} but evidence gives ${lockClean ? 'CLEAN' : 'STILL_LEAKS'}` });

@@ -4,6 +4,8 @@ import { call, callJson } from './gateway.ts';
 
 const V = { 'X-Pinecone-Api-Version': '2026-07' };
 const INDEX = process.env.TWINS_PINECONE_INDEX ?? 'twins';
+// The connector only matches plain names, so namespaces keep to letters, digits and dashes.
+const nsName = (ns: string) => ns.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 
 export const pine = {
   async createIndex(name = 'twins'): Promise<any> {
@@ -15,17 +17,22 @@ export const pine = {
   },
   async upsert(ns: string, records: Array<{ _id: string; chunk_text: string; [k: string]: string }>): Promise<void> {
     const body = records.map((r) => JSON.stringify(r)).join('\n');
-    const res = await call('pinecone', `/indexes/${INDEX}/records/namespaces/${encodeURIComponent(ns)}/upsert`, { method: 'POST', body, headers: { ...V, 'content-type': 'application/x-ndjson' } });
+    const res = await call('pinecone', `/indexes/${INDEX}/records/namespaces/${nsName(ns)}/upsert`, { method: 'POST', body, headers: { ...V, 'content-type': 'application/x-ndjson' } });
     if (!res.ok) throw new Error(`pinecone upsert -> ${res.status}: ${(await res.text()).slice(0, 200)}`);
   },
+  // The connector allows /embed and /query: embed the question, then query by vector.
   async search(ns: string, text: string, topK = 5): Promise<Array<{ id: string; score: number; fields: Record<string, string> }>> {
-    const r = await callJson('pinecone', `/indexes/${INDEX}/records/namespaces/${encodeURIComponent(ns)}/search`, {
+    const e = await callJson('pinecone', '/embed', {
       method: 'POST',
       headers: V,
-      json: { query: { inputs: { text }, top_k: topK }, fields: ['chunk_text', 'url', 'shop'] },
+      json: { model: 'llama-text-embed-v2', parameters: { input_type: 'query', truncate: 'END' }, inputs: [{ text }] },
     });
-    return (r.result?.hits ?? []).map((h: any) => ({ id: h._id, score: h._score, fields: h.fields }));
+    const vector = e.data?.[0]?.values;
+    if (!vector) throw new Error('pinecone embed returned no vector');
+    const r = await callJson('pinecone', `/indexes/${INDEX}/query`, { method: 'POST', headers: V, json: { namespace: nsName(ns), vector, topK, includeMetadata: true } });
+    return (r.matches ?? []).map((m: any) => ({ id: m.id, score: m.score, fields: m.metadata ?? {} }));
   },
+
 };
 
 export function chunk(text: string, size = 900, overlap = 150): string[] {
