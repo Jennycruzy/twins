@@ -16,6 +16,10 @@ Every line below is written by `twins readme` from the evidence in this repo, an
 - **3 of 7 shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: allbirds.com → Meta (Facebook), Pinterest, TikTok; ruggable.com → an identity-graph domain, Pinterest; tentree.com → Attentive.
 - **Fly's network lock stopped 3 of 3 of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.
 - **Mira has died 36 times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.
+- **In allbirds.com's own words:** The policy never names Meta (Facebook), Pinterest, TikTok; the sister's email went to Meta (Facebook), Pinterest, TikTok anyway.
+- **In ruggable.com's own words:** its privacy policy says "If you block or reject cookies, not all of the tracking described here will stop." The policy never names an identity-graph domain; the sister's email went to an identity-graph domain anyway.
+- **In tentree.com's own words:** its privacy policy says "If we need to use or disclose any Personal Information in a way not identified in this Privacy Policy, we will notify you and/or obtain consent as required under applicable privacy laws." The policy never names Attentive; the sister's email went to Attentive anyway.
+- **The sealed room holds no keys.** Every connector called from inside it answers 403 (`twins sealed-check`).
 - **14 sisters, one address per shop.** No shop has ever seen the owner's real email.
 - **1 legal demand sent from a woman who does not exist, and tentree.com wrote back.** Replies are read and judged by the agent.
 - **417 evidence files filed in Box,** one folder per case; `twins verify --box` downloads every copy and checks its hash.

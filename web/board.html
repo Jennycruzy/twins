@@ -22,16 +22,19 @@
   const fam = await (await fetch('/api/family')).json();
   const T = fam.totals;
   document.getElementById('family-line').innerHTML = `Mira has <b>${T.sisters}</b> sisters. <b>${T.buried}</b> are buried. She has died <b>${T.deaths}</b> times, wiped back to a clean computer between visits. Her sisters have sent <b>${T.letters}</b> legal demand${T.letters === 1 ? '' : 's'} and filed <b>${T.inBox}</b> pieces of evidence in Box.`;
-  const said = (c) => /decline|reject|refuse|deny|necessary|opt out/i.test(c) ? `She ${TW.esc(c)} on the cookie banner.` : 'Nobody offered her a cookie choice.';
+  const said = (c) => /^GPC/.test(c) ? `Her browser said "do not sell or share" (GPC)${/clicked/.test(c) ? ' and she ' + TW.esc(c.replace(/^GPC signal on, /, '')) : ''}.` : /decline|reject|refuse|deny|necessary|opt out/i.test(c) ? `She ${TW.esc(c)} on the cookie banner.` : 'Nobody offered her a cookie choice.';
   const day = (t) => t ? new Date(t).toUTCString().slice(5, 16) : '';
+  if (fam.sealed) document.getElementById('family-line').insertAdjacentHTML('afterend', `<p class="sealed">Her sealed room holds no keys. Checked ${TW.esc(fam.sealed.checkedAt.slice(0, 16).replace('T', ' '))} UTC from inside it: ${Object.entries(fam.sealed.results).map(([k, v]) => `${TW.esc(k)} <b>${v}</b>`).join(' · ')}.</p>`);
   document.getElementById('yard').innerHTML = fam.sisters.map((m) => {
     const link = `/case/${TW.esc(m.shop)}/${TW.esc(m.case)}`;
     if (m.state === 'buried') return `<a class="stone" href="${link}">
       <div class="rip">Here lies</div><div class="who-n">${TW.esc(m.name)} #${m.n}</div>
       <div class="shop">${TW.esc(m.shop)}</div>
       <div class="epitaph">${said(m.clicked)}<br>They gave her to <b>${TW.esc(m.givenTo.join(', '))}</b>.</div>
-      <div class="after">${/clean/.test(m.lock) ? 'Fly locked the exits. On her next visit, nothing got out. ' : ''}${m.letter?.sent ? 'Her eulogy was a legal demand to ' + TW.esc(m.letter.to) + '.' : ''}${m.replies.length ? ' They wrote back (' + TW.esc(m.replies[0].answer) + ').' : ''}</div>
-      <div class="dates">${day(m.born)} · died ${m.deaths} times${m.ghost ? ' · her ghost returns ' + day(m.ghost.due) : ''}</div></a>`;
+      ${m.ownWords?.quotes?.length ? `<blockquote class="own">“${TW.esc(m.ownWords.quotes[0].text)}”<cite>${TW.esc(m.shop)}'s own privacy policy</cite></blockquote>` : ''}
+      ${m.ownWords?.notNamed?.length ? `<div class="unnamed">Their policy never names ${TW.esc(m.ownWords.notNamed.join(', '))}.</div>` : ''}
+      <div class="after">${/clean/.test(m.lock) ? `Fly locked ${m.lockedHosts?.length ?? ''} exits. On her next visit, nothing got out. ` : ''}${m.letter?.sent ? 'Her eulogy was a legal demand to ' + TW.esc(m.letter.to) + '.' : ''}${m.replies.length ? ' They wrote back (' + TW.esc(m.replies[0].answer) + ').' : ''}</div>
+      <div class="dates">${day(m.born)} · died ${m.deaths} times${m.restoreMs > 0 ? ` · reborn in ${(m.restoreMs / 1000).toFixed(1)} s` : ''}${m.ghost ? ' · her ghost returns ' + day(m.ghost.due) : ''}</div></a>`;
     if (m.state === 'living') return `<a class="alive" href="${link}">
       <div class="rip">Alive</div><div class="who-n">${TW.esc(m.name)} #${m.n}</div>
       <div class="shop">${TW.esc(m.shop)}</div>
@@ -41,7 +44,7 @@
   }).join('');
   const { board, verified, problems } = await (await fetch('/api/board')).json();
   document.getElementById('verified').textContent = verified ? `All ${board.shopsTested} rows recomputed from raw evidence and checked against their hashes.` : `${problems.length} evidence problems found: ${problems.slice(0,3).map(p=>p.where+': '+p.what).join('; ')}`;
-  document.getElementById('rows').innerHTML = board.rows.map(r => `<tr><td><a href="/case/${TW.esc(r.shop)}/${TW.esc(r.case)}">${TW.esc(r.shop)}</a></td><td><span class="tag ${r.verdict}">${r.verdict.replace('_',' ')}</span></td><td class="who">${TW.esc(r.confirmed.join(', ') || '-')}</td><td>${TW.esc(r.consent)}</td><td>${TW.esc(r.visitor)}</td><td>${TW.esc(r.lock || '-')}</td><td class="small">${TW.esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC</td></tr>`).join('');
+  document.getElementById('rows').innerHTML = board.rows.map(r => `<tr><td><a href="/case/${TW.esc(r.shop)}/${TW.esc(r.case)}">${TW.esc(r.shop)}</a></td><td><span class="tag ${r.verdict}">${r.verdict.replace('_',' ')}</span></td><td class="who">${TW.esc(r.confirmed.join(', ') || '-')}</td><td>${TW.esc(/decline|reject|refuse|deny|necessary|required|opt out|^GPC/i.test(r.consent) || r.consent === 'no banner shown' ? r.consent : 'no cookie choice offered')}</td><td>${TW.esc(r.visitor)}</td><td>${TW.esc(r.lock || '-')}</td><td class="small">${TW.esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC</td></tr>`).join('');
 })();
 </script>
 </body></html>

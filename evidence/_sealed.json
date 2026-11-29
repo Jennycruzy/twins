@@ -1,0 +1,13 @@
+{
+ "room": "twins-room",
+ "checkedAt": "2026-11-29T15:01:02.300Z",
+ "results": {
+  "agentmail": 403,
+  "warden": 403,
+  "ollama": 403,
+  "box": 403,
+  "apify": 403,
+  "pinecone": 403
+ },
+ "sealed": true
+}

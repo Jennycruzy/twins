@@ -35,6 +35,7 @@ export interface AgentOptions {
   visitor?: string;
   localTwin?: boolean; // dev only: a twin address without an inbox, clearly labelled
   sendLetters?: boolean;
+  gpc?: boolean; // the sister's browser sends the Global Privacy Control signal (Sec-GPC: 1) on every visit
   maxSteps?: number;
   onStep?: (s: Step) => void;
   onSay?: (text: string) => void;
@@ -272,9 +273,9 @@ export class Agent {
         const run = `run-${this.runs.length + this.lockRuns.length + 1}`;
         this.currentRun = run;
         this.lastLookBanner = '';
-        const r = await room.act('/open', { url: a.url ?? this.o.shopUrl, email: this.twin.email, run: `${this.caseId}-${run}` });
+        const r = await room.act('/open', { url: a.url ?? this.o.shopUrl, email: this.twin.email, run: `${this.caseId}-${run}`, gpc: Boolean(this.o.gpc) });
         if (!r.ok) return { text: `page did not load: ${r.error}` };
-        return { text: `opened ${a.url ?? this.o.shopUrl} (HTTP ${r.status}, "${r.title}"); recorder running${this.locked.length ? `; lock on: ${this.locked.length} hosts denied` : ''}` };
+        return { text: `opened ${a.url ?? this.o.shopUrl} (HTTP ${r.status}, "${r.title}"); recorder running${this.o.gpc ? '; Global Privacy Control signal on' : ''}${this.locked.length ? `; lock on: ${this.locked.length} hosts denied` : ''}` };
       }
       case 'room_look': {
         const r = await room.act('/look');
@@ -403,7 +404,7 @@ export class Agent {
     const chains: Record<string, string[]> = {};
     for (const h of hosts) chains[h] = (await unmask(h)).chain;
     writeFileSync(join(rd, 'dns.json'), JSON.stringify(chains, null, 1));
-    const consent: Consent = a.consent === 'refused' ? 'refused' : a.consent === 'accepted' ? 'accepted' : 'none';
+    const consent: Consent = a.consent === 'accepted' ? 'accepted' : this.o.gpc ? 'gpc' : a.consent === 'refused' ? 'refused' : 'none';
     const meta: RunMeta = {
       run,
       shop: this.shop,
@@ -458,7 +459,7 @@ export class Agent {
       shopUrl: this.o.shopUrl,
       dateUtc: first.startedAt.slice(0, 16).replace('T', ' ') + ' UTC',
       visitorCountry: first.visitor,
-      consentAction: first.consent === 'refused' ? `clicked "${first.consentClicked}"` : 'was shown no cookie banner',
+      consentAction: first.consent === 'gpc' ? `sent the Global Privacy Control signal${first.consentClicked ? ` and clicked "${first.consentClicked}"` : ''}` : first.consent === 'refused' ? `clicked "${first.consentClicked}"` : 'was shown no cookie banner',
       bannerShort: first.bannerText.slice(0, 120),
       encoding: [...new Set(rec.flatMap((r) => r.encodings))].join(', '),
       recipients: rec.map((r) => `${r.company} (${r.hosts.join(', ')}${r.beforeSubmit ? ', before I pressed submit' : ''})`).join('; '),

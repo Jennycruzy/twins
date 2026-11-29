@@ -211,7 +211,7 @@ export function buildBoard(root = EVIDENCE): { board: Board; problems: Problem[]
       case: c.case,
       verdict: v.verdict.verdict,
       confirmed: v.verdict.confirmed,
-      consent: first ? (first.consentClicked ? `clicked "${first.consentClicked}"` : first.consent === 'none' ? 'no banner shown' : first.consent) : '',
+      consent: first ? (first.consent === 'gpc' ? `GPC signal on${first.consentClicked ? `, clicked "${first.consentClicked}"` : ''}` : first.consentClicked ? `clicked "${first.consentClicked}"` : first.consent === 'none' ? 'no banner shown' : first.consent) : '',
       visitor: first?.visitor ?? '',
       room: first ? first.room.kind : '',
       finishedAt: c.finishedAt,

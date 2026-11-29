@@ -19,10 +19,21 @@ export interface Sister {
   ghost?: { due: string; why: string }; // the re-check the agent set for itself
   inBox: number; // files of this case filed in the owner's Box
   lock: string;
+  ownWords?: { quotes: Array<{ text: string; url: string; about: string }>; notNamed: string[] };
+  restoreMs?: number; // how long Fly took to wipe her computer back to the clean checkpoint
+  lockedHosts?: string[];
 }
 
 const lines = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const read = (p: string, d: any) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : d);
+
+// A promise about the GPC signal only counts against a shop once a sister really sent GPC there.
+function ownWordsFor(dir: string, runs: string[]) {
+  const w = read(join(dir, 'ownwords.json'), undefined);
+  if (!w) return undefined;
+  const sentGpc = runs.some((r) => read(join(dir, r, 'run.json'), {}).consent === 'gpc');
+  return { ...w, quotes: (w.quotes ?? []).filter((q: any) => q.about !== 'gpc' || sentGpc) };
+}
 
 export function family(root = EVIDENCE) {
   const all = loadCases(root);
@@ -65,10 +76,15 @@ export function family(root = EVIDENCE) {
       ghost: rem ? { due: new Date(Date.parse(x.c.finishedAt) + Number(rem.days) * 86400_000).toISOString(), why: String(rem.why) } : undefined,
       inBox: Object.keys(read(join(dir, 'box.json'), { files: {} }).files).length,
       lock: r.lock,
+      ownWords: ownWordsFor(dir, x.c.runs),
+      restoreMs: read(join(dir, x.c.runs[0] ?? 'run-1', 'run.json'), { room: {} }).room?.restoreMs,
+      lockedHosts: x.c.lock?.hosts,
     };
   });
   sisters.sort((a, b) => (a.state === b.state ? a.n - b.n : a.state === 'buried' ? -1 : b.state === 'buried' ? 1 : a.state === 'living' ? -1 : 1));
+  const sealed = read(join(root, '_sealed.json'), null);
   return {
+    sealed,
     sisters,
     totals: { sisters: order.size, deaths, letters, replies, ghosts, inBox, shops: board.shopsTested, buried: board.unsafe, living: board.safe, locksClean: board.locksClean, locksTried: board.locksTried },
   };

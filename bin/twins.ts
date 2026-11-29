@@ -66,6 +66,8 @@ if (cmd === 'verify' || cmd === 'board') {
     `- **${board.unsafe} of ${board.shopsReached} shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: ${unsafe.map((r) => `${r.shop} → ${r.confirmed.join(', ')}`).join('; ')}.`,
     `- **Fly's network lock stopped ${board.locksClean} of ${board.locksTried} of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.`,
     `- **Mira has died ${T.deaths} times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.`,
+    ...family(process.env.TWINS_EVIDENCE ?? EVIDENCE).sisters.filter((m) => m.state === 'buried' && (m.ownWords?.quotes?.length || m.ownWords?.notNamed?.length)).map((m) => `- **In ${m.shop}'s own words:** ${m.ownWords!.quotes.length ? `its privacy policy says "${m.ownWords!.quotes[0].text}" ` : ''}${m.ownWords!.notNamed.length ? `The policy never names ${m.ownWords!.notNamed.join(', ')}; the sister's email went to ${m.ownWords!.notNamed.join(', ')} anyway.` : `The sister's email went to ${m.givenTo.join(', ')} anyway.`}`),
+    `- **The sealed room holds no keys.** Every connector called from inside it answers 403 (\`twins sealed-check\`).`,
     `- **${T.sisters} sisters, one address per shop.** No shop has ever seen the owner's real email.`,
     `- **${T.letters} legal demand${T.letters === 1 ? '' : 's'} sent from a woman who does not exist${replied.length ? `, and ${replied.join(', ')} wrote back` : ''}.** Replies are read and judged by the agent.`,
     `- **${T.inBox} evidence files filed in Box,** one folder per case; \`twins verify --box\` downloads every copy and checks its hash.`,
@@ -77,6 +79,28 @@ if (cmd === 'verify' || cmd === 'board') {
   const out = md.includes('<!-- /RESULTS -->') ? md.replace(/<!-- RESULTS -->[\s\S]*<!-- \/RESULTS -->/, lines.join('\n')) : md.replace('<!-- RESULTS -->', lines.join('\n'));
   writeFileSync('README.md', out);
   console.log(`README results updated: ${board.unsafe} of ${board.shopsReached}`);
+} else if (cmd === 'own-words') {
+  const { findOwnWords } = await import('../src/ownwords.ts');
+  const { board } = buildBoard(process.env.TWINS_EVIDENCE ?? EVIDENCE);
+  const { loadCases } = await import('../src/evidence.ts');
+  for (const r of board.rows.filter((x) => x.verdict === 'UNSAFE')) {
+    const x = loadCases(process.env.TWINS_EVIDENCE ?? EVIDENCE).find(({ c }) => c.shop === r.shop && c.case === r.case)!;
+    const w = await findOwnWords(r.shop, x.dir);
+    console.log(`${r.shop}: ${w.quotes.map((q) => `[${q.about}] ${q.text}`).join(' | ') || '(no sentence found)'}; never names: ${w.notNamed.join(', ') || '-'}`);
+  }
+} else if (cmd === 'sealed-check') {
+  // From the owner's machine (Sprites login): try every connector from inside the sealed room.
+  const { sprites } = await import('../src/connectors/sprites.ts');
+  const { writeFileSync } = await import('node:fs');
+  const conns = Object.entries(process.env).filter(([k, v]) => k.startsWith('TWINS_CONN_') && v?.includes('/'));
+  const results: Record<string, number> = {};
+  for (const [k, v] of conns) {
+    const out = await sprites.exec(process.env.TWINS_ROOM ?? 'twins-room', ['sh', '-c', `curl -s -o /dev/null -m 10 -w '%{http_code}' https://api.sprites.dev/v1/gateway/${v}/`]);
+    results[k.replace('TWINS_CONN_', '').toLowerCase()] = Number(out.trim()) || 0;
+  }
+  const rec = { room: process.env.TWINS_ROOM ?? 'twins-room', checkedAt: new Date().toISOString(), results, sealed: Object.values(results).every((c) => c === 403 || c === 0) };
+  writeFileSync(`${process.env.TWINS_EVIDENCE ?? EVIDENCE}/_sealed.json`, JSON.stringify(rec, null, 1));
+  console.log(JSON.stringify(rec));
 } else if (cmd === 'box-file') {
   const { fileCase } = await import('../src/connectors/box.ts');
   const { loadCases } = await import('../src/evidence.ts');
@@ -99,6 +123,6 @@ if (cmd === 'verify' || cmd === 'board') {
   console.log(JSON.stringify(c.verdict));
   if (room instanceof LocalRoom) await room.stop();
 } else {
-  console.log('usage: twins verify [--box] | twins board | twins readme | twins box-file | twins run <shop>');
+  console.log('usage: twins verify [--box] | twins board | twins readme | twins box-file | twins own-words | twins sealed-check | twins run <shop>');
   process.exit(cmd ? 1 : 0);
 }

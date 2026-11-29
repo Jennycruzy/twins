@@ -12,6 +12,7 @@ import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
 import { handleInbound, startPolling } from './mailroom.ts';
 import { fileCase } from '../connectors/box.ts';
 import { family, dueGhosts } from './family.ts';
+import { findOwnWords } from '../ownwords.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -116,9 +117,10 @@ export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => 
       send(l, 'case', { case: agent.caseId, shop: agent.shop });
       const c = await agent.run();
       send(l, 'verdict', { verdict: c.verdict, twin: c.twin, lock: c.lock, case: c.case, shop: c.shop });
-      // A copy of the whole case goes to the owner's Box. A Box problem never spoils the run.
+      // The shop's own policy sentence the capture contradicts, then a copy of the whole case to Box.
+      const own = c.verdict.verdict === 'UNSAFE' ? findOwnWords(c.shop, agent.dir).catch((e) => console.error('own words', String(e).slice(0, 200))) : Promise.resolve();
       if (process.env.TWINS_CONN_BOX) {
-        fileCase(agent.dir, c.shop, c.case, c.verdict.verdict)
+        own.then(() => fileCase(agent.dir, c.shop, c.case, c.verdict.verdict))
           .then((r) => send(l, 'box', { folder: r.folder, files: Object.keys(r.files).length }))
           .catch((e) => console.error('box', String(e).slice(0, 300)));
       }
