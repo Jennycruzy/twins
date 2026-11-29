@@ -5,6 +5,7 @@
 //    marketing is held, and mail from a company the twin never met is evidence the address travelled.
 import { appendFileSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { mail } from '../connectors/agentmail.ts';
 import { OllamaModel } from '../connectors/ollama.ts';
 import { pine } from '../connectors/pinecone.ts';
@@ -24,15 +25,15 @@ const seen = new Set<string>();
 export async function handleInbound(payload: any): Promise<void> {
   if (payload.event_type !== 'message.received') return;
   if (seen.has(payload.event_id)) return;
-  seen.add(payload.event_id);
   const m = payload.message ?? {};
   const inbox: string = m.inbox_id;
   const from: string = String(m.from_ ?? m.from ?? '');
   const subject: string = String(m.subject ?? '');
   const text: string = String(m.extracted_text ?? m.text ?? '').slice(0, 6000);
-  if (inbox === FRONT) return frontDoor(m.message_id, from, subject, text);
   const to: string[] = Array.isArray(m.to) ? m.to.map(String) : [String(m.to ?? '')];
-  return twinMail(inbox, m.message_id, from, subject, text, to);
+  if (inbox === FRONT) await frontDoor(m.message_id, from, subject, text);
+  else await twinMail(inbox, m.message_id, from, subject, text, to);
+  seen.add(payload.event_id);
 }
 
 async function frontDoor(id: string, from: string, subject: string, text: string) {
@@ -41,7 +42,10 @@ async function frontDoor(id: string, from: string, subject: string, text: string
   const shop = words.map(normaliseShop).find(Boolean);
   note({ kind: 'front', from_domain: from.split('@')[1], subject, shop });
   // The first person to write keeps this thread as their forwarding line. Only the message id is kept.
-  if (!existsSync(OWNER) && /\b(start|protect me)\b/i.test(`${subject} ${text}`)) {
+  // Only the owner's thread becomes the forwarding line. Home keeps a hash of the owner's address, never the address.
+  const addr = (from.match(/<([^>]+)>/)?.[1] ?? from).trim().toLowerCase();
+  const isOwner = Boolean(process.env.TWINS_OWNER_SHA256) && createHash('sha256').update(addr).digest('hex') === process.env.TWINS_OWNER_SHA256;
+  if (isOwner && /\b(start|protect me)\b/i.test(`${subject} ${text}`)) {
     writeFileSync(OWNER, JSON.stringify({ messageId: id, since: new Date().toISOString() }));
     if (!shop) {
       await mail.reply(FRONT, id, 'Done. Receipts your twins receive will come to you in this thread. Send me any shop, like "check allbirds.com".');
@@ -71,12 +75,49 @@ async function classify(question: string, options: string[]): Promise<string> {
   return options.find((o) => w.startsWith(o)) ?? options[options.length - 1];
 }
 
+const addrOf = (x: string) => (x.match(/<([^>]+)>/)?.[1] ?? x).trim().toLowerCase();
+const domainOf = (x: string) => addrOf(x).split('@')[1] ?? '';
+const sameOrg = (host: string, shop: string) => host === shop || host.endsWith('.' + shop);
+
+// Which case a message belongs to, and how we know. Only an exact per-shop address proves which
+// shop the address was given to; everything else is matched by who sent it, and never counts as a leak.
+export function attribute(toAddrs: string[], from: string, subject: string, cases = loadCases()): { dir?: string; shop?: string; how: 'address' | 'letter-reply' | 'sender' | 'none' } {
+  const tos = toAddrs.map(addrOf);
+  const recent = [...cases].reverse();
+  const exact = recent.find(({ c }) => c.twin.email && c.twin.email.includes('+') && tos.includes(c.twin.email.toLowerCase()));
+  if (exact) return { dir: exact.dir, shop: exact.c.shop, how: 'address' };
+  const host = domainOf(from);
+  const letters = (dir: string): Array<{ to: string; sent: boolean }> => {
+    try { return JSON.parse(readFileSync(join(dir, 'outcome.json'), 'utf8')).letters ?? []; } catch { return []; }
+  };
+  const reply = recent.find(({ c, dir }) => (c.twin.email && subject.toLowerCase().includes(c.twin.email.toLowerCase())) || letters(dir).some((l) => l.sent && sameOrg(host, domainOf(l.to)) && /\b(re|aw|sv|antw)\b|erasure|request|inquiry|ticket|privacy/i.test(subject)));
+  if (reply) return { dir: reply.dir, shop: reply.c.shop, how: 'letter-reply' };
+  const bySender = recent.find(({ c }) => sameOrg(host, c.shop.replace(/^www\./, '')));
+  if (bySender) return { dir: bySender.dir, shop: bySender.c.shop, how: 'sender' };
+  return { how: 'none' };
+}
+
 async function twinMail(inbox: string, id: string, from: string, subject: string, text: string, toAddrs: string[]) {
-  // The address the mail was sent to names the shop: base+<shop>-<code>@agentmail.to.
-  const c = loadCases().reverse().find(({ c }) => c.twin.email && toAddrs.some((t) => t.toLowerCase().includes(c.twin.email.toLowerCase())));
-  const shop = c?.c.shop ?? 'the shop';
-  const fromDomain = from.split('@')[1]?.replace(/>.*/, '') ?? '';
-  const who = await classify(`This address was only ever given to ${shop}. A message arrived from the domain "${fromDomain}" with subject "${subject}". Text: "${text.slice(0, 1500)}". Is the sender the shop itself (or its own mail service), a stranger (a different company), or a scam?`, ['shop', 'stranger', 'scam']);
+  const at = attribute(toAddrs, from, subject);
+  const fromDomain = domainOf(from);
+  if (at.how === 'none') {
+    note({ kind: 'twin', inbox, shop: null, from_domain: fromDomain, subject, who: 'unknown', how: 'none' });
+    return;
+  }
+  const shop = at.shop!;
+  if (at.how === 'letter-reply') {
+    // A shop answering the erasure demand: judged and kept with the case, never treated as a leak.
+    const answer = await classify(`We sent ${shop} a request to erase an email address and tell the companies it was shared with. Their reply, subject "${subject}": "${text.slice(0, 2500)}". Is this: done (they confirm erasure), asks (they ask for more information or identity proof), refused, or autoreply (a ticket number or automatic acknowledgement only)?`, ['done', 'asks', 'refused', 'autoreply']);
+    appendFileSync(join(at.dir!, 'replies.jsonl'), JSON.stringify({ t: new Date().toISOString(), from_domain: fromDomain, subject, answer, text: text.slice(0, 4000) }) + '\n');
+    if (existsSync(OWNER)) {
+      const { messageId } = JSON.parse(readFileSync(OWNER, 'utf8'));
+      await mail.reply(FRONT, messageId, `${shop} answered the erasure demand: ${answer}.\n\nSubject: ${subject}\n\n${text.slice(0, 1500)}`);
+    }
+    note({ kind: 'letter-reply', inbox, shop, from_domain: fromDomain, subject, answer, judgedBy: 'model' });
+    return;
+  }
+  // Only mail to the exact per-shop address can prove the address travelled.
+  const who = at.how === 'address' ? await classify(`This address was only ever given to ${shop}. A message arrived from the domain "${fromDomain}" with subject "${subject}". Text: "${text.slice(0, 1500)}". Is the sender the shop itself (or its own mail service), a stranger (a different company), or a scam?`, ['shop', 'stranger', 'scam']) : 'shop';
   const kind = who === 'shop' ? await classify(`Subject "${subject}". Text: "${text.slice(0, 1500)}". Is this a receipt (order, shipping, account or password message the person needs) or marketing?`, ['receipt', 'marketing']) : 'none';
   await pine.upsert('mail', [{ _id: `${inbox}-${id}`, chunk_text: `${subject}\n${text}`.slice(0, 3000), shop, from: fromDomain }]).catch(() => {});
   let commonBuyer = '';
@@ -95,5 +136,47 @@ async function twinMail(inbox: string, id: string, from: string, subject: string
     const { messageId } = JSON.parse(readFileSync(OWNER, 'utf8'));
     await mail.reply(FRONT, messageId, `Your twin address for ${shop} just got mail from ${fromDomain} ("${subject}"), a company you never gave it to.${commonBuyer ? ' ' + commonBuyer + '.' : ''} That is proof the address travelled.`);
   }
-  note({ kind: 'twin', inbox, shop, from_domain: fromDomain, subject, who, mailKind: kind, forwarded, commonBuyer, judgedBy: 'model' });
+  note({ kind: 'twin', inbox, shop, how: at.how, from_domain: fromDomain, subject, who, mailKind: kind, forwarded, commonBuyer, judgedBy: 'model' });
+}
+
+// The connector does not expose webhooks, so the agent checks its inboxes itself.
+const SEEN = join(EVIDENCE, '_mail-seen.json');
+
+export async function pollOnce(inboxes: string[]): Promise<number> {
+  const seen: Record<string, true> = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, 'utf8')) : {};
+  const first = Object.keys(seen).length === 0;
+  let n = 0;
+  const save = () => {
+    mkdirSync(EVIDENCE, { recursive: true });
+    writeFileSync(SEEN, JSON.stringify(seen));
+  };
+  for (const inbox of inboxes) {
+    for (const m of await mail.list(inbox)) {
+      const key = `${inbox}/${m.message_id}`;
+      if (seen[key]) continue;
+      // Mail the agent sent itself (letters, replies) is not new mail.
+      // On the very first check, everything already there counts as read.
+      if (first || (m.labels ?? []).includes('sent')) {
+        seen[key] = true;
+        continue;
+      }
+      try {
+        const full = await mail.get(inbox, m.message_id);
+        await handleInbound({ event_type: 'message.received', event_id: key, message: { ...full, inbox_id: inbox } });
+        seen[key] = true; // only once it was handled, so a failed message is tried again next time
+        n++;
+      } catch (e) {
+        note({ kind: 'poll-error', message: key, error: String(e).slice(0, 300) });
+      }
+      save();
+    }
+  }
+  save();
+  return n;
+}
+
+export function startPolling(inboxes: string[], everyMs = 60_000) {
+  const tick = () => pollOnce(inboxes).catch((e) => note({ kind: 'poll-error', error: String(e).slice(0, 300) }));
+  tick();
+  setInterval(tick, everyMs);
 }

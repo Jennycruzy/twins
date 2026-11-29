@@ -9,7 +9,7 @@ import { Agent, type Step } from '../agent/agent.ts';
 import { OllamaModel } from '../connectors/ollama.ts';
 import { LocalRoom, SpriteRoom, type Room } from '../room/client.ts';
 import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
-import { handleInbound } from './mailroom.ts';
+import { handleInbound, startPolling } from './mailroom.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -255,10 +255,17 @@ async function sweep(lists: string[]) {
     const l = startGoal(url, `Check ${host} for the Leak Board: is it safe to sign up?`, undefined, true);
     while (!l.done) await new Promise((r) => setTimeout(r, 5000));
     console.log(JSON.stringify({ sweep: host, case: l.caseId, error: l.error ?? '' }));
+    // No model, no agent: stop instead of marking the rest of the list as failed.
+    if (/\b402\b|usage credits/i.test(l.error ?? '')) {
+      console.log(JSON.stringify({ sweep: 'stopped', why: 'the model connector is out of credit' }));
+      return;
+    }
   }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  const inboxes = [process.env.TWINS_FRONT_INBOX, process.env.TWINS_TWIN_INBOX].filter((x): x is string => Boolean(x));
+  if (inboxes.length) startPolling(inboxes);
   if (process.env.TWINS_SWEEP_LISTS) setTimeout(() => sweep(process.env.TWINS_SWEEP_LISTS!.split(',')).catch((e) => console.error('sweep', e)), 5000);
   server.listen(PORT, '0.0.0.0', () => console.log(`TWINS home on :${PORT} (rooms: ${rooms.map((r) => `${r.name}/${r.kind}`).join(', ')})`));
 }
