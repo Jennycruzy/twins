@@ -13,6 +13,7 @@ import { handleInbound, startPolling } from './mailroom.ts';
 import { fileCase } from '../connectors/box.ts';
 import { family, dueGhosts } from './family.ts';
 import { findOwnWords } from '../ownwords.ts';
+import { obituary } from '../obituary.ts';
 import { sprites } from '../connectors/sprites.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -191,6 +192,13 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (p === '/api/family') return json(res, family());
+    if (p.startsWith('/api/obituary/')) {
+      const [, , , shop, id] = p.split('/');
+      const d = join(EVIDENCE, shop ?? '', id ?? '');
+      if (!shop || !id || !existsSync(join(d, 'case.json'))) return json(res, { error: 'not found' }, 404);
+      const n = family().sisters.find((m) => m.case === id)?.n ?? 0;
+      return json(res, { text: obituary(d, n, `${process.env.TWINS_PUBLIC_URL ?? ''}/case/${shop}/${id}`) });
+    }
     if (p === '/api/board') {
       const { board, problems } = buildBoard();
       return json(res, { board, verified: problems.length === 0, problems });

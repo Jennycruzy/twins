@@ -66,9 +66,33 @@ const TW = (() => {
     es.addEventListener('room', (e) => { const d = JSON.parse(e.data); roomName = d.room; document.getElementById('roomline').textContent = d.kind === 'sprite' ? `Sealed room: Fly Sprite ${d.room}, reset to a clean checkpoint before every visit.` : `Room: ${d.room} (local)`; });
     es.addEventListener('queued', (e) => { document.getElementById('runtitle').textContent = `Waiting for a free room (${JSON.parse(e.data).position} ahead)`; });
     es.addEventListener('step', (e) => show(JSON.parse(e.data)));
-    es.addEventListener('verdict', (e) => { const v = JSON.parse(e.data); document.getElementById('verdict').innerHTML = verdictHtml(v, shop, v.case); });
+    es.addEventListener('verdict', (e) => { const v = JSON.parse(e.data); document.getElementById('verdict').innerHTML = verdictHtml(v, shop, v.case); funeral(v.shop, v.case); });
     es.addEventListener('error', (e) => { if (e.data) document.getElementById('verdict').innerHTML = `<div class="verdict not_run"><h3>Something went wrong</h3><p>${esc(JSON.parse(e.data).error)}</p></div>`; });
     es.addEventListener('end', () => { es.close(); onEnd && onEnd(); document.getElementById('runtitle').textContent = `Finished at ${shop}`; });
+  }
+
+  // The sister's obituary (or good news), written from the evidence by the server, read aloud on request.
+  async function funeral(shop, caseId, el = document.getElementById('verdict')) {
+    const r = await fetch(`/api/obituary/${encodeURIComponent(shop)}/${encodeURIComponent(caseId)}`);
+    if (!r.ok) return;
+    const { text } = await r.json();
+    if (!text) return;
+    const dead = text.startsWith('OBITUARY');
+    const box = document.createElement('div');
+    box.className = dead ? 'obit stone-big' : 'obit alive-big';
+    const body = text.replace(/^OBITUARY\n\n/, '');
+    const who = (body.match(/^(?:Good news\. )?(.+? #\d+)/) || [])[1] || '';
+    const linked = esc(body).replace(/https?:\/\/\S+/g, (u) => `<a href="${u}">${u}</a>`);
+    box.innerHTML = `<div class="rip">${dead ? 'Here lies' : 'Alive'}</div><div class="who-n">${esc(who)}</div><pre>${linked}</pre>${'speechSynthesis' in window ? `<button class="primary hear">${dead ? 'Hear her eulogy' : 'Hear the good news'}</button>` : ''}`;
+    el.appendChild(box);
+    box.querySelector('.hear')?.addEventListener('click', () => {
+      speechSynthesis.cancel();
+      const say = text.replace(/^OBITUARY\n\n/, '').split('\nUse her address')[0].replace(/https?:\S+/g, '');
+      const u = new SpeechSynthesisUtterance(say);
+      u.rate = dead ? 0.88 : 1;
+      u.pitch = dead ? 0.8 : 1.1;
+      speechSynthesis.speak(u);
+    });
   }
 
   async function stats(el) {
@@ -78,5 +102,5 @@ const TW = (() => {
     el.innerHTML = `<div class="stat"><b>${board.unsafe} of ${board.shopsReached}</b><span>shops passed the twin's email on</span></div><div class="stat"><b>${board.shopsTested}</b><span>shops tested</span></div><div class="stat"><b>${board.locksClean} of ${board.locksTried}</b><span>leaks stopped by the lock</span></div>`;
   }
 
-  return { esc, watch, stats, verdictHtml, stepHtml, NICE };
+  return { esc, watch, stats, verdictHtml, stepHtml, funeral, NICE };
 })();

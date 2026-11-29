@@ -118,9 +118,11 @@ if (cmd === 'verify' || cmd === 'board') {
   const shop = rest[0]?.startsWith('http') ? rest[0] : `https://${rest[0]}/`;
   const rooms = process.env.TWINS_ROOMS ?? 'local';
   const room = rooms === 'local' ? new LocalRoom() : new SpriteRoom(rooms.split(',')[0].split(':')[0], rooms.split(',')[0].split(':')[1]);
-  const a = new Agent({ model: new OllamaModel(), room, shopUrl: shop, goal: `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.`, visitor: process.env.TWINS_VISITOR ?? 'NL (EU)', onStep: (s) => console.log(`${s.n}. ${s.tool}: ${s.result}`), onSay: (t) => console.log(`\n>> ${t}\n`) });
+  const gpc = process.argv.includes('--gpc');
+  const a = new Agent({ model: new OllamaModel(), room, shopUrl: shop, gpc, goal: `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.${gpc ? ' My browser sends the Global Privacy Control signal (do not sell or share); refuse cookies as usual too.' : ''}`, visitor: process.env.TWINS_VISITOR ?? 'NL (EU)', onStep: (s) => console.log(`${s.n}. ${s.tool}: ${s.result}`), onSay: (t) => console.log(`\n>> ${t}\n`) });
   const c = await a.run();
   console.log(JSON.stringify(c.verdict));
+  if (c.verdict.verdict === 'UNSAFE' && rooms !== 'local') { const { findOwnWords } = await import('../src/ownwords.ts'); const { caseDir } = await import('../src/evidence.ts'); await findOwnWords(c.shop, caseDir(c.shop, c.case)).catch(() => {}); }
   if (room instanceof LocalRoom) await room.stop();
 } else {
   console.log('usage: twins verify [--box] | twins board | twins readme | twins box-file | twins own-words | twins sealed-check | twins run <shop>');

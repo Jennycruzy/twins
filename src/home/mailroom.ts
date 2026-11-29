@@ -10,6 +10,7 @@ import { mail } from '../connectors/agentmail.ts';
 import { OllamaModel } from '../connectors/ollama.ts';
 import { pine } from '../connectors/pinecone.ts';
 import { loadCases, EVIDENCE } from '../evidence.ts';
+import { obituary } from '../obituary.ts';
 
 const FRONT = process.env.TWINS_FRONT_INBOX ?? '';
 const LOG = join(EVIDENCE, '_mail.jsonl');
@@ -62,8 +63,14 @@ async function frontDoor(id: string, from: string, subject: string, text: string
   const public_ = process.env.TWINS_PUBLIC_URL ?? '';
   const wait = async () => {
     while (!l.done) await new Promise((r) => setTimeout(r, 3000));
-    const proof = l.caseId ? `${public_}/case/${new URL(shop).hostname.replace(/^www\./, '')}/${l.caseId}` : '';
-    await mail.reply(FRONT, id, `${said.join('\n\n') || 'Her visit could not finish this time.'}\n\nProof: ${proof}`);
+    const host = new URL(shop).hostname.replace(/^www\./, '');
+    const proof = l.caseId ? `${public_}/case/${host}/${l.caseId}` : '';
+    // The answer is her obituary (or her good news), written from the evidence; the agent's own words follow.
+    const { family } = await import('./family.ts');
+    const n = family().sisters.find((m) => m.case === l.caseId)?.n ?? 0;
+    const obit = l.caseId ? obituary(join(EVIDENCE, host, l.caseId), n, proof) : '';
+    const body = obit ? `${obit}${said.length ? `\n\n---\nFrom the agent:\n${said.join('\n\n')}` : ''}` : `${said.join('\n\n') || 'Her visit could not finish this time.'}\n\nProof: ${proof}`;
+    await mail.reply(FRONT, id, body);
   };
   wait().catch((e) => note({ kind: 'front-error', error: String(e) }));
 }

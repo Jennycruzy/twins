@@ -15,7 +15,7 @@
   const c = await r.json();
   const e = TW.esc;
   const base = `/evidence/${e(shop)}/${e(id)}`;
-  let h = `<h1>${e(shop)}</h1><p class="lede">Goal: "${e(c.goal)}". Twin: ${e(c.twin.name)}.</p>` + TW.verdictHtml(c, shop, id);
+  let h = `<h1>${e(shop)}</h1><p class="lede">Goal: "${e(c.goal)}". Twin: ${e(c.twin.name)}.</p>` + TW.verdictHtml(c, shop, id) + `<div id="grave"></div>`;
   const o = c.outcome || {};
   if (o.said?.length) h += `<h2>What the agent told the owner</h2>` + o.said.map(s => `<p>${e(s)}</p>`).join('');
   if (Object.keys(o.policyLines || {}).length) h += `<h2>What the shop's own policy says</h2>` + Object.entries(o.policyLines).map(([k, v]) => `<p><b>${e(k)}</b>: ${e(v)}</p>`).join('');
@@ -33,6 +33,7 @@
   }
   h += `<h2>Every step the agent took</h2><div class="steps" style="max-height:none">` + c.steps.map(TW.stepHtml).join('') + `</div>`;
   m.innerHTML = h;
+  TW.funeral(shop, id, document.getElementById('grave'));
 })();
 </script>
 </body></html>
