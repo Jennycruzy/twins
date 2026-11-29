@@ -1,0 +1,64 @@
+{
+ "case": "20261129T162736-0e85",
+ "shop": "allbirds.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+allbirdscom-fad0@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to allbirds.com? Protect me there. My browser sends the Global Privacy Control signal (do not sell or share); refuse cookies as usual too.",
+ "runs": [
+  "run-1",
+  "run-2",
+  "run-3",
+  "run-4",
+  "run-5"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "MAYBE",
+  "confirmed": [],
+  "maybe": [
+   "Meta (Facebook)",
+   "Pinterest",
+   "TikTok"
+  ],
+  "reason": "seen on some runs only"
+ },
+ "lock": {
+  "hosts": [
+   "www.facebook.com",
+   "ct.pinterest.com",
+   "analytics-ipv6.tiktokw.us",
+   "analytics.tiktok.com",
+   "facebook.com",
+   "*.facebook.com",
+   "facebook.net",
+   "*.facebook.net",
+   "fbcdn.net",
+   "*.fbcdn.net",
+   "instagram.com",
+   "*.instagram.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk",
+   "tiktok.com",
+   "*.tiktok.com",
+   "tiktokw.us",
+   "*.tiktokw.us",
+   "tiktokv.com",
+   "*.tiktokv.com",
+   "byteoversea.com",
+   "*.byteoversea.com",
+   "ttwstatic.com",
+   "*.ttwstatic.com"
+  ],
+  "result": "NOT_RUN",
+  "signupStillWorks": false
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T16:40:39.168Z"
+}

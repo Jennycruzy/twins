@@ -1,0 +1,168 @@
+{
+ "run": "run-3",
+ "shop": "marinelayer.com",
+ "url": "https://www.marinelayer.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Reject All",
+ "bannerText": "Close dialog15% Off Your First Order.No Strings Attached.Except your email.No spam though, we promise.RIGHT THIS WAY",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 33019,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 33.0 s (room ready 0.5 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [
+  {
+   "action": "deny",
+   "domain": "b.applovin.com"
+  },
+  {
+   "action": "deny",
+   "domain": "www.facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics-ipv6.tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics.tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "t.co"
+  },
+  {
+   "action": "deny",
+   "domain": "analytics.twitter.com"
+  },
+  {
+   "action": "deny",
+   "domain": "applovin.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.applovin.com"
+  },
+  {
+   "action": "deny",
+   "domain": "axon.ai"
+  },
+  {
+   "action": "deny",
+   "domain": "*.axon.ai"
+  },
+  {
+   "action": "deny",
+   "domain": "facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.facebook.com"
+  },
+  {
+   "action": "deny",
+   "domain": "facebook.net"
+  },
+  {
+   "action": "deny",
+   "domain": "*.facebook.net"
+  },
+  {
+   "action": "deny",
+   "domain": "fbcdn.net"
+  },
+  {
+   "action": "deny",
+   "domain": "*.fbcdn.net"
+  },
+  {
+   "action": "deny",
+   "domain": "instagram.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.instagram.com"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktok.com"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktokw.us"
+  },
+  {
+   "action": "deny",
+   "domain": "tiktokv.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.tiktokv.com"
+  },
+  {
+   "action": "deny",
+   "domain": "byteoversea.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.byteoversea.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ttwstatic.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.ttwstatic.com"
+  },
+  {
+   "action": "deny",
+   "domain": "twitter.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.twitter.com"
+  },
+  {
+   "action": "deny",
+   "domain": "ads-twitter.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.ads-twitter.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.t.co"
+  },
+  {
+   "action": "deny",
+   "domain": "x.com"
+  },
+  {
+   "action": "deny",
+   "domain": "*.x.com"
+  },
+  {
+   "action": "allow",
+   "domain": "*"
+  }
+ ],
+ "reachedBox": true,
+ "submitted": true,
+ "pageLoaded": true,
+ "startedAt": "2026-11-29T20:30:22.370Z",
+ "twinEmailSha256": "1e00013841973ab4165738483c58ee9cad184a7c44f142b1676b9f18aa79ecf7",
+ "chainHead": "758ccbf0f6ffa1919aff705af415070d8683cbfddf1f2c44094f62af44e60919"
+}

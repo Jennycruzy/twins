@@ -1,0 +1,13 @@
+{
+ "files": {
+  "capture.jsonl": "8f15766eca72e645f57884c3db0b021b920e24b6b9c73156fd71e4f357166727",
+  "cookies.json": "e9a2bfd16de82f20ebeafe4500d5595c1c645c87b2179dacc990a8b81ec00751",
+  "dns.json": "341732b3caf8e89119e8b08a6b718747b3a73b5bbe5799e3ecb9c38a3cc80e2a",
+  "run.json": "584bc3f1d11af080b7eedf252cad4b96d2ff979f73f54700c280713112a617d9",
+  "screens/001-look.jpg": "1d8da552015d359ad6f9aa674d86c48eacfca1b9d26babf1512b45fcd9ced87f",
+  "screens/002-click.jpg": "bcb4faa98145aeecf8e16901aa8b6126385acc1e8f13d901cb2302810584eec9",
+  "screens/003-type.jpg": "9b7206125041bf1a232ead77dfd63bc31ec83aae2a7d6ebe1dbc92bcabfff418",
+  "screens/004-key.jpg": "304698ddf1c42eef5c2a2ab33332f6876797a3c8a58bc4690ed87ee89ebd4d5f",
+  "screens/005-click.jpg": "369f2e049708f680110ca2487894bbe288da5da1cf6d9ef44717ab5045d31cc9"
+ }
+}

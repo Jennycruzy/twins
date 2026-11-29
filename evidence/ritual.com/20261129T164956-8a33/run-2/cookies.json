@@ -1,0 +1,138 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "EXP_637b81e25c_identity",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "datagrail_consent_id",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "datagrail_consent_id_s",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "datagrail_consent_version_s",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "storefront_url",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "_cvid",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "__ps_fva",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "__ps_slu",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "__ps_sr",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "customer_location",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "first_pla_call",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "__ps_lu_query",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "__ps_lu",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "__ps_did",
+  "domain": "ritual.com"
+ },
+ {
+  "name": "shd_s",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "_shd_y",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".sjv.io"
+ },
+ {
+  "name": "irld",
+  "domain": "ritual.sjv.io"
+ },
+ {
+  "name": "irtps",
+  "domain": ".sjv.io"
+ },
+ {
+  "name": "__eventn_id",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "_amp_session",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "IR_17139",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "IR_PI",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "brwsr",
+  "domain": ".ojrq.net"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "_pinterest_ct_ua",
+  "domain": ".ct.pinterest.com"
+ },
+ {
+  "name": "intercom-session-gck8sjxm",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".hcaptcha.com"
+ },
+ {
+  "name": "_pin_aem",
+  "domain": ".ritual.com"
+ },
+ {
+  "name": "hmt_id",
+  "domain": "api.hcaptcha.com"
+ },
+ {
+  "name": "__cflb",
+  "domain": "api.hcaptcha.com"
+ }
+]

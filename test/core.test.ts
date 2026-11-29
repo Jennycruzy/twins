@@ -81,3 +81,48 @@ test('letter is filled only from fields and the law table', () => {
   assert.match(l.text, /app\.box\.com\/s\/abc/);
   assert.equal(lawFor('US (California)').days, 45);
 });
+
+test('letters go only to the shops the owner listed', async () => {
+  const { maySendLetter } = await import('../src/agent/agent.ts');
+  assert.equal(maySendLetter('allbirds.com', true, 'allbirds.com'), true);
+  assert.equal(maySendLetter('everlane.com', true, 'allbirds.com'), false);
+  assert.equal(maySendLetter('allbirds.com', true, 'www.allbirds.com, tentree.com'), true);
+  assert.equal(maySendLetter('allbirds.com', false, 'allbirds.com'), false);
+  assert.equal(maySendLetter('everlane.com', true, ''), true);
+});
+
+test('a visit whose page never loaded does not count; older visits without the field still do', async () => {
+  const { visitCounts } = await import('../src/evidence.ts');
+  assert.equal(visitCounts({ reachedBox: true, pageLoaded: true }), true);
+  assert.equal(visitCounts({ reachedBox: true, pageLoaded: false }), false);
+  assert.equal(visitCounts({ reachedBox: false, pageLoaded: true }), false);
+  assert.equal(visitCounts({ reachedBox: true }), true);
+});
+
+test('only cookie or consent text is quoted as the cookie banner', async () => {
+  const { isCookieText } = await import('../src/agent/agent.ts');
+  assert.equal(isCookieText('We use cookies and similar technologies to improve your experience. Accept / Decline'), true);
+  assert.equal(isCookieText('CloseTerms of serviceLast Updated: August 6, 2026Welcome to Allbirds, operated by AB Dnam, LLC'), false);
+  assert.equal(isCookieText('15% Off Your First Order. No Strings Attached. Except your email.'), false);
+  assert.equal(isCookieText(undefined), false);
+});
+
+test('only capture lines up to the recorder head count; a head outside the chain is a problem', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { readHits, sha } = await import('../src/evidence.ts');
+  const d = mkdtempSync(join(tmpdir(), 'head-'));
+  let prev = '';
+  const out: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    const rec = { seq: i, t: i, phase: 'submit', method: 'GET', url: `https://x${i}.test/`, host: `x${i}.test`, encoding: 'plain', where: 'url' };
+    prev = sha(prev + JSON.stringify(rec));
+    out.push(JSON.stringify({ ...rec, chain: prev }));
+    if (i === 1) writeFileSync(join(d, 'head.txt'), prev);
+  }
+  writeFileSync(join(d, 'capture.jsonl'), out.join('\n') + '\n');
+  const head = JSON.parse(out[1]).chain;
+  assert.equal(readHits(d).length, 3);
+  assert.deepEqual(readHits(d, head).map((h) => h.host), ['x0.test', 'x1.test']);
+});

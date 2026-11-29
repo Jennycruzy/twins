@@ -122,10 +122,18 @@ export const sprites = {
     const j = JSON.parse(t);
     return Array.isArray(j) ? j : (j.checkpoints ?? []);
   },
-  async restore(name: string, id: string): Promise<{ events: any[]; ms: number }> {
-    const t0 = performance.now();
-    const events = ndjson(await ok(await req(`/v1/sprites/${name}/checkpoints/${id}/restore`, { method: 'POST' }), 'restore'));
-    return { events, ms: Math.round(performance.now() - t0) };
+  // A restore normally takes ~5 s. The API sometimes drops one, so each try gets 60 s and there are 3 tries.
+  async restore(name: string, id: string, tries = 3): Promise<{ events: any[]; ms: number }> {
+    for (let i = 1; ; i++) {
+      const t0 = performance.now();
+      try {
+        const events = ndjson(await ok(await req(`/v1/sprites/${name}/checkpoints/${id}/restore`, { method: 'POST', signal: AbortSignal.timeout(60_000) }), 'restore'));
+        return { events, ms: Math.round(performance.now() - t0) };
+      } catch (e) {
+        if (i >= tries) throw e;
+        await new Promise((r) => setTimeout(r, 3000 * i));
+      }
+    }
   },
   async getPolicy(name: string): Promise<any> {
     return JSON.parse(await ok(await req(`/v1/sprites/${name}/policy/network`), 'policy get'));

@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "taylorstitch.com",
+ "url": "https://www.taylorstitch.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Deny",
+ "bannerText": "ConsentDetails[#IABV2SETTINGS#]AboutThis website uses cookiesWe use cookies to personalize content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show more[#GPC_BANNER_ICON#][#GPC_TOAST_TEXT#]Consent SelectionNecessary Preferences Stati",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4369,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.4 s (room ready 0.7 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T17:08:04.595Z",
+ "twinEmailSha256": "bd97cff6af86ff484e86a0f55e7cbdda1b346cbad0bb276b0889653dd87d3b2b",
+ "chainHead": "f0b193800536183c10670a3bc2722bc165421296e9dc95b81e081186edbc732e"
+}

@@ -1,0 +1,21 @@
+To: help@marinelayer.com
+Subject: Erasure request for mira.bc4943+marinelayercom-2cb2@agentmail.to
+
+To the privacy team at marinelayer.com,
+
+I signed up to your newsletter at https://www.marinelayer.com/ with the address mira.bc4943+marinelayercom-2cb2@agentmail.to on 2026-11-29 20:22 UTC, from NL (EU). Before typing it I clicked "Reject All" on your cookie banner ("Close dialog15% Off Your First Order.No Strings Attached.Except your email.No spam though, we promise.RIGHT THIS WAY…").
+
+Your site then sent this address (sha256) to: AppLovin (b.applovin.com); Meta (Facebook) (www.facebook.com); TikTok (analytics-ipv6.tiktokw.us, analytics.tiktok.com); X (Twitter) (t.co, analytics.twitter.com).
+Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name AppLovin (checked: applovin, axon; 6 pages).
+Your privacy policy says: "…’s (“NAI”) educational page at http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work. You can opt out of targeted advertising by: FACEBOOK - https://www.facebook.com/settings/?tab=ads GOOGLE - https://www.google.com/settings/ads/anonymous Additionally, you can opt out of some of these services by visiting the Digital Advertising Alliance’s opt-out…" (https://www.marinelayer.com/policies/privacy-policy).
+Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name TikTok (checked: tiktok, tiktokw, tiktokv, byteoversea, ttwstatic; 6 pages).
+Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name X (checked: twitter, ads-twitter; 6 pages).
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/marinelayer.com/20261129T201743-2845
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+marinelayercom-2cb2@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

@@ -1,0 +1,20 @@
+To: support@everlane.com
+Subject: Erasure request for mira.bc4943+everlanecom-dc97@agentmail.to
+
+To the privacy team at everlane.com,
+
+I signed up to your newsletter at https://everlane.com/ with the address mira.bc4943+everlanecom-dc97@agentmail.to on 2026-11-29 16:43 UTC, from NL (EU). Before typing it I clicked "REJECT ALL" on your cookie banner ("#onetrust-banner-sdk .onetrust-vendors-list-handler{cursor:pointer;color:#1f96db;font-size:inherit;font-weight:bold;text…").
+
+Your site then sent this address (base64, sha256) to: Attentive (eqsdv.everlane.com, before I pressed submit); Pinterest (ct.pinterest.com, before I pressed submit); TikTok (analytics-ipv6.tiktokw.us, analytics.tiktok.com).
+Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Attentive (checked: attentive, attentivemobile, attn, attntags; 6 pages).
+Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Pinterest (checked: pinterest, pinimg; 6 pages).
+Your privacy policy says: "…or the purpose of displaying Facebook ads by contacting the following address while logged into your Facebook account:https://www.facebook.com/settings?tab=ads TikTok Analytics. For more information about information TikTok collects about you, please visit TikTok’s Privacy Policy. Sift Science. We use Sift Science to monitor your activities on the website for fraud prevention p…" (https://everlane.com/pages/privacy).
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/everlane.com/20261129T164040-0890
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+everlanecom-dc97@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

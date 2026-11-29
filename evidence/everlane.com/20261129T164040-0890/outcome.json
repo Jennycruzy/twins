@@ -1,0 +1,37 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [
+   "support@everlane.com"
+  ],
+  "policyUrl": "https://everlane.com/policies/privacy-policy",
+  "pages": 6
+ },
+ "policyLines": {
+  "Attentive": "Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Attentive (checked: attentive, attentivemobile, attn, attntags; 6 pages).",
+  "Pinterest": "Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Pinterest (checked: pinterest, pinimg; 6 pages).",
+  "TikTok": "Your privacy policy says: \"…or the purpose of displaying Facebook ads by contacting the following address while logged into your Facebook account:https://www.facebook.com/settings?tab=ads TikTok Analytics. For more information about information TikTok collects about you, please visit TikTok’s Privacy Policy. Sift Science. We use Sift Science to monitor your activities on the website for fraud prevention p…\" (https://everlane.com/pages/privacy)."
+ },
+ "letters": [
+  {
+   "to": "support@everlane.com",
+   "subject": "Erasure request for mira.bc4943+everlanecom-dc97@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "No — everlane.com is NOT safe to sign up to right now.\n\nI sent a stand-in (twin) to test it. I refused cookies (clicked \"REJECT ALL\") and typed the twin's email into the newsletter box. Even after refusing cookies, the email was quietly sent to 3 outside companies: Attentive, Pinterest, and TikTok. This happened on two separate fresh visits, so it's a real, repeated leak — not a one-off. Attentive got it before I even pressed submit.\n\nThe good news: I've now blocked those companies. On a third visit with the block on, no outside company got the email — only Everlane itself.\n\nI've drafted an erasure demand to Everlane (to support@everlane.com) asking them to delete the twin's data. It's waiting for your OK before it's sent.\n\nYour twin's address is: mira.bc4943+everlanecom-dc97@agentmail.to\n\nI'll re-test the site later to check if they've fixed it."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test everlane.com to check whether the email leak to Attentive, Pinterest and TikTok has been fixed."
+  }
+ ],
+ "summary": "everlane.com is UNSAFE to sign up to. I sent a twin (Mira, mira.bc4943+everlanecom-dc97@agentmail.to) to test it. On two fresh visits I refused cookies (REJECT ALL) and signed up via the newsletter box; both times the email leaked to 3 outside companies — Attentive (before submit, hidden as eqsdv.everlane.com), Pinterest, and TikTok — even after cookies were refused. Verdict: UNSAFE. I locked the recipient hosts and proved on a third visit that with the lock on no outside company got the email. I researched the privacy policy (it names TikTok Analytics but not Attentive or Pinterest), drafted an erasure demand to support@everlane.com (awaiting the owner's approval), told the owner the result, and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

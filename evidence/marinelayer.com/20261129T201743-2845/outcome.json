@@ -1,0 +1,39 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [
+   "help@marinelayer.com",
+   "ohhey@marinelayer.com"
+  ],
+  "policyUrl": "https://www.marinelayer.com/policies/privacy-policy",
+  "pages": 6
+ },
+ "policyLines": {
+  "Meta (Facebook)": "Your privacy policy says: \"…’s (“NAI”) educational page at http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work. You can opt out of targeted advertising by: FACEBOOK - https://www.facebook.com/settings/?tab=ads GOOGLE - https://www.google.com/settings/ads/anonymous Additionally, you can opt out of some of these services by visiting the Digital Advertising Alliance’s opt-out…\" (https://www.marinelayer.com/policies/privacy-policy).",
+  "TikTok": "Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name TikTok (checked: tiktok, tiktokw, tiktokv, byteoversea, ttwstatic; 6 pages).",
+  "AppLovin": "Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name AppLovin (checked: applovin, axon; 6 pages).",
+  "X (Twitter)": "Your privacy policy (https://www.marinelayer.com/policies/privacy-policy) does not name X (checked: twitter, ads-twitter; 6 pages)."
+ },
+ "letters": [
+  {
+   "to": "help@marinelayer.com",
+   "subject": "Erasure request for mira.bc4943+marinelayercom-2cb2@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "No — it is not safe to sign up to Marine Layer (www.marinelayer.com) right now.\n\nI sent a stand-in (twin) to the site twice. Both times I clicked \"Reject All\" on the cookie banner, then typed the twin's email into the newsletter pop-up and submitted. Even after refusing cookies, the email was quietly sent to four outside ad companies: AppLovin, Meta (Facebook), TikTok, and X (Twitter). That is a leak, and it repeated on both visits.\n\nThe shop's own privacy policy does not name TikTok, AppLovin, or X, and only mentions Facebook as an opt-out link — so this sharing is not properly disclosed.\n\nWhat I did to protect you:\n- Blocked those companies' hosts in the sealed room. A fresh test with the block on confirmed no outside company received the email anymore.\n- Drafted a GDPR erasure demand to the shop (help@marinelayer.com) asking them to delete the twin's data. It is waiting for your OK before it is sent.\n\nThe twin's address used for the test: mira.bc4943+marinelayercom-2cb2@agentmail.to\n\nMy advice: don't sign up with your real email on this site until they fix this. I'll re-test in a while to check."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test Marine Layer in 30 days to check whether the email leak to AppLovin, Meta, TikTok, and X has been fixed after the erasure demand."
+  }
+ ],
+ "summary": "Marine Layer (www.marinelayer.com) is not safe to sign up to right now. On two fresh visits I refused cookies (\"Reject All\") and signed the twin up to the newsletter; both times the twin's email was leaked to four outside ad networks — AppLovin, Meta (Facebook), TikTok, and X (Twitter) — even after consent was refused, and the shop's privacy policy does not name three of them. Verdict: UNSAFE. I locked those companies' hosts and proved with a fresh visit that no outside company then received the email, drafted a GDPR erasure demand to help@marinelayer.com (awaiting your approval), told you the result with the twin's address, and scheduled a re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

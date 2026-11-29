@@ -26,6 +26,7 @@ export interface RunMeta {
   lock: Array<Record<string, string>>; // network rules active during this run
   reachedBox: boolean;
   submitted: boolean;
+  pageLoaded?: boolean; // false when the shop's page never finished loading (older runs: not recorded = loaded)
   startedAt: string;
   twinEmailSha256: string; // the twin address itself is in case.json; runs carry only its hash
   chainHead: string;
@@ -72,15 +73,24 @@ export function writeManifest(runDir: string): void {
 // Errors that mean nothing left the machine: the name was refused (the lock), or no connection opened.
 export const NEVER_LEFT = /ERR_NAME_NOT_RESOLVED|ERR_NAME_RESOLUTION_FAILED|ERR_BLOCKED_BY_CLIENT|ERR_CONNECTION_REFUSED|ERR_ADDRESS_UNREACHABLE|blockedbyclient/i;
 
-export function readHits(runDir: string): Hit[] {
+// Only lines up to the head the recorder reported are counted: anything written after it is kept in
+// the file but is not evidence. (Older runs could gain a line between capture and close.)
+export function readHits(runDir: string, head = ''): Hit[] {
   const p = join(runDir, 'capture.jsonl');
   if (!existsSync(p)) return [];
-  const lines = readFileSync(p, 'utf8')
+  let lines = readFileSync(p, 'utf8')
     .split('\n')
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l));
+  const at = head ? lines.findIndex((l) => l.chain === head) : -1;
+  if (at >= 0) lines = lines.slice(0, at + 1);
   const stopped = new Set(lines.filter((l) => l.failedSeq !== undefined && NEVER_LEFT.test(l.error)).map((l) => l.failedSeq));
   return lines.filter((l) => l.failedSeq === undefined && !stopped.has(l.seq));
+}
+
+function chainLines(runDir: string): string[] {
+  const p = join(runDir, 'capture.jsonl');
+  return existsSync(p) ? readFileSync(p, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l).chain) : [];
 }
 
 export function checkChain(runDir: string): { ok: boolean; head: string; problem?: string } {
@@ -96,10 +106,15 @@ export function checkChain(runDir: string): { ok: boolean; head: string; problem
   return { ok: true, head: prev };
 }
 
+// A visit counts toward a verdict only if the sign-up box was reached and the shop's page actually loaded.
+export function visitCounts(meta: Pick<RunMeta, 'reachedBox' | 'pageLoaded'>): boolean {
+  return meta.reachedBox && meta.pageLoaded !== false;
+}
+
 export function classifyRunDir(runDir: string): { meta: RunMeta; cls: RunClass } {
   const meta: RunMeta = JSON.parse(readFileSync(join(runDir, 'run.json'), 'utf8'));
   const chains = existsSync(join(runDir, 'dns.json')) ? JSON.parse(readFileSync(join(runDir, 'dns.json'), 'utf8')) : {};
-  return { meta, cls: classifyRun(meta.shop, meta.consent, readHits(runDir), chains) };
+  return { meta, cls: classifyRun(meta.shop, meta.consent, readHits(runDir, meta.chainHead), chains) };
 }
 
 export function caseDir(shop: string, id: string): string {
@@ -154,8 +169,9 @@ export function verifyCase(dir: string, c: CaseFile): { problems: Problem[]; ver
       const ch = checkChain(rd);
       if (!ch.ok) problems.push({ where: `${c.shop}/${c.case}/${r}/capture.jsonl`, what: ch.problem ?? 'chain' });
       const { meta, cls } = classifyRunDir(rd);
-      if (meta.chainHead && ch.ok && meta.chainHead !== ch.head) problems.push({ where: `${c.shop}/${c.case}/${r}`, what: 'capture does not match the recorder head' });
-      return meta.reachedBox ? cls : null;
+      // The recorder's head must be a line of this chain; lines after it are kept but not counted.
+      if (meta.chainHead && ch.ok && !chainLines(rd).includes(meta.chainHead)) problems.push({ where: `${c.shop}/${c.case}/${r}`, what: 'capture does not match the recorder head' });
+      return visitCounts(meta) ? cls : null;
     });
   const verdict = selfCheck(classOf(c.runs));
   if (verdict.verdict !== c.verdict.verdict || verdict.confirmed.join() !== c.verdict.confirmed.join()) {

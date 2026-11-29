@@ -1,54 +1,109 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TWINS: send a twin before you sign up</title>
-<link rel="stylesheet" href="/app.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINS — never give a shop your email again</title>
+<meta name="description" content="TWINS sends a sister who does not exist to a shop before you do, in a sealed Fly Sprite, and shows you every company her email reaches.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/land.css">
+<script>{ const live = new URLSearchParams(location.search).get('live'); if (live) location.replace('/room?live=' + encodeURIComponent(live)); }</script>
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
-<main class="wrap">
-  <h1>You clicked "Reject all". Your email went to Facebook anyway.</h1>
-  <p class="lede">TWINS is a personal agent that sends a fake you to a shop first, catches who your email really goes to, and fights back, so the real you never gets sold.</p>
-  <form class="check" id="f">
-    <input id="shop" name="shop" placeholder="Paste a shop's website, like allbirds.com" autocomplete="off" required>
-    <button class="primary" id="go">Send a twin</button>
-  </form>
-  <p class="hint" id="hint">Your twin refuses cookies, signs up with its own address, and shows you every company that got it. It takes about three minutes.</p>
+<body class="land">
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/room">Twin Room</a><a href="/board">Leak Board</a><a class="wide" href="/method.html">How we check</a></nav></div></header>
 
-  <div class="stats" id="stats"></div>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Her browser said “do not sell or share”. Allbirds gave her email to Meta anyway.</h1>
+    <p class="lede">TWINS sends a sister who does not exist to a shop before you do. She refuses cookies, signs up with her own address, and a recorder she cannot touch writes down every company her email reaches. Your real address never goes near the shop.</p>
+    <div class="cta"><a class="btn go" href="/room">Send a sister to a shop</a><a class="btn ghost" href="/board">See the graveyard</a></div>
+  </div>
+  <div class="catch" id="catch" hidden></div>
+</div></section>
 
-  <section class="run" id="run" hidden>
-    <div>
-      <div class="screen" id="screen"><div class="empty">Your twin's screen appears here.</div></div>
-      <p class="small" id="roomline"></p>
-    </div>
-    <div>
-      <h3 id="runtitle" style="margin:0 0 8px"></h3>
-      <div class="steps" id="steps"></div>
-    </div>
-  </section>
-  <div id="verdict"></div>
-</main>
-<footer><div class="wrap">Every number here is rebuilt from saved evidence. Check it yourself: <code>git clone https://github.com/Jennycruzy/twins && cd twins && npm ci && npx twins verify</code>. Runs on Fly.io Sprites.</div></footer>
+<section class="promise" id="promise" hidden><div class="wrap">
+  <p class="who" id="pwho"></p>
+  <blockquote id="pquote"></blockquote>
+  <p class="then" id="pthen"></p>
+</div></section>
+
+<section class="numbers"><div class="wrap" id="nums"></div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>A sister for every shop</h2>
+  <p class="intro">Mira does not exist. Each shop meets a different sister, with an address that belongs to that shop alone. The agent runs every step itself and writes down why.</p>
+  <div class="steps4">
+    <div class="step"><h3>She is born clean</h3><p>A fresh Fly Sprite in Amsterdam, wiped back to the same clean checkpoint before every visit. The shop sees an EU visitor with no history.</p></div>
+    <div class="step"><h3>She says no</h3><p>She clicks “Reject all”, or sends Global Privacy Control, then signs up to the newsletter like a careful person would.</p></div>
+    <div class="step"><h3>The network can’t lie</h3><p>Every request that carries her address is recorded, plain or hashed, before and after submit. A company counts only if it shows up on two fresh visits.</p></div>
+    <div class="step"><h3>She fights back</h3><p>The exits are locked from outside her computer. A legal demand goes from her own inbox, quoting the shop’s own policy. Her ghost goes back later to check.</p></div>
+  </div>
+</div></section>
+
+<section class="sec fly"><div class="wrap">
+  <h2>Built on Fly Sprites, because it has to be</h2>
+  <p class="intro">Fly says credentials never enter the computer. TWINS gives your email the same deal: it never enters the shop’s computer, or even hers.</p>
+  <div class="flyrows">
+    <div class="flyrow"><b>Checkpoints</b><p>Every visit starts from the same clean room. That is what makes “seen on 2 of 2 fresh visits” mean something.</p></div>
+    <div class="flyrow"><b>Network policy</b><p>The lock. After a leak, the room refuses those companies. The rule is set from outside, so nothing inside can lift it, and the next visit proves the sign-up still works.</p></div>
+    <div class="flyrow"><b>A sealed room</b><p>The shop’s code runs in a Sprite with no keys and no connectors. Every connector called from inside it answers 403.</p></div>
+    <div class="flyrow"><b>A warden</b><p>One small Sprite holds the only Sprites key and will do six things to the room, nothing else.</p></div>
+    <div class="flyrow"><b>Connectors</b><p>Ollama thinks, AgentMail gives every sister an inbox, Apify reads the shop’s policy, Pinecone finds the sentence that matters, Box keeps the case file. No key lives in any agent Sprite.</p></div>
+  </div>
+</div></section>
+
+<section class="sec use"><div class="wrap">
+  <div class="usecard"><h3>On this site</h3><p>Paste any shop. In a few minutes you see who got her email, what the shop’s own policy says, and the address to use there instead of yours.</p><a class="btn go" href="/room">Open the Twin Room</a></div>
+  <div class="usecard"><h3>By email</h3><p>Write <code>check allbirds.com</code> to <code>twins@agentmail.to</code>. The answer comes back as her obituary, or her good news. Receipts sent to her reach you; the marketing stays with her.</p><a class="btn ghost" href="mailto:twins@agentmail.to?subject=check%20allbirds.com">Write to TWINS</a></div>
+</div></section>
+
+<section class="check sec"><div class="wrap">
+  <h2>Don’t trust us. Check it.</h2>
+  <p class="intro">Every verdict is recomputed from the raw network logs, and every file is listed with its hash. If one byte changed after a visit, this fails.</p>
+  <pre>git clone https://github.com/Jennycruzy/twins
+cd twins && npm ci && npx twins verify</pre>
+  <p><a href="/method.html">How a sister checks a shop</a> · <a href="/board">The Leak Board</a></p>
+</div></section>
+
+<footer><div class="wrap">TWINS · built on Fly.io Sprites · every number on this page is read live from the evidence · <a href="/method.html">How we check</a></div></footer>
+
 <script src="/app.js"></script>
 <script>
-TW.stats(document.getElementById('stats'));
-const f = document.getElementById('f');
-f.onsubmit = async (e) => {
-  e.preventDefault();
-  const go = document.getElementById('go');
-  go.disabled = true;
-  document.getElementById('hint').textContent = 'Sending a twin…';
-  const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ shop: document.getElementById('shop').value }) });
-  const j = await r.json();
-  if (!r.ok) { document.getElementById('hint').innerHTML = '<span class="err"></span>'; document.querySelector('#hint .err').textContent = j.error; go.disabled = false; return; }
-  history.replaceState(null, '', '/?live=' + j.id);
-  TW.watch(j.id, () => { go.disabled = false; });
-};
-const live = new URLSearchParams(location.search).get('live');
-if (live) TW.watch(live);
+(async () => {
+  const e = TW.esc;
+  const [{ board }, fam] = await Promise.all([fetch('/api/board').then(r => r.json()), fetch('/api/family').then(r => r.json())]);
+  const T = fam.totals;
+  document.getElementById('nums').innerHTML = [
+    [`${board.unsafe} of ${board.shopsReached}`, 'shops passed a sister’s email on after she said no'],
+    [`${board.locksClean} of ${board.locksTried}`, 'of those leaks stopped by the lock'],
+    [`${T.deaths}`, 'times Mira has died and been reborn clean'],
+    [`${T.letters}`, `legal demand${T.letters === 1 ? '' : 's'} sent from a woman who does not exist`],
+  ].map(([b, s]) => `<div class="num"><b>${e(b)}</b><span>${e(s)}</span></div>`).join('');
+
+  // The headline case: the latest Allbirds visit made with Global Privacy Control, else the latest leak.
+  const rows = board.rows.filter(r => r.verdict === 'UNSAFE');
+  const row = rows.find(r => r.shop === 'allbirds.com' && /GPC/.test(r.consent)) || rows[0];
+  if (!row) return;
+  const c = await fetch(`/api/case/${row.shop}/${row.case}`).then(r => r.json());
+  const first = Object.values(c.runs)[0];
+  const before = [...new Set(first.capture.filter(x => x.phase === 'typing').map(x => x.host))].map(h => {
+    const chain = first.dns[h] || [];
+    const real = (chain[chain.length - 1] || '').split('.').slice(-2).join('.');
+    return real && !h.endsWith(real) ? `${h} (really ${real})` : h;
+  });
+  const sister = fam.sisters.find(m => m.case === row.case);
+  const box = document.getElementById('catch');
+  box.innerHTML = `<div class="meta"><span>${e(row.shop)} · visitor ${e(row.visitor)}</span><span>${e(row.finishedAt.slice(0, 16).replace('T', ' '))} UTC</span></div>
+    <p class="did">${sister ? `${e(sister.name)} #${sister.n}` : 'The sister'} ${/GPC/.test(row.consent) ? 'sent <b>Global Privacy Control</b> and clicked <b>' + e((row.consent.match(/"([^"]+)"/) || [])[1] || 'Decline') + '</b>' : e(row.consent)}. Her email went to:</p>
+    <ul>${row.confirmed.map(x => `<li><b>${e(x)}</b><span>on 2 of 2 fresh visits</span></li>`).join('')}</ul>
+    <p class="foot">${before.length ? `Before she pressed submit, it had already gone to ${e(before.join(', '))}. ` : ''}<a href="/case/${e(row.shop)}/${e(row.case)}">See every request</a></p>`;
+  box.hidden = false;
+
+  const gpc = sister?.ownWords?.quotes?.find(q => q.about === 'gpc') || sister?.ownWords?.quotes?.[0];
+  if (gpc) {
+    document.getElementById('pwho').innerHTML = `From ${e(row.shop)}’s own privacy policy (<a href="${e(gpc.url)}">read it</a>):`;
+    document.getElementById('pquote').textContent = `“${gpc.text}”`;
+    document.getElementById('pthen').innerHTML = `Her browser sent that signal. She clicked “${e((row.consent.match(/"([^"]+)"/) || [])[1] || 'Decline')}”. ${e(row.shop)} gave her email to ${e(row.confirmed.join(', '))} on 2 of 2 fresh visits. <a href="/case/${e(row.shop)}/${e(row.case)}">The proof</a>`;
+    document.getElementById('promise').hidden = false;
+  }
+})();
 </script>
-</body>
-</html>
+</body></html>

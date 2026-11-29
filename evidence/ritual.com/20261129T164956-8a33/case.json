@@ -1,0 +1,40 @@
+{
+ "case": "20261129T164956-8a33",
+ "shop": "ritual.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+ritualcom-7efe@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to ritual.com? Protect me there.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Pinterest"
+  ],
+  "maybe": [],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "ct.pinterest.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T17:03:25.872Z"
+}

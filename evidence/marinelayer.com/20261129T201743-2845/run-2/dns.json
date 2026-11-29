@@ -1,0 +1,45 @@
+{
+ "api.blackcrow.ai": [
+  "api.blackcrow.ai",
+  "prod-events-api-fargate-1674193885.us-east-1.elb.amazonaws.com"
+ ],
+ "analytics-ipv6.tiktokw.us": [
+  "analytics-ipv6.tiktokw.us",
+  "analytics-ipv6.tiktokw.us.edgesuite.net",
+  "a1013.dsct.akamai.net"
+ ],
+ "analytics.tiktok.com": [
+  "analytics.tiktok.com",
+  "analytics.tiktok.com.ttdns2.com",
+  "analytics.tiktok.com.edgekey.net",
+  "analytics.tiktok.com.bytewlb.akadns.net",
+  "e35058.api11.akamaiedge.net"
+ ],
+ "www.facebook.com": [
+  "www.facebook.com",
+  "star-mini.c10r.facebook.com"
+ ],
+ "t.co": [
+  "t.co"
+ ],
+ "analytics.twitter.com": [
+  "analytics.twitter.com",
+  "s.twitter.com"
+ ],
+ "manage.kmail-lists.com": [
+  "manage.kmail-lists.com",
+  "manage.kmail-lists.com.cdn.cloudflare.net"
+ ],
+ "b.applovin.com": [
+  "b.applovin.com"
+ ],
+ "a.klaviyo.com": [
+  "a.klaviyo.com",
+  "a.klaviyo.com.cdn.cloudflare.net"
+ ],
+ "www.marinelayer.com": [
+  "www.marinelayer.com",
+  "g.ssl.shopify.com",
+  "shops.myshopify.com"
+ ]
+}

@@ -9,7 +9,7 @@ import { Agent, type Step } from '../agent/agent.ts';
 import { OllamaModel, budgetLeft } from '../connectors/ollama.ts';
 import { LocalRoom, SpriteRoom, type Room } from '../room/client.ts';
 import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
-import { handleInbound, startPolling } from './mailroom.ts';
+import { handleInbound, startPolling, pollOnce } from './mailroom.ts';
 import { fileCase } from '../connectors/box.ts';
 import { family, dueGhosts } from './family.ts';
 import { findOwnWords } from '../ownwords.ts';
@@ -79,7 +79,7 @@ export function normaliseShop(input: string): string | null {
   }
 }
 
-export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => void, background = false): Live {
+export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => void, background = false, gpc = false): Live {
   const id = Math.random().toString(36).slice(2, 10);
   const l: Live = { id, shop: new URL(shopUrl).hostname, goal, room: '', steps: [], said: [], done: false, listeners: new Set() };
   live.set(id, l);
@@ -101,6 +101,7 @@ export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => 
         room,
         shopUrl,
         goal,
+        gpc,
         visitor: process.env.TWINS_VISITOR ?? 'IE (EU)',
         sendLetters: process.env.TWINS_SEND_LETTERS === '1',
         localTwin: process.env.TWINS_LOCAL_TWIN === '1',
@@ -127,6 +128,7 @@ export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => 
       }
     } catch (e) {
       l.error = String((e as Error).message ?? e);
+      console.error(JSON.stringify({ run: l.shop, case: l.caseId, error: l.error.slice(0, 500) }));
       send(l, 'error', { error: l.error });
     } finally {
       await room.unlock().catch(() => {});
@@ -178,20 +180,32 @@ const server = createServer(async (req, res) => {
       if (!shop) return json(res, { error: "That doesn't look like a shop's website. Try something like allbirds.com" }, 400);
       const ip = String(req.headers['fly-client-ip'] ?? req.headers['x-forwarded-for'] ?? req.socket.remoteAddress);
       if (!rateOk(ip)) return json(res, { error: 'You have sent six twins this hour. Try again later.' }, 429);
-      const l = startGoal(shop, `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.`);
+      // The sister's browser can also send the Global Privacy Control signal ("do not sell or share").
+      const gpc = b.gpc === true;
+      const l = startGoal(shop, `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.${gpc ? ' My browser sends the Global Privacy Control signal (do not sell or share); refuse cookies as usual too.' : ''}`, undefined, false, gpc);
       return json(res, { id: l.id });
     }
     if (p.startsWith('/api/live/')) {
       const l = live.get(p.split('/')[3]);
       if (!l) return json(res, { error: 'not found' }, 404);
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
-      res.write(`event: hello\ndata: ${JSON.stringify({ shop: l.shop, goal: l.goal, room: l.room, case: l.caseId, steps: l.steps, said: l.said, done: l.done })}\n\n`);
+      res.write(`event: hello\ndata: ${JSON.stringify({ shop: l.shop, goal: l.goal, room: l.room, case: l.caseId, steps: l.steps, said: l.said, done: l.done, error: l.error })}\n\n`);
       if (l.done) return res.end();
       l.listeners.add(res);
       req.on('close', () => l.listeners.delete(res));
       return;
     }
     if (p === '/api/family') return json(res, family());
+    // A Sprite sleeps when nobody calls it, and its timers sleep with it. An outside clock calls this
+    // once an hour: due re-checks start and new mail is read. "busy" tells the clock to keep calling
+    // until the work is finished, so the Sprite stays awake only while there is work.
+    if (p === '/api/tick') {
+      const due = process.env.TWINS_GHOSTS === 'off' ? 0 : dueGhosts().length;
+      if (due && !ghostsBusy) { ghostsBusy = true; ghosts().catch((e) => console.error('ghosts', e)).finally(() => { ghostsBusy = false; }); }
+      const inboxes = [process.env.TWINS_FRONT_INBOX, process.env.TWINS_TWIN_INBOX].filter((x): x is string => Boolean(x));
+      if (inboxes.length) pollOnce(inboxes).catch((e) => console.error('tick mail', String(e).slice(0, 200)));
+      return json(res, { due, busy: busy.size > 0 || queue.length > 0 || ghostsBusy });
+    }
     if (p.startsWith('/api/obituary/')) {
       const [, , , shop, id] = p.split('/');
       const d = join(EVIDENCE, shop ?? '', id ?? '');
@@ -251,7 +265,7 @@ const server = createServer(async (req, res) => {
         return res.end();
       }
     }
-    const page = p === '/' ? 'index.html' : p === '/board' ? 'board.html' : p.startsWith('/case/') ? 'case.html' : p.slice(1);
+    const page = p === '/' ? 'index.html' : p === '/room' ? 'room.html' : p === '/board' ? 'board.html' : p.startsWith('/case/') ? 'case.html' : p.slice(1);
     const fp = join(WEB, normalize(page));
     if (!fp.startsWith(WEB)) return json(res, { error: 'no' }, 400);
     return file(res, fp);
@@ -270,6 +284,7 @@ function triedAt(id: string): number {
 
 // The agent's own re-checks ("come back in 7 days"). Each one runs once: any later attempt at that shop,
 // finished or not, counts as done. They spend from the same limit and never touch the reserve.
+let ghostsBusy = false;
 async function ghosts() {
   for (const g of dueGhosts()) {
     const tries = existsSync(join(EVIDENCE, g.shop)) ? readdirSync(join(EVIDENCE, g.shop)).map(triedAt) : [];
@@ -313,7 +328,7 @@ async function sweep(lists: string[]) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const inboxes = [process.env.TWINS_FRONT_INBOX, process.env.TWINS_TWIN_INBOX].filter((x): x is string => Boolean(x));
   if (inboxes.length) startPolling(inboxes);
-  if (process.env.TWINS_GHOSTS !== 'off') setInterval(() => ghosts().catch((e) => console.error('ghosts', e)), 3600_000);
+  if (process.env.TWINS_GHOSTS !== 'off') setInterval(() => { if (ghostsBusy) return; ghostsBusy = true; ghosts().catch((e) => console.error('ghosts', e)).finally(() => { ghostsBusy = false; }); }, 3600_000);
   if (process.env.TWINS_SWEEP_LISTS) setTimeout(() => sweep(process.env.TWINS_SWEEP_LISTS!.split(',')).catch((e) => console.error('sweep', e)), 5000);
   server.listen(PORT, '0.0.0.0', () => console.log(`TWINS home on :${PORT} (rooms: ${rooms.map((r) => `${r.name}/${r.kind}`).join(', ')})`));
 }

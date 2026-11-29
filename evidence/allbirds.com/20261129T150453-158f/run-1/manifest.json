@@ -1,0 +1,17 @@
+{
+ "files": {
+  "capture.jsonl": "fdeb914ee6a54bd61846d64626b85a8b9b187756ffe91ecbb1d2e7871ad07f0d",
+  "cookies.json": "64491a12c76e784365cd3c18f68ece248285c088c77d18fa38de989800bf7afd",
+  "dns.json": "10528e4d3e12cd7a3a46443f99df82422fe94cd9cabf1544f9181973497add2d",
+  "run.json": "e9c6b0ed353a62c09b8c1a4f2ee85619631e0329034c3ba02c52cd796825fe05",
+  "screens/001-look.jpg": "0521b638bbe33e25205c2bbecefafed052d8405f7982a2706779570e599c7485",
+  "screens/002-click.jpg": "f58ffc17c11f5cf2b3e30e86c2ba43aaffdfdb38bbefd144f7be9dd743190f5c",
+  "screens/003-look.jpg": "f58ffc17c11f5cf2b3e30e86c2ba43aaffdfdb38bbefd144f7be9dd743190f5c",
+  "screens/004-type.jpg": "2609ba4e82c3c3522940943868de8f1960a2bb3c221f413b0b7115e44ca1a379",
+  "screens/005-key.jpg": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751",
+  "screens/006-key.jpg": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751",
+  "screens/007-look.jpg": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751",
+  "screens/008-click.jpg": "2bf8ea31a2235f08c32c8c9e4b6de5acf7b08033c7e74e7693453a6861efc3eb",
+  "screens/009-look.jpg": "5b48d17f68fac935e70b74e68b2531fee2f00676a4fc195bcb66ffc7b8d48b68"
+ }
+}

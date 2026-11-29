@@ -1,0 +1,8 @@
+{"seq":0,"t":54638,"phase":"typing","method":"POST","url":"https://api.blackcrow.ai/v1/events/user?","host":"api.blackcrow.ai","encoding":"base64","where":"body","chain":"fd354486a6220838cf8d6eb4aca58620d52da3d0968476dcecd5c724dd0c1d6c"}
+{"seq":1,"t":61578,"phase":"submit","method":"POST","url":"https://manage.kmail-lists.com/ajax/subscriptions/subscribe","host":"manage.kmail-lists.com","encoding":"url-encoded","where":"body","chain":"7c305436b50b35442f82c83177554667ddc29029cee39aa33e649ea260ebd033"}
+{"seq":2,"t":62000,"phase":"submit","method":"POST","url":"https://a.klaviyo.com/client/event-bulk-create/?company_id=eKZFHv","host":"a.klaviyo.com","encoding":"plain","where":"body","chain":"fe31650547886298248e1dd88c6ac4fab2da88568a974989086e42614746a5ed"}
+{"seq":3,"t":62267,"phase":"submit","method":"POST","url":"https://a.klaviyo.com/client/profiles/?company_id=eKZFHv","host":"a.klaviyo.com","encoding":"plain","where":"body","chain":"5cd0a7fda671ab193b6f44071e08de8da1466603ae250c63c199ba899990c74d"}
+{"seq":4,"t":62267,"phase":"submit","method":"POST","url":"https://api.blackcrow.ai/v1/events/user?","host":"api.blackcrow.ai","encoding":"base64","where":"body","chain":"58041094b8654b49cc47d8f199296d0296bff7dab806d78023ce98fecc63f7a7"}
+{"seq":5,"t":62329,"phase":"submit","method":"POST","url":"https://www.marinelayer.com/a/elevar/browser/bulk","host":"www.marinelayer.com","encoding":"plain","where":"body","chain":"5640f99079d6159089cff34c331a7110c21edaaad765f071d3f86c2cf9f79241"}
+{"seq":6,"t":62330,"failedSeq":2,"error":"net::ERR_ABORTED","chain":"61709e22f92c4911892218a9a362e7b9ac38ad277f531d544ddbf53c64e3f204"}
+{"seq":7,"t":62569,"failedSeq":5,"error":"net::ERR_ABORTED","chain":"758ccbf0f6ffa1919aff705af415070d8683cbfddf1f2c44094f62af44e60919"}

@@ -1,0 +1,19 @@
+{
+ "api.blackcrow.ai": [
+  "api.blackcrow.ai",
+  "prod-events-api-fargate-1674193885.us-east-1.elb.amazonaws.com"
+ ],
+ "manage.kmail-lists.com": [
+  "manage.kmail-lists.com",
+  "manage.kmail-lists.com.cdn.cloudflare.net"
+ ],
+ "a.klaviyo.com": [
+  "a.klaviyo.com",
+  "a.klaviyo.com.cdn.cloudflare.net"
+ ],
+ "www.marinelayer.com": [
+  "www.marinelayer.com",
+  "g.ssl.shopify.com",
+  "shops.myshopify.com"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ct.pinterest.com": [
+  "ct.pinterest.com",
+  "www.pinterest.com",
+  "www-pinterest-com.gslb.pinterest.com",
+  "www.gslb.pinterest.net",
+  "www.pinterest.com.edgesuite.net",
+  "a978.r.akamai.net"
+ ],
+ "eqsdv.everlane.com": [
+  "eqsdv.everlane.com",
+  "fallback.attntags.com"
+ ],
+ "analytics-ipv6.tiktokw.us": [
+  "analytics-ipv6.tiktokw.us",
+  "analytics-ipv6.tiktokw.us.edgesuite.net",
+  "a1013.dsct.akamai.net"
+ ],
+ "analytics.tiktok.com": [
+  "analytics.tiktok.com",
+  "analytics.tiktok.com.ttdns2.com",
+  "analytics.tiktok.com.edgekey.net",
+  "analytics.tiktok.com.bytewlb.akadns.net",
+  "e35058.api13.akamaiedge.net"
+ ],
+ "www.everlane.com": [
+  "www.everlane.com",
+  "shops.myshopify.com"
+ ]
+}

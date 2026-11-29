@@ -8,7 +8,7 @@ import type { Model, ChatMessage, ToolSpec } from '../connectors/ollama.ts';
 import type { Room } from '../room/client.ts';
 import { unmask } from '../unmask.ts';
 import { selfCheck, type Consent, type RunClass } from '../classify.ts';
-import { classifyRunDir, writeManifest, saveCase, caseDir, sha, type CaseFile, type RunMeta } from '../evidence.ts';
+import { classifyRunDir, visitCounts, writeManifest, saveCase, caseDir, sha, type CaseFile, type RunMeta } from '../evidence.ts';
 import { normaliseEmail } from '../needles.ts';
 import { ROLES_VERSION, VENDORS, vendorFor } from '../roles.ts';
 import { mail } from '../connectors/agentmail.ts';
@@ -110,6 +110,18 @@ How to work:
 const RECENT = 6;
 const KEEP_FULL = new Set(['run_finish', 'verdict', 'research', 'policy_lookup', 'twin_create', 'lock']);
 
+// Letters go out only when sending is on, and, if the owner listed shops (TWINS_SEND_LETTERS_TO=a.com,b.com),
+// only to those shops; every other letter is written and shown but not sent.
+// Text that reads like a cookie or consent banner, so a terms-of-service or newsletter popup is never quoted as one.
+export function isCookieText(t: unknown): boolean {
+  return typeof t === 'string' && /cookie|consent|tracking technolog|privacy (choices|preferences|settings)|do not sell|opt[ -]out/i.test(t);
+}
+
+export function maySendLetter(shop: string, sendLetters: boolean, list = process.env.TWINS_SEND_LETTERS_TO ?? ''): boolean {
+  const only = list.split(',').map((x) => x.trim().replace(/^www\./, '')).filter(Boolean);
+  return sendLetters && (only.length === 0 || only.includes(shop));
+}
+
 export class Agent {
   o: AgentOptions;
   caseId: string;
@@ -117,6 +129,7 @@ export class Agent {
   dir: string;
   twin: { name: string; email: string; inbox?: string; local?: boolean } | null = null;
   runs: string[] = [];
+  pageLoaded = true;
   lockRuns: string[] = [];
   locked: string[] = [];
   lockRules: Array<Record<string, string>> = [];
@@ -155,10 +168,11 @@ export class Agent {
       { role: 'system', content: systemPrompt(this.o.shopUrl, this.o.goal, visitor) },
       { role: 'user', content: this.o.goal },
     ];
-    const max = this.o.maxSteps ?? Number(process.env.TWINS_MAX_STEPS ?? 40);
+    const max = this.o.maxSteps ?? Number(process.env.TWINS_MAX_STEPS ?? 60);
     let finished = false;
+    try {
     for (let n = 1; n <= max && !finished; n++) {
-      const reply = await this.o.model.chat(messages, TOOLS);
+      const reply = await this.chat(messages);
       messages.push({ role: 'assistant', content: reply.content ?? '', tool_calls: reply.tool_calls });
       const calls = reply.tool_calls ?? [];
       if (!calls.length) {
@@ -183,7 +197,28 @@ export class Agent {
       // Keep context small: old page looks are dropped once newer ones exist.
       this.trim(messages);
     }
+    } catch (e) {
+      // A run that dies after both fresh visits still has a verdict: keep it. With fewer visits nothing is
+      // saved, so a broken run can never replace a finished case on the board.
+      const why = String((e as Error).message ?? e).slice(0, 300);
+      this.log({ n: this.steps.length + 1, t: new Date().toISOString(), tool: 'run_error', reason: 'the run stopped', args: {}, result: why, ms: 0 });
+      if (this.runs.length >= 2) this.save();
+      throw e;
+    }
     return this.save();
+  }
+
+  // The connector link sometimes drops for a moment; a model call is tried again, never when credit is out.
+  private async chat(messages: ChatMessage[]) {
+    for (let i = 1; ; i++) {
+      try {
+        return await this.o.model.chat(messages, TOOLS);
+      } catch (e) {
+        const msg = String((e as Error).message ?? e);
+        if (i >= 4 || /\b402\b|credit/i.test(msg)) throw e;
+        await new Promise((r) => setTimeout(r, [5000, 15000, 30000][i - 1]));
+      }
+    }
   }
 
   // Every call resends the conversation, so old results are shortened. The last few stay whole;
@@ -274,13 +309,15 @@ export class Agent {
         this.currentRun = run;
         this.lastLookBanner = '';
         const r = await room.act('/open', { url: a.url ?? this.o.shopUrl, email: this.twin.email, run: `${this.caseId}-${run}`, gpc: Boolean(this.o.gpc) });
-        if (!r.ok) return { text: `page did not load: ${r.error}` };
+        this.pageLoaded = Boolean(r.ok);
+        if (!r.ok) return { text: `page did not load: ${r.error}. This visit will not count toward the verdict; finish it, then restore and open again for a fresh visit.` };
         return { text: `opened ${a.url ?? this.o.shopUrl} (HTTP ${r.status}, "${r.title}"); recorder running${this.o.gpc ? '; Global Privacy Control signal on' : ''}${this.locked.length ? `; lock on: ${this.locked.length} hosts denied` : ''}` };
       }
       case 'room_look': {
         const r = await room.act('/look');
         if (r.ok === false) return { text: `failed: ${r.error}` };
-        this.lastLookBanner = r.dialogText || this.lastLookBanner;
+        // Only a dialog about cookies or consent counts as the cookie banner (not a terms or sign-up popup).
+        if (isCookieText(r.dialogText)) this.lastLookBanner = r.dialogText;
         return {
           text: `page ${r.url}: ${r.elements.length} elements${r.dialogText ? '; a dialog/banner is showing' : ''}`,
           data: { url: r.url, title: r.title, dialog: r.dialogText, elements: r.elements },
@@ -412,11 +449,12 @@ export class Agent {
       visitor: this.o.visitor ?? 'IE (EU)',
       consent,
       consentClicked: String(a.clicked ?? ''),
-      bannerText: String(this.lastLookBanner || a.banner_text || '').slice(0, 600), // the page's own text first
+      bannerText: String(this.lastLookBanner || (isCookieText(a.banner_text) ? a.banner_text : '') || '').slice(0, 600), // the page's own text first
       room: { kind: this.o.room.kind, name: this.o.room.name, restoreMs: this.lastRestore?.ms ?? -1, restoreHow: this.lastRestore?.how ?? '', checkpoint: this.lastRestore?.checkpoint },
       lock: this.lockRules,
       reachedBox: Boolean(a.reached_box),
       submitted: Boolean(a.submitted),
+      pageLoaded: this.pageLoaded,
       startedAt: new Date().toISOString(),
       twinEmailSha256: sha(normaliseEmail(this.twin.email)),
       chainHead: cap.chainHead ?? '',
@@ -424,13 +462,15 @@ export class Agent {
     writeFileSync(join(rd, 'run.json'), JSON.stringify(meta, null, 1));
     writeManifest(rd);
     const { cls } = classifyRunDir(rd);
-    this.runClasses.set(run, meta.reachedBox ? cls : null);
+    this.runClasses.set(run, visitCounts(meta) ? cls : null);
     (this.locked.length ? this.lockRuns : this.runs).push(run);
     this.runLock.set(run, JSON.stringify(this.lockRules));
     this.currentRun = null;
     this.lastRestore = null;
     const leakers = cls.recipients.filter((r) => r.leak);
-    const text = !meta.reachedBox
+    const text = !meta.pageLoaded
+      ? 'visit saved, but the shop\'s page never finished loading, so it does not count toward the verdict'
+      : !meta.reachedBox
       ? 'visit saved: the sign-up box was not reached'
       : leakers.length
         ? `visit saved: ${leakers.length} outside companies got the email: ${leakers.map((r) => `${r.company} (${r.why}${r.viaChain.length ? `, hidden as ${r.hosts[0]}` : ''})`).join('; ')}`
@@ -467,7 +507,7 @@ export class Agent {
       proofLink: link,
       law,
     });
-    const sent = this.o.sendLetters && !this.twin.local && this.twin.inbox;
+    const sent = maySendLetter(this.shop, Boolean(this.o.sendLetters)) && !this.twin.local && this.twin.inbox;
     let id: string | undefined;
     if (sent) id = (await mail.send(this.twin.inbox!, to, letter.subject, letter.text)).message_id;
     this.letters.push({ to, subject: letter.subject, sent: Boolean(sent), id });

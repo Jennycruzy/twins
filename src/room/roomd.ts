@@ -25,6 +25,7 @@ interface Session {
   phase: Phase;
   seq: number;
   prev: string; // hash chain over capture lines
+  sealed?: boolean; // set when the visit is captured: nothing is added after its head is reported
   browser: Browser;
   ctx: BrowserContext;
   page: Page;
@@ -48,6 +49,7 @@ function record(s: Session, r: Request): void {
   const body = r.postData();
   if (body) parts.push(['body', body]);
   parts.push(['header', JSON.stringify(r.headers())]);
+  if (s.sealed) return;
   for (const [where, blob] of parts) {
     const n = findNeedle(blob, s.needles);
     if (!n) continue;
@@ -101,7 +103,7 @@ async function open(body: any): Promise<object> {
   // locked tracker is not counted as a delivery. The original line stays: the log only grows.
   ctx.on('requestfailed', (r) => {
     const id = s.sent.get(r);
-    if (id === undefined) return;
+    if (id === undefined || s.sealed) return;
     const err = r.failure()?.errorText ?? '';
     const rec = { seq: s.seq++, t: Date.now() - s.started, failedSeq: id, error: err };
     const line = JSON.stringify(rec);
@@ -258,6 +260,8 @@ async function capture(): Promise<object> {
   await s.page.waitForTimeout(1500);
   const cookies = await s.ctx.cookies().catch(() => []);
   writeFileSync(join(s.dir, 'cookies.json'), JSON.stringify(cookies.map((c) => ({ name: c.name, domain: c.domain })), null, 1));
+  // Seal the log first, so the head reported here is the last line it will ever have.
+  s.sealed = true;
   const lines = readFileSync(join(s.dir, 'capture.jsonl'), 'utf8').trim().split('\n').filter(Boolean);
   return { ok: true, run: s.id, dir: s.dir, hits: lines.length, chainHead: s.prev, blocked: s.blocked };
 }

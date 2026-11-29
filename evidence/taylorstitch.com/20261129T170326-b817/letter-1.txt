@@ -1,0 +1,18 @@
+To: hello@taylorstitch.com
+Subject: Erasure request for mira.bc4943+taylorstitchcom-ae47@agentmail.to
+
+To the privacy team at taylorstitch.com,
+
+I signed up to your newsletter at https://www.taylorstitch.com/ with the address mira.bc4943+taylorstitchcom-ae47@agentmail.to on 2026-11-29 17:08 UTC, from NL (EU). Before typing it I clicked "Deny" on your cookie banner ("ConsentDetails[#IABV2SETTINGS#]AboutThis website uses cookiesWe use cookies to personalize content and ads, to provide s…").
+
+Your site then sent this address (sha256) to: TikTok (analytics-ipv6.tiktokw.us, analytics.tiktok.com).
+Your privacy policy (https://www.taylorstitch.com/policies/privacy-policy) does not name TikTok (checked: tiktok, tiktokw, tiktokv, byteoversea, ttwstatic; 9 pages).
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/taylorstitch.com/20261129T170326-b817
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+taylorstitchcom-ae47@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

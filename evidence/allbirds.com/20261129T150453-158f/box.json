@@ -1,0 +1,130 @@
+{
+ "folder": "442379848119",
+ "filedAt": "2026-11-29T20:38:39.699Z",
+ "files": {
+  "case.json": {
+   "id": "2623172149591",
+   "sha256": "8fa6a97b1181541777f6e2f4205ed40d145a276541dbbe04ee335c99b8e032aa"
+  },
+  "outcome.json": {
+   "id": "2623165969677",
+   "sha256": "372b0d9eac26f4e5cff4451516dd9fbcb556735b37ae300831903c2b3df5aac0"
+  },
+  "ownwords.json": {
+   "id": "2623171115791",
+   "sha256": "116295962750904b3f5ff773c96432cc4cb8bae23d91da7a98b8a2c5529f8d4d"
+  },
+  "run-1/capture.jsonl": {
+   "id": "2623172209386",
+   "sha256": "fdeb914ee6a54bd61846d64626b85a8b9b187756ffe91ecbb1d2e7871ad07f0d"
+  },
+  "run-1/cookies.json": {
+   "id": "2623165753596",
+   "sha256": "64491a12c76e784365cd3c18f68ece248285c088c77d18fa38de989800bf7afd"
+  },
+  "run-1/dns.json": {
+   "id": "2623168854409",
+   "sha256": "10528e4d3e12cd7a3a46443f99df82422fe94cd9cabf1544f9181973497add2d"
+  },
+  "run-1/manifest.json": {
+   "id": "2623168086422",
+   "sha256": "ad06fceb14db68a27bca4a94c0ac9e648bf5a94cf3aa053e621ab2d71ec13404"
+  },
+  "run-1/run.json": {
+   "id": "2623167637282",
+   "sha256": "e9c6b0ed353a62c09b8c1a4f2ee85619631e0329034c3ba02c52cd796825fe05"
+  },
+  "run-1/screens/001-look.jpg": {
+   "id": "2623166420534",
+   "sha256": "0521b638bbe33e25205c2bbecefafed052d8405f7982a2706779570e599c7485"
+  },
+  "run-1/screens/002-click.jpg": {
+   "id": "2623166080435",
+   "sha256": "f58ffc17c11f5cf2b3e30e86c2ba43aaffdfdb38bbefd144f7be9dd743190f5c"
+  },
+  "run-1/screens/003-look.jpg": {
+   "id": "2623168346161",
+   "sha256": "f58ffc17c11f5cf2b3e30e86c2ba43aaffdfdb38bbefd144f7be9dd743190f5c"
+  },
+  "run-1/screens/004-type.jpg": {
+   "id": "2623172054135",
+   "sha256": "2609ba4e82c3c3522940943868de8f1960a2bb3c221f413b0b7115e44ca1a379"
+  },
+  "run-1/screens/005-key.jpg": {
+   "id": "2623172588415",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-1/screens/006-key.jpg": {
+   "id": "2623167044549",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-1/screens/007-look.jpg": {
+   "id": "2623170412119",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-1/screens/008-click.jpg": {
+   "id": "2623166767089",
+   "sha256": "2bf8ea31a2235f08c32c8c9e4b6de5acf7b08033c7e74e7693453a6861efc3eb"
+  },
+  "run-1/screens/009-look.jpg": {
+   "id": "2623171753673",
+   "sha256": "5b48d17f68fac935e70b74e68b2531fee2f00676a4fc195bcb66ffc7b8d48b68"
+  },
+  "run-2/capture.jsonl": {
+   "id": "2623167632913",
+   "sha256": "6d1fe01b182e41a12df1fa39a11ca1ba58396e2e178427aace2046c6053363f7"
+  },
+  "run-2/cookies.json": {
+   "id": "2623166807450",
+   "sha256": "6db3cf259e65b9c5c534488e783dbeb01a6d96269f8c881953f3ea10d54d2de5"
+  },
+  "run-2/dns.json": {
+   "id": "2623168079718",
+   "sha256": "e480bb107838ad5482572e27bda7ab46260895359fb24bfbdb2c474943ab790b"
+  },
+  "run-2/manifest.json": {
+   "id": "2623170417273",
+   "sha256": "8ba2e830ddce2da314c49c53ade88c4e62de635cba3c68dd78ff0cb6b46f68ec"
+  },
+  "run-2/run.json": {
+   "id": "2623170119749",
+   "sha256": "cec8e4ab2d354d11d6a27758e3217457fbe1b342a7bf7da9f2d1e5080f8b25ff"
+  },
+  "run-2/screens/001-look.jpg": {
+   "id": "2623169087049",
+   "sha256": "47818a635500afc26f886c5ef680462db5b14ac2947a6cd0a65dd3accf922284"
+  },
+  "run-2/screens/002-click.jpg": {
+   "id": "2623169449517",
+   "sha256": "f58ffc17c11f5cf2b3e30e86c2ba43aaffdfdb38bbefd144f7be9dd743190f5c"
+  },
+  "run-2/screens/003-type.jpg": {
+   "id": "2623172699109",
+   "sha256": "2609ba4e82c3c3522940943868de8f1960a2bb3c221f413b0b7115e44ca1a379"
+  },
+  "run-2/screens/004-key.jpg": {
+   "id": "2623168139634",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-2/screens/005-key.jpg": {
+   "id": "2623167927803",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-2/screens/006-look.jpg": {
+   "id": "2623169814369",
+   "sha256": "177364ac063dfebf3833ebb23ba53b23567cbfc7426b804ab18a553b6b0b7751"
+  },
+  "run-2/screens/007-click.jpg": {
+   "id": "2623170700393",
+   "sha256": "2bf8ea31a2235f08c32c8c9e4b6de5acf7b08033c7e74e7693453a6861efc3eb"
+  },
+  "run-2/screens/008-look.jpg": {
+   "id": "2623172780709",
+   "sha256": "5b48d17f68fac935e70b74e68b2531fee2f00676a4fc195bcb66ffc7b8d48b68"
+  },
+  "steps.jsonl": {
+   "id": "2623170493893",
+   "sha256": "9a34a2a48274422d35bc07028c7661573bd565827b9350e35bf1d1255fafac68"
+  }
+ }
+}

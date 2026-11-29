@@ -1,0 +1,23 @@
+{
+ "quotes": [
+  {
+   "text": "GPC Signals You can also turn on the Global Privacy Control (GPC) to opt out of the \"sale\" of your personal information for each participating browser system that you use.",
+   "url": "https://ritual.com/pages/privacy-policy",
+   "about": "gpc"
+  },
+  {
+   "text": "Most browsers provide you with the ability to disable, decline, or clear cookies and local storage; please check your browser's settings for further information.",
+   "url": "https://ritual.com/policies/privacy-policy",
+   "about": "reject"
+  },
+  {
+   "text": "Categories of personal information involved Any and all data types relevant in the circumstances Further uses, in some cases, we may use your personal information for further uses, in which case we will ask for your consent.",
+   "url": "https://ritual.com/policies/privacy-policy",
+   "about": "consent"
+  }
+ ],
+ "notNamed": [
+  "Pinterest"
+ ],
+ "checkedAt": "2026-11-29T17:04:15.331Z"
+}

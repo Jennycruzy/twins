@@ -13,29 +13,40 @@ You never give a shop your email again. TWINS sends one of Mira's sisters instea
 Every line below is written by `twins readme` from the evidence in this repo, and every one of them is re-checked by `npx twins verify` with no keys.
 
 <!-- SHOW -->
-- **3 of 7 shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: allbirds.com → Meta (Facebook), Pinterest, TikTok; ruggable.com → an identity-graph domain, Pinterest; tentree.com → Attentive.
-- **Fly's network lock stopped 3 of 3 of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.
-- **Mira has died 36 times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.
-- **In allbirds.com's own words:** The policy never names Meta (Facebook), Pinterest, TikTok; the sister's email went to Meta (Facebook), Pinterest, TikTok anyway.
+- **7 of 11 shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: allbirds.com → Attentive, Meta (Facebook), Pinterest, TikTok; everlane.com → Attentive, Pinterest, TikTok; marinelayer.com → AppLovin, Meta (Facebook), TikTok, X (Twitter); ritual.com → Pinterest; ruggable.com → an identity-graph domain, Pinterest; taylorstitch.com → TikTok; tentree.com → Attentive.
+- **Fly's network lock stopped 7 of 7 of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.
+- **Mira has died 60 times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.
+- **Every verdict ends in her obituary** (7 buried, 4 alive). It is written from the case files by fixed code, never the model, so every line can be checked on the proof page; it is the answer emailed to the owner, it is carved on her gravestone, and the page reads it aloud.
 - **In ruggable.com's own words:** its privacy policy says "If you block or reject cookies, not all of the tracking described here will stop." The policy never names an identity-graph domain; the sister's email went to an identity-graph domain anyway.
 - **In tentree.com's own words:** its privacy policy says "If we need to use or disclose any Personal Information in a way not identified in this Privacy Policy, we will notify you and/or obtain consent as required under applicable privacy laws." The policy never names Attentive; the sister's email went to Attentive anyway.
+- **In everlane.com's own words:** its privacy policy says "Most browsers allow you to block and delete cookies." The policy never names Attentive, Pinterest; the sister's email went to Attentive, Pinterest anyway.
+- **In ritual.com's own words:** its privacy policy says "Most browsers provide you with the ability to disable, decline, or clear cookies and local storage; please check your browser's settings for further information." The policy never names Pinterest; the sister's email went to Pinterest anyway.
+- **In taylorstitch.com's own words:** its privacy policy says "We do not sell, rent, or share your personal information - including your mobile opt-in and SMS consent data - with third parties for advertising purposes." The policy never names TikTok; the sister's email went to TikTok anyway.
+- **In allbirds.com's own words:** its privacy policy says "We recognize the Global Privacy Control (GPC) browser signal as a valid request to opt out of the sale or sharing of personal information and of targeted advertising, where required by applicable law." The policy never names Meta (Facebook), Attentive, TikTok, Pinterest; the sister's email went to Meta (Facebook), Attentive, TikTok, Pinterest anyway.
+- **In marinelayer.com's own words:** The policy never names TikTok, AppLovin, X (Twitter); the sister's email went to TikTok, AppLovin, X (Twitter) anyway.
 - **The sealed room holds no keys.** Every connector called from inside it answers 403 (`twins sealed-check`).
-- **14 sisters, one address per shop.** No shop has ever seen the owner's real email.
-- **1 legal demand sent from a woman who does not exist, and tentree.com wrote back.** Replies are read and judged by the agent.
-- **417 evidence files filed in Box,** one folder per case; `twins verify --box` downloads every copy and checks its hash.
-- **9 re-checks the agent scheduled for itself;** home wakes them when they fall due.
+- **21 sisters, one address per shop.** No shop has ever seen the owner's real email.
+- **2 legal demands sent from a woman who does not exist, and tentree.com wrote back.** Replies are read and judged by the agent.
+- **722 evidence files filed in Box,** one folder per case; `twins verify --box` downloads every copy and checks its hash.
+- **14 re-checks the agent scheduled for itself;** an outside clock (`ops/clock.sh`, hourly) wakes the sleeping home Sprite, which starts each one when it falls due.
 <!-- /SHOW -->
 
 <!-- RESULTS -->
-**3 of 7** shops a twin could sign up to sent its email to an ad network or identity company, or to an outside company before submit, on two fresh visits, after the twin refused cookies or was offered no choice. Visitor: Netherlands (EU). The lock stopped 3 of 3 of those leaks.
+**7 of 11** shops a twin could sign up to sent its email to an ad network or identity company, or to an outside company before submit, on two fresh visits, after the twin refused cookies or was offered no choice. Visitor: Netherlands (EU). The lock stopped 7 of 7 of those leaks.
 
 | Shop | Who got the email | What the twin clicked |
 |---|---|---|
-| allbirds.com | Meta (Facebook), Pinterest, TikTok | clicked "Decline" |
+| allbirds.com | Attentive, Meta (Facebook), Pinterest, TikTok | GPC signal on, clicked "Decline" |
+| everlane.com | Attentive, Pinterest, TikTok | clicked "REJECT ALL" |
+| marinelayer.com | AppLovin, Meta (Facebook), TikTok, X (Twitter) | clicked "Reject All" |
+| ritual.com | Pinterest | no cookie choice offered |
 | ruggable.com | an identity-graph domain, Pinterest | no cookie choice offered |
+| taylorstitch.com | TikTok | clicked "Deny" |
 | tentree.com | Attentive | clicked "Decline" |
 
 Every row is recomputed by `npx twins verify` from `evidence/`. 4 shops were clean; 2 could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.
+
+How the shops were chosen: the shop lists are in `shops/` (58 US direct-to-consumer brands, 39 UK and EU shops). The agent's own sweep took the US list in order (Away to Gorjana). Allbirds, Everlane, Marine Layer, Taylor Stitch and Ritual were added by hand because an earlier scripted test of both lists caught them passing the email on; their verdicts here come only from the agent's own fresh visits.
 <!-- /RESULTS -->
 
 ## What it does
@@ -49,7 +60,8 @@ Every row is recomputed by `npx twins verify` from `evidence/`. 4 shops were cle
 7. **It locks the door.** It sets the room's Sprite network policy to refuse those exact hosts, restores the clean checkpoint, and signs up again to prove the sign-up still works and nothing leaves.
 8. **It fights back.** It reads the shop's own privacy policy (Apify), finds the line about each company (Pinecone), and writes an erasure demand from the twin's inbox under GDPR, UK GDPR or CCPA, quoting the policy and linking the public proof.
 9. **It keeps watching.** Mail to each sister is tied to her shop by her own address: receipts come to you in your own thread, marketing is held, replies to her legal demands are read and judged (done, asks for more, refused, or auto-reply), and mail from a company she never met is flagged.
-10. **It files and comes back.** Each case is filed in your Box, and the agent sets its own date to re-check the shop; home wakes it when it falls due.
+10. **It files and comes back.** Each case is filed in your Box, and the agent sets its own date to re-check the shop. Home sleeps between jobs; an hourly outside clock (`ops/clock.sh`) wakes it, and it starts each re-check when it falls due.
+11. **It tells you in her words.** The answer is the sister's obituary (or her good news): what she clicked, who got her address, what the shop's own policy leaves out, the exits Fly locked, how many times she was wiped, when her ghost goes back, and the address to use instead. Fixed code writes it from the case files; the model never does.
 
 ## Why it only makes sense on Fly Sprites
 

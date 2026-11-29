@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How TWINS checks a shop</title><link rel="stylesheet" href="/app.css"></head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/room">Twin Room</a><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
 <main class="wrap" style="max-width:820px">
 <h1>How a twin checks a shop</h1>
 <p class="lede">The agent decides every step. The recorder and the rules below are fixed code it cannot change.</p>
@@ -21,9 +21,19 @@
 <tr><td>Unknown</td><td>anything not in the table</td><td>never (shown, not counted)</td></tr>
 </table>
 <h2>The self-check</h2>
-<p>A shop is marked unsafe only when the same company received the email on two separate fresh visits. Something seen once is a "maybe" and stays a maybe. Shops we measured clean are re-run as controls; if a control ever leaks, the run is not published.</p>
+<p>A shop is marked unsafe only when the same company received the email on two separate fresh visits. Something seen once is a "maybe" and stays a maybe. A visit counts only if the shop's page loaded and the sister reached the sign-up box; a visit where the page never finished loading is kept in the evidence but does not count either way. Shops we measured clean are re-run as controls; if a control ever leaks, the run is not published.</p>
 <h2>The lock</h2>
 <p>After an unsafe result the agent sets the room's network policy to refuse the exact hosts that received the email, restores the clean checkpoint, and signs up again. A clean result means the same sign-up worked and nothing went to those companies.</p>
+<h2>The obituary</h2>
+<p>Every verdict ends in the sister's obituary, or her good news if the shop kept her address. The model does not write it. Fixed code (<code>src/obituary.ts</code>) builds it from the case files only. Each line can be checked on the case page:</p>
+<ul>
+<li><b>What she clicked:</b> <code>run.json</code> of her first visit (the cookie button, and whether her browser sent the Global Privacy Control signal).</li>
+<li><b>Who got her address:</b> the companies confirmed on every fresh visit, recomputed from <code>capture.jsonl</code>. A "maybe" is never named.</li>
+<li><b>In their own words:</b> one sentence copied exactly from the shop's own privacy policy, with its address. A GPC promise is only quoted after a visit that sent GPC.</li>
+<li><b>The lock:</b> only mentioned when the locked visit came back clean.</li>
+<li><b>How many times she died:</b> the clean-checkpoint restores in <code>steps.jsonl</code>.</li>
+</ul>
+<p>The same text is emailed to the owner, carved on her gravestone, and read aloud by the page when asked.</p>
 <h2>Check it yourself</h2>
 <pre>git clone https://github.com/Jennycruzy/twins
 cd twins && npm ci && npx twins verify</pre>

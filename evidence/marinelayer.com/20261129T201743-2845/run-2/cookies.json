@@ -1,0 +1,230 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_shopify_analytics",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_shopify_marketing",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "localization",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "shopify_client_id",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_pin_unauth",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "FPC",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_axwrt",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "axcrt",
+  "domain": ".applovin.com"
+ },
+ {
+  "name": "avmws",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "2c.cId",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_bcai_lpv",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_spv",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_i",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_v",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_vs",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_vn",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_ttp",
+  "domain": ".www.marinelayer.com"
+ },
+ {
+  "name": "ttcsid_CCQ6S0BC77UC76OJQTL0",
+  "domain": ".www.marinelayer.com"
+ },
+ {
+  "name": "ttcsid",
+  "domain": ".www.marinelayer.com"
+ },
+ {
+  "name": "_pin_unauth",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "cart",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.marinelayer.com"
+ },
+ {
+  "name": "_fbp",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_bcai_h",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_pinterest_ct_ua",
+  "domain": ".ct.pinterest.com"
+ },
+ {
+  "name": "_gcl_au",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_ga_753GWMJ8SB",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_ga",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".bzrcdn.openai.com"
+ },
+ {
+  "name": "_cfuvid",
+  "domain": ".bzrcdn.openai.com"
+ },
+ {
+  "name": "_ttp",
+  "domain": ".tiktok.com"
+ },
+ {
+  "name": "__obref",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_tt_enable_cookie",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_ttp",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "lsSema-auth",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "_swb",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_twpid",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "guest_id_marketing",
+  "domain": ".twitter.com"
+ },
+ {
+  "name": "guest_id_ads",
+  "domain": ".twitter.com"
+ },
+ {
+  "name": "personalization_id",
+  "domain": ".twitter.com"
+ },
+ {
+  "name": "guest_id",
+  "domain": ".twitter.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".twitter.com"
+ },
+ {
+  "name": "muc_ads",
+  "domain": ".t.co"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".bzr.openai.com"
+ },
+ {
+  "name": "_cfuvid",
+  "domain": ".bzr.openai.com"
+ },
+ {
+  "name": "_ketch_consent_v1_",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_swb_consent_",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "_twsid",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "ax_visitor",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "ttcsid_CCQ6S0BC77UC76OJQTL0",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "ttcsid",
+  "domain": ".marinelayer.com"
+ },
+ {
+  "name": "klaClosedPopup",
+  "domain": "www.marinelayer.com"
+ },
+ {
+  "name": "__kla_id",
+  "domain": "www.marinelayer.com"
+ }
+]

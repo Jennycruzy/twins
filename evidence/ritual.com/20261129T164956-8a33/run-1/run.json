@@ -1,0 +1,22 @@
+{
+ "run": "run-1",
+ "shop": "ritual.com",
+ "url": "https://ritual.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "",
+ "bannerText": "SHOP Starter Sets 40% Off + Free Gifts Daily Health Pregnancy Perimenopause All 40% Off Sitewide NEW & BESTSELLING Bestseller Women’s Multivitamin 18+ Essential for Women Add Synbiotic+ Gut Health Add Bestseller Prenatal Multivitamin Essential for Women Add New Creatine Greens Muscle + Metabolism Support Add New Perimenopause Health Hormone Balance Support* Add HyaCera™ Wrinkle Support Add EXPLORE OUR EDITS Black Friday Sale—Shop Now New Creatine Greens for Strength Support* Jackie Tohn’s Peri P",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 39020,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 39.0 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T16:56:05.345Z",
+ "twinEmailSha256": "f11bfe1cc9891be475f7fea630f0d8289972af7b2f8ff8dc277a7d545317669d",
+ "chainHead": "be68e96b02ce1d84deaffdbf5aaf37c1ab4b4af40df257b01f3bdf1b439f76a5"
+}

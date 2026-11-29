@@ -1,0 +1,22 @@
+{
+ "run": "run-2",
+ "shop": "everlane.com",
+ "url": "https://everlane.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "REJECT ALL",
+ "bannerText": "#onetrust-banner-sdk .onetrust-vendors-list-handler{cursor:pointer;color:#1f96db;font-size:inherit;font-weight:bold;text-decoration:none;margin-left:5px}#onetrust-banner-sdk .onetrust-vendors-list-handler:hover{color:#1f96db}#onetrust-banner-sdk:focus{outline:2px solid #000;outline-offset:-2px}#onetrust-banner-sdk a:focus{outline:2px solid #000}#onetrust-banner-sdk #onetrust-accept-btn-handler,#onetrust-banner-sdk #onetrust-reject-all-handler,#onetrust-banner-sdk #onetrust-pc-btn-handler{outline",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 4365,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 4.4 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "startedAt": "2026-11-29T16:46:20.972Z",
+ "twinEmailSha256": "e8766512748fbd0069f37548696cb96a4700b1bd0b2209ca5da5071162da14a5",
+ "chainHead": "471db443943839f63b208713659ab3f0b6fa1d9664759f29353f9e2e06f4b29d"
+}

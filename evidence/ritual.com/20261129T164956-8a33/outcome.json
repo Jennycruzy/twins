@@ -1,0 +1,39 @@
+{
+ "research": {
+  "privacyEmails": [
+   "privacy-requests@ritual.com",
+   "privacy@ritual.com",
+   "contact@gdprlocal.com"
+  ],
+  "otherEmails": [
+   "my@ritual.com"
+  ],
+  "policyUrl": "https://ritual.com/policies/privacy-policy",
+  "pages": 5
+ },
+ "policyLines": {
+  "Pinterest": "Your privacy policy (https://ritual.com/policies/privacy-policy) does not name Pinterest (checked: pinterest, pinimg; 5 pages)."
+ },
+ "letters": [
+  {
+   "to": "privacy-requests@ritual.com",
+   "subject": "Erasure request for mira.bc4943+ritualcom-7efe@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "Ritual.com is NOT safe for your email as it stands. I sent a stand-in (twin) — Mira, mira.bc4943+ritualcom-7efe@agentmail.to — to ritual.com twice. No cookie banner ever appeared, so nothing was accepted or refused; I clicked \"Stay on Ritual.com\" on a region pop-up, typed the twin's email into the footer \"Subscribe\" box, and clicked Subscribe. Both times, the twin's email (hashed) was sent to Pinterest's tracker (ct.pinterest.com) with no consent asked — and ritual.com's own privacy policy never mentions Pinterest. I have now blocked Pinterest in your protected room and proved on a third visit that no outside company receives the email anymore. A GDPR erasure demand to ritual.com (privacy-requests@ritual.com) is drafted and waits for your OK before sending. I'll re-test ritual.com later to check if anything changed."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test ritual.com to check whether the email still leaks to Pinterest and whether a consent banner has been added."
+  }
+ ],
+ "summary": "Ritual.com is unsafe for email sign-up right now: on two fresh visits, the twin's email (hashed) was sent to Pinterest's tracker ct.pinterest.com with no consent banner ever shown, and ritual.com's privacy policy does not mention Pinterest. I blocked Pinterest's hosts in the protected room and proved on a third visit that no outside company receives the email anymore. A GDPR erasure demand to privacy-requests@ritual.com is drafted and awaits the owner's approval, the owner has been told the result and the twin's address, and a re-test is scheduled in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

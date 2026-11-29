@@ -56,6 +56,8 @@ if (cmd === 'verify' || cmd === 'board') {
     ...unsafe.map((r) => `| ${r.shop} | ${r.confirmed.join(', ')} | ${/decline|reject|refuse|deny|necessary|opt out/i.test(r.consent) ? r.consent : 'no cookie choice offered'} |`),
     '',
     `Every row is recomputed by \`npx twins verify\` from \`evidence/\`. ${board.safe} shops were clean; ${board.notRun} could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.`,
+    '',
+    `How the shops were chosen: the shop lists are in \`shops/\` (58 US direct-to-consumer brands, 39 UK and EU shops). The agent's own sweep took the US list in order (Away to Gorjana). Allbirds, Everlane, Marine Layer, Taylor Stitch and Ritual were added by hand because an earlier scripted test of both lists caught them passing the email on; their verdicts here come only from the agent's own fresh visits.`,
     '<!-- /RESULTS -->',
   ];
   const { family } = await import('../src/home/family.ts');
@@ -66,12 +68,13 @@ if (cmd === 'verify' || cmd === 'board') {
     `- **${board.unsafe} of ${board.shopsReached} shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: ${unsafe.map((r) => `${r.shop} → ${r.confirmed.join(', ')}`).join('; ')}.`,
     `- **Fly's network lock stopped ${board.locksClean} of ${board.locksTried} of those leaks.** Same shop, fresh visit, sign-up still works, nothing leaves.`,
     `- **Mira has died ${T.deaths} times.** Her sealed Sprite is restored to a clean checkpoint before every visit, in seconds.`,
+    `- **Every verdict ends in her obituary** (${T.buried} buried, ${T.living} alive). It is written from the case files by fixed code, never the model, so every line can be checked on the proof page; it is the answer emailed to the owner, it is carved on her gravestone, and the page reads it aloud.`,
     ...family(process.env.TWINS_EVIDENCE ?? EVIDENCE).sisters.filter((m) => m.state === 'buried' && (m.ownWords?.quotes?.length || m.ownWords?.notNamed?.length)).map((m) => `- **In ${m.shop}'s own words:** ${m.ownWords!.quotes.length ? `its privacy policy says "${m.ownWords!.quotes[0].text}" ` : ''}${m.ownWords!.notNamed.length ? `The policy never names ${m.ownWords!.notNamed.join(', ')}; the sister's email went to ${m.ownWords!.notNamed.join(', ')} anyway.` : `The sister's email went to ${m.givenTo.join(', ')} anyway.`}`),
     `- **The sealed room holds no keys.** Every connector called from inside it answers 403 (\`twins sealed-check\`).`,
     `- **${T.sisters} sisters, one address per shop.** No shop has ever seen the owner's real email.`,
     `- **${T.letters} legal demand${T.letters === 1 ? '' : 's'} sent from a woman who does not exist${replied.length ? `, and ${replied.join(', ')} wrote back` : ''}.** Replies are read and judged by the agent.`,
     `- **${T.inBox} evidence files filed in Box,** one folder per case; \`twins verify --box\` downloads every copy and checks its hash.`,
-    `- **${T.ghosts} re-checks the agent scheduled for itself;** home wakes them when they fall due.`,
+    `- **${T.ghosts} re-checks the agent scheduled for itself;** an outside clock (\`ops/clock.sh\`, hourly) wakes the sleeping home Sprite, which starts each one when it falls due.`,
     '<!-- /SHOW -->',
   ];
   const md0 = readFileSync('README.md', 'utf8');

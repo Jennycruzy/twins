@@ -1,0 +1,45 @@
+{
+ "case": "20261129T170326-b817",
+ "shop": "taylorstitch.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+taylorstitchcom-ae47@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to www.taylorstitch.com? Protect me there.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "TikTok"
+  ],
+  "maybe": [],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "analytics-ipv6.tiktokw.us",
+   "analytics.tiktok.com",
+   "tiktok.com",
+   "*.tiktok.com",
+   "tiktokw.us",
+   "*.tiktokw.us",
+   "tiktokv.com",
+   "*.tiktokv.com",
+   "byteoversea.com",
+   "*.byteoversea.com",
+   "ttwstatic.com",
+   "*.ttwstatic.com"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T17:19:27.576Z"
+}

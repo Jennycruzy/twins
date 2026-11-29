@@ -1,0 +1,61 @@
+{
+ "case": "20261129T164040-0890",
+ "shop": "everlane.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+everlanecom-dc97@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to everlane.com? Protect me there.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [
+  "run-3"
+ ],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Attentive",
+   "Pinterest",
+   "TikTok"
+  ],
+  "maybe": [],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "eqsdv.everlane.com",
+   "ct.pinterest.com",
+   "analytics-ipv6.tiktokw.us",
+   "analytics.tiktok.com",
+   "attentivemobile.com",
+   "*.attentivemobile.com",
+   "attn.tv",
+   "*.attn.tv",
+   "attntags.com",
+   "*.attntags.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk",
+   "tiktok.com",
+   "*.tiktok.com",
+   "tiktokw.us",
+   "*.tiktokw.us",
+   "tiktokv.com",
+   "*.tiktokv.com",
+   "byteoversea.com",
+   "*.byteoversea.com",
+   "ttwstatic.com",
+   "*.ttwstatic.com"
+  ],
+  "result": "CLEAN",
+  "signupStillWorks": true
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T16:49:54.746Z"
+}

@@ -1,0 +1,58 @@
+{
+ "case": "20261129T150453-158f",
+ "shop": "allbirds.com",
+ "twin": {
+  "name": "Mira",
+  "email": "mira.bc4943+allbirdscom-f86b@agentmail.to"
+ },
+ "goal": "Is it safe to sign up to allbirds.com? Protect me there. My browser sends the Global Privacy Control signal (do not sell or share); refuse cookies as usual too.",
+ "runs": [
+  "run-1",
+  "run-2"
+ ],
+ "lockRuns": [],
+ "verdict": {
+  "verdict": "UNSAFE",
+  "confirmed": [
+   "Attentive",
+   "Meta (Facebook)",
+   "Pinterest"
+  ],
+  "maybe": [
+   "TikTok"
+  ],
+  "reason": "same companies on 2 of 2 fresh runs"
+ },
+ "lock": {
+  "hosts": [
+   "khmms.allbirds.com",
+   "www.facebook.com",
+   "ct.pinterest.com",
+   "attentivemobile.com",
+   "*.attentivemobile.com",
+   "attn.tv",
+   "*.attn.tv",
+   "attntags.com",
+   "*.attntags.com",
+   "facebook.com",
+   "*.facebook.com",
+   "facebook.net",
+   "*.facebook.net",
+   "fbcdn.net",
+   "*.fbcdn.net",
+   "instagram.com",
+   "*.instagram.com",
+   "pinterest.com",
+   "*.pinterest.com",
+   "pinimg.com",
+   "*.pinimg.com",
+   "pinterest.co.uk",
+   "*.pinterest.co.uk"
+  ],
+  "result": "NOT_RUN",
+  "signupStillWorks": false
+ },
+ "jev": [],
+ "rolesVersion": "1",
+ "finishedAt": "2026-11-29T15:40:34.889Z"
+}

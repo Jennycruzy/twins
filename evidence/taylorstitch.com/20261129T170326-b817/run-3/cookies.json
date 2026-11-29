@@ -1,0 +1,38 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "www.taylorstitch.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.taylorstitch.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.taylorstitch.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".vimeo.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv6.mmapiws.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": ".taylorstitch.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv4.mmapiws.com"
+ },
+ {
+  "name": "CookieConsent",
+  "domain": "www.taylorstitch.com"
+ }
+]

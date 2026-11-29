@@ -1,0 +1,18 @@
+To: privacy-requests@ritual.com
+Subject: Erasure request for mira.bc4943+ritualcom-7efe@agentmail.to
+
+To the privacy team at ritual.com,
+
+I signed up to your newsletter at https://ritual.com/ with the address mira.bc4943+ritualcom-7efe@agentmail.to on 2026-11-29 16:56 UTC, from NL (EU). Before typing it I was shown no cookie banner on your cookie banner ("SHOP Starter Sets 40% Off + Free Gifts Daily Health Pregnancy Perimenopause All 40% Off Sitewide NEW & BESTSELLING Bests…").
+
+Your site then sent this address (sha256) to: Pinterest (ct.pinterest.com, before I pressed submit).
+Your privacy policy (https://ritual.com/policies/privacy-policy) does not name Pinterest (checked: pinterest, pinimg; 5 pages).
+Evidence (network log, hashes, screenshots and run record): https://twins-home-b65di.sprites.app/case/ritual.com/20261129T164956-8a33
+
+Under GDPR Articles 17(1)(d), 21(2) and ePrivacy Directive Article 5(3) I ask you to:
+1. erase all personal data you hold about mira.bc4943+ritualcom-7efe@agentmail.to;
+2. tell every company listed above to erase it too (GDPR Articles 17(2) and 19);
+3. stop sharing it for advertising.
+Please confirm within 30 days.
+
+Mira

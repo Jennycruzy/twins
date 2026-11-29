@@ -1,0 +1,3 @@
+{"seq":0,"t":172482,"phase":"submit","method":"POST","url":"https://www.allbirds.com/contact","host":"www.allbirds.com","encoding":"url-encoded","where":"body","chain":"59b2b4873d6ddce3989ed2d9a240fb960d9428cee4446d489679ef5aecb18163"}
+{"seq":1,"t":173218,"phase":"submit","method":"POST","url":"https://www.allbirds.com/a/elevar/browser/bulk","host":"www.allbirds.com","encoding":"plain","where":"body","chain":"975661d01120f4a7e086a834d4062ee6e947756d4128e17d28fb0fd4c1663d4e"}
+{"seq":2,"t":173327,"failedSeq":1,"error":"net::ERR_ABORTED","chain":"9b328de8575146588a74fbe24d5fc20c21118c27f9e982a109ccb45948437336"}

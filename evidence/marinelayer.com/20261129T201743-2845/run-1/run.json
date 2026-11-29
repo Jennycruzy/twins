@@ -1,0 +1,23 @@
+{
+ "run": "run-1",
+ "shop": "marinelayer.com",
+ "url": "https://www.marinelayer.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "Reject All",
+ "bannerText": "Close dialog15% Off Your First Order.No Strings Attached.Except your email.No spam though, we promise.RIGHT THIS WAY",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 26049,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v30 in 26.0 s (room ready 0.4 s later)",
+  "checkpoint": "v30"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "pageLoaded": true,
+ "startedAt": "2026-11-29T20:22:20.382Z",
+ "twinEmailSha256": "1e00013841973ab4165738483c58ee9cad184a7c44f142b1676b9f18aa79ecf7",
+ "chainHead": "9725b07cd640efacb69f2b48582f62cbcdb82afd15f2cae62e2e400cf03df27c"
+}

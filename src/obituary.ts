@@ -17,6 +17,8 @@ export function obituary(dir: string, sisterNo: number, proofUrl: string): strin
   const outcome = read(join(dir, 'outcome.json'), {});
   const deaths = lines(join(dir, 'steps.jsonl')).filter((s) => s.tool === 'room_restore' && !/^failed/.test(String(s.result))).length;
   const name = `${c.twin.name || 'Mira'} #${sisterNo}`;
+  const fresh = c.runs.filter((r) => !(c.lockRuns ?? []).includes(r)).length;
+  const visits = `${fresh} of ${fresh} fresh visits`;
   const did =
     first.consent === 'gpc' ? `Her browser sent the Global Privacy Control signal${first.consentClicked ? ` and she clicked "${first.consentClicked}"` : ''}.`
     : first.consent === 'refused' ? `She clicked "${first.consentClicked}" on the cookie banner.`
@@ -32,7 +34,7 @@ export function obituary(dir: string, sisterNo: number, proofUrl: string): strin
       `OBITUARY`,
       ``,
       `${name} was born in a sealed computer in Amsterdam and died at ${c.shop} on ${when(c.finishedAt)}.`,
-      `${did} ${c.shop} gave her to ${list(c.verdict.confirmed)} anyway. It happened on 2 of 2 fresh visits.`,
+      `${did} ${c.shop} gave her to ${list(c.verdict.confirmed)} anyway. It happened on ${visits}.`,
       quote ? `\nIn their own words: "${quote.text}"` : null,
       own.notNamed?.length ? `Their privacy policy never names ${list(own.notNamed, 'or')}.` : null,
       c.lock?.result === 'CLEAN' ? `\nFly locked ${c.lock.hosts.length} exits from outside her computer. On her next visit the sign-up still worked and nothing got out.` : null,
@@ -49,7 +51,7 @@ export function obituary(dir: string, sisterNo: number, proofUrl: string): strin
     return [
       `Good news. ${name} is alive.`,
       ``,
-      `${did} ${c.shop} kept her address to itself on 2 of 2 fresh visits.`,
+      `${did} ${c.shop} kept her address to itself on ${visits}.`,
       ghostLine || null,
       ``,
       useHer,

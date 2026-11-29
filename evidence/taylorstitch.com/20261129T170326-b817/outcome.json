@@ -1,0 +1,35 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [
+   "hello@taylorstitch.com"
+  ],
+  "policyUrl": "https://www.taylorstitch.com/policies/privacy-policy",
+  "pages": 9
+ },
+ "policyLines": {
+  "TikTok": "Your privacy policy (https://www.taylorstitch.com/policies/privacy-policy) does not name TikTok (checked: tiktok, tiktokw, tiktokv, byteoversea, ttwstatic; 9 pages)."
+ },
+ "letters": [
+  {
+   "to": "hello@taylorstitch.com",
+   "subject": "Erasure request for mira.bc4943+taylorstitchcom-ae47@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "Taylor Stitch is NOT safe to sign up to right now.\n\nI sent a twin (Mira, mira.bc4943+taylorstitchcom-ae47@agentmail.to) to test it. On the site I clicked \"Deny\" on the cookie banner to refuse cookies, then signed up to the newsletter with the twin's email.\n\nEven after refusing cookies, TikTok received the email (hashed) on two separate fresh visits. That's a leak — your email would be shared with TikTok's ad network without consent. The shop's own privacy policy doesn't even name TikTok.\n\nWhat I did to protect you:\n- Blocked TikTok's tracker hosts. A third visit with the block on confirmed no outside company got the email — only the shop's own mailing tool (Klaviyo) and the shop itself.\n- Drafted an erasure demand to the shop (hello@taylorstitch.com). It's waiting for your OK before it's sent.\n\nIf you still want to sign up, use a throwaway or alias address, not your real email. I'll re-test the shop later to see if it fixes this."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test Taylor Stitch in 30 days to see if the TikTok email leak after refusing cookies has been fixed."
+  }
+ ],
+ "summary": "Taylor Stitch is unsafe to sign up to. I sent a twin (Mira) to the site, clicked \"Deny\" on the cookie banner to refuse cookies, and signed up to the newsletter with the twin's email. On two fresh visits, TikTok received the email (hashed) even after consent was refused — a confirmed leak, and the shop's own privacy policy doesn't name TikTok. I blocked TikTok's tracker hosts and proved on a third visit that no outside company then got the email (only the shop's own mailing tool Klaviyo and the shop itself). I drafted an erasure demand to hello@taylorstitch.com, which awaits your approval before sending, told you the result, and scheduled a re-test in 30 days. If you sign up anyway, use an alias or throwaway address rather than your real email.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}
