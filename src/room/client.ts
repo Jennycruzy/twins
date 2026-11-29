@@ -153,7 +153,7 @@ export class SpriteRoom implements Room {
     const got: string[] = [];
     const walk = async (rel: string) => {
       const listing = await sprites.list(this.name, `${base}${rel}`);
-      const entries: any[] = listing.entries ?? listing.files ?? listing ?? [];
+      const entries: any[] = Array.isArray(listing?.entries) ? listing.entries : []; // an empty folder lists as null
       for (const e of entries) {
         const n = e.name ?? e.path?.split('/').pop();
         if (!n) continue;

@@ -122,7 +122,8 @@ export class Agent {
   jev: CaseFile['jev'] = [];
   steps: Step[] = [];
   verdictV: ReturnType<typeof selfCheck> | null = null;
-  research: { privacyEmails: string[]; policyUrl: string; pages: number } | null = null;
+  research: { privacyEmails: string[]; otherEmails: string[]; policyUrl: string; pages: number } | null = null;
+  pageTexts: Array<{ url: string; text: string }> = [];
   policyLines: Record<string, string> = {};
   letters: Array<{ to: string; subject: string; sent: boolean; id?: string }> = [];
   said: string[] = [];
@@ -240,8 +241,9 @@ export class Agent {
         if (base) {
           const tag = `${this.shop.replace(/[^a-z0-9]/g, '').slice(0, 20)}-${randomBytes(2).toString('hex')}`;
           const email = base.replace('@', `+${tag}@`);
-          this.twin = { name: first, email, inbox: base };
-          return { text: `created twin ${first} with address ${email} (delivered to the twin inbox)` };
+          const name = base.split(/[.@+]/)[0].replace(/^./, (c) => c.toUpperCase());
+          this.twin = { name, email, inbox: base };
+          return { text: `created twin ${name} with address ${email} (delivered to the twin inbox)` };
         }
         const inbox = await mail.createInbox(user, `${first} ${String.fromCharCode(65 + (randomBytes(1)[0] % 26))}`);
         this.twin = { name: first, email: inbox.email, inbox: inbox.inbox_id };
@@ -331,21 +333,30 @@ export class Agent {
         const recs = pages.flatMap((p, i) => chunk(p.text).map((t, k) => ({ _id: `${this.shop}-${i}-${k}`, chunk_text: t, url: p.url, shop: this.shop })));
         for (let i = 0; i < recs.length; i += 90) await pine.upsert(`policy-${this.shop}`, recs.slice(i, i + 90));
         this.research = { ...f, pages: pages.length };
+        this.pageTexts = pages.map((p) => ({ url: p.url, text: p.text }));
         return { text: `read ${pages.length} privacy/cookie/contact pages; privacy contacts: ${f.privacyEmails.join(', ') || 'none found'}; other contacts: ${f.otherEmails.join(', ') || 'none'}; policy: ${f.policyUrl || 'not found'}`, data: this.research };
       }
       case 'policy_lookup': {
         const company = String(a.company);
         const short = company.replace(/\s*\(.*\)/, '');
-        const hits = await pine.search(`policy-${this.shop}`, `share personal information email with ${short} advertising partners`, 5);
-        const named = hits.find((h) => h.fields.chunk_text?.toLowerCase().includes(short.toLowerCase().split(' ')[0]));
-        if (named) {
-          const txt = named.fields.chunk_text;
-          const i = txt.toLowerCase().indexOf(short.toLowerCase().split(' ')[0]);
-          const clause = txt.slice(Math.max(0, i - 160), i + 220).trim();
-          this.policyLines[company] = `Your privacy policy says: "…${clause}…" (${named.fields.url}).`;
-        } else {
-          this.policyLines[company] = `Your privacy policy (${this.research?.policyUrl || hits[0]?.fields.url || 'on your site'}) does not name ${short}.`;
+        const v = VENDORS.find((x) => x.company === company);
+        // Every name the company goes by: "Meta (Facebook)" -> meta, facebook, plus its domains' first words.
+        const aliases = [...new Set([short, ...(company.match(/\(([^)]+)\)/)?.[1].split(/,\s*/) ?? []), ...(v?.suffixes.map((x) => x.split('.')[0]) ?? [])].map((x) => x.toLowerCase()).filter((x) => x.length > 2))];
+        const hasName = (t: string) => aliases.find((al) => new RegExp(`\\b${al.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(t));
+        if (!this.pageTexts.length) return { text: 'call research first so the policy text is loaded' };
+        const named = this.pageTexts.filter((p) => hasName(p.text));
+        if (!named.length) {
+          this.policyLines[company] = `Your privacy policy (${this.research?.policyUrl || this.pageTexts[0].url}) does not name ${short} (checked: ${aliases.join(', ')}; ${this.pageTexts.length} pages).`;
+          return { text: this.policyLines[company] };
         }
+        // Pinecone ranks the passages by meaning; only passages that actually name the company are quoted.
+        const hits = await pine.search(`policy-${this.shop}`, `share email personal information with ${short} for advertising`, 10).catch(() => []);
+        const best = hits.find((h) => h.fields.chunk_text && hasName(h.fields.chunk_text));
+        const src = best ? { text: best.fields.chunk_text, url: best.fields.url } : { text: named[0].text, url: named[0].url };
+        const al = hasName(src.text)!;
+        const k = src.text.toLowerCase().indexOf(al);
+        const clause = src.text.slice(Math.max(0, k - 160), k + 220).replace(/\s+/g, ' ').trim();
+        this.policyLines[company] = `Your privacy policy says: "…${clause}…" (${src.url}).`;
         return { text: this.policyLines[company] };
       }
       case 'letter_send':
@@ -449,6 +460,6 @@ export class Agent {
     if (sent) id = (await mail.send(this.twin.inbox!, to, letter.subject, letter.text)).message_id;
     this.letters.push({ to, subject: letter.subject, sent: Boolean(sent), id });
     writeFileSync(join(this.dir, `letter-${this.letters.length}.txt`), `To: ${to}\nSubject: ${letter.subject}\n\n${letter.text}`);
-    return { text: sent ? `sent the erasure demand to ${to} from ${this.twin.email}` : `wrote the erasure demand to ${to} (sending is switched off on this machine)` };
+    return { text: sent ? `sent the erasure demand to ${to} from ${this.twin.email}` : `wrote the erasure demand to ${to}; it waits for the owner's OK before it is sent` };
   }
 }

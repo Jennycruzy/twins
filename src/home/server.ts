@@ -75,14 +75,16 @@ export function normaliseShop(input: string): string | null {
   }
 }
 
-export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => void): Live {
+export function startGoal(shopUrl: string, goal: string, onSay?: (t: string) => void, background = false): Live {
   const id = Math.random().toString(36).slice(2, 10);
   const l: Live = { id, shop: new URL(shopUrl).hostname, goal, room: '', steps: [], said: [], done: false, listeners: new Set() };
   live.set(id, l);
   const go = async () => {
     const room = freeRoom();
     if (!room) {
-      queue.push(go);
+      // People waiting on the page go first; the board sweep fills the gaps.
+      if (background) queue.push(go);
+      else queue.unshift(go);
       send(l, 'queued', { position: queue.length });
       return;
     }
@@ -239,7 +241,25 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// The board sweep: the agent works through the shop lists by itself, re-testing nothing it checked
+// in the last TWINS_SWEEP_SKIP_HOURS. Started by TWINS_SWEEP_LISTS="shops/us-dtc.txt,shops/eu-uk.txt".
+async function sweep(lists: string[]) {
+  const skip = Number(process.env.TWINS_SWEEP_SKIP_HOURS ?? 20) * 3600_000;
+  const shops = lists.flatMap((f) => readFileSync(join(here, '..', '..', f), 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')));
+  for (const sh of shops) {
+    const url = normaliseShop(sh);
+    if (!url) continue;
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const last = loadCases().filter(({ c }) => c.shop === host && c.verdict.verdict !== 'NOT_RUN').map(({ c }) => Date.parse(c.finishedAt));
+    if (last.length && Date.now() - Math.max(...last) < skip) continue;
+    const l = startGoal(url, `Check ${host} for the Leak Board: is it safe to sign up?`, undefined, true);
+    while (!l.done) await new Promise((r) => setTimeout(r, 5000));
+    console.log(JSON.stringify({ sweep: host, case: l.caseId, error: l.error ?? '' }));
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
+  if (process.env.TWINS_SWEEP_LISTS) setTimeout(() => sweep(process.env.TWINS_SWEEP_LISTS!.split(',')).catch((e) => console.error('sweep', e)), 5000);
   server.listen(PORT, '0.0.0.0', () => console.log(`TWINS home on :${PORT} (rooms: ${rooms.map((r) => `${r.name}/${r.kind}`).join(', ')})`));
 }
 

@@ -134,26 +134,43 @@ async function look(): Promise<object> {
       const h = el as HTMLInputElement;
       return (h.getAttribute('aria-label') || h.placeholder || h.innerText || h.value || h.name || h.title || h.id || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     };
+    // Long menus must not push the sign-up box or the cookie buttons out of view, so form
+    // fields come first, then anything inside a banner or dialog, then buttons, then links.
+    const inDialog = (el: Element) => Boolean(el.closest('[role=dialog], [aria-modal=true], [id*=cookie i], [class*=cookie i], [id*=consent i], [class*=consent i], [id*=onetrust i], [class*=modal i], [class*=popup i]'));
+    const rank = (el: Element) => {
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return 0;
+      if (inDialog(el)) return 1;
+      if (tag === 'form' || el.closest('form')) return 2;
+      if (tag === 'button' || el.getAttribute('role') === 'button') return 3;
+      return 4;
+    };
+    const els = Array.from(document.querySelectorAll('button, a[href], input, [role=button], [role=link], [role=checkbox], select, textarea, [aria-label*=close i]')).filter((el) => {
+      if (!vis(el)) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'input' && (el as HTMLInputElement).type === 'hidden') return false;
+      if (tag === 'a' && !(el as HTMLElement).innerText.trim()) return false;
+      return true;
+    });
+    els.sort((a, b) => rank(a) - rank(b));
     let i = 0;
-    const els = document.querySelectorAll('button, a[href], input, [role=button], [role=link], [role=checkbox], select, textarea, [aria-label*=close i]');
-    for (const el of Array.from(els)) {
-      if (!vis(el)) continue;
+    for (const el of els.slice(0, 150)) {
       const tag = el.tagName.toLowerCase();
       const type = (el as HTMLInputElement).type;
-      if (tag === 'input' && ['hidden'].includes(type)) continue;
-      if (tag === 'a' && !(el as HTMLElement).innerText.trim()) continue;
       const ref = 'e' + i++;
       el.setAttribute('data-twins-ref', ref);
-      out.push({ sel: `[data-twins-ref="${ref}"]`, role: el.getAttribute('role') || tag, text: label(el), type: tag === 'input' ? type : undefined });
-      if (out.length >= 140) break;
+      out.push({ sel: `[data-twins-ref="${ref}"]`, role: el.getAttribute('role') || tag, text: label(el), type: tag === 'input' ? type : undefined, dialog: inDialog(el) } as any);
     }
     return out;
-  }).catch(() => []);
+  }).catch((e) => {
+    console.error('look failed:', String(e).split('\n')[0]);
+    return [];
+  });
   s.refs.clear();
   const list = items.map((it, k) => {
     const ref = 'e' + k;
     s.refs.set(ref, it.sel);
-    return `${ref} ${it.role}${it.type ? `[${it.type}]` : ''} "${it.text}"`;
+    return `${ref} ${it.role}${it.type ? `[${it.type}]` : ''}${(it as any).dialog ? ' (in banner/dialog)' : ''} "${it.text}"`;
   });
   // Text that often holds a cookie banner or pop-up, so the agent can read it.
   const banner = await s.page.evaluate(() => {
@@ -169,7 +186,7 @@ async function screen(tag: string): Promise<string> {
   const s = need();
   s.steps++;
   const name = `${String(s.steps).padStart(3, '0')}-${tag}.jpg`;
-  await s.page.screenshot({ path: join(s.dir, 'screens', name), type: 'jpeg', quality: 55 }).catch(() => {});
+  await s.page.screenshot({ path: join(s.dir, 'screens', name), type: 'jpeg', quality: 55, timeout: 8000 }).catch(() => {});
   return name;
 }
 

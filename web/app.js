@@ -31,7 +31,7 @@ const TW = (() => {
     const cls = v.verdict.verdict.toLowerCase();
     const title = { UNSAFE: `Unsafe: ${shop} passes your email on`, SAFE: `Safe for now at ${shop}`, MAYBE: `Not sure yet about ${shop}`, NOT_RUN: `Could not test ${shop}` }[v.verdict.verdict];
     const who = v.verdict.confirmed.length ? `<p>Got the twin's email on every fresh visit: <span class="who">${esc(v.verdict.confirmed.join(', '))}</span>.</p>` : '';
-    const lock = v.lock ? `<p>Lock: ${v.lock.result === 'CLEAN' ? `after blocking ${v.lock.hosts.length} hosts, the same sign-up sent the email to nobody outside, and the sign-up still worked.` : v.lock.result === 'STILL_LEAKS' ? 'blocking those hosts was not enough; the email still left.' : 'not tried yet.'}</p>` : '';
+    const lock = v.lock ? `<p>Lock: ${v.lock.result === 'CLEAN' ? `after blocking ${v.lock.hosts.length} tracker addresses, the same sign-up sent the email to nobody outside, and the sign-up still worked.` : v.lock.result === 'STILL_LEAKS' ? 'blocking those hosts was not enough; the email still left.' : 'not tried yet.'}</p>` : '';
     const twin = v.verdict.verdict === 'UNSAFE' && v.twin?.email ? `<div class="twin">Use this address there instead: <code>${esc(v.twin.email)}</code></div>` : '';
     return `<div class="verdict ${cls}"><h3>${esc(title)}</h3><p>${esc(v.verdict.reason)}.</p>${who}${lock}${twin}<p><a href="/case/${esc(v.shop)}/${esc(caseId)}">See the proof</a></p></div>`;
   }

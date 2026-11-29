@@ -19,6 +19,30 @@ if (cmd === 'verify' || cmd === 'board') {
     process.exit(1);
   }
   console.log(`Verified: every verdict recomputed from raw captures; every file matches its hash. (${((performance.now() - t0) / 1000).toFixed(1)} s)`);
+} else if (cmd === 'readme') {
+  // Rewrite the results block in README.md from the verified board.
+  const { readFileSync, writeFileSync } = await import('node:fs');
+  const { board, problems } = buildBoard(process.env.TWINS_EVIDENCE ?? EVIDENCE);
+  if (problems.length) {
+    console.log('evidence does not verify; README not changed');
+    process.exit(1);
+  }
+  const unsafe = board.rows.filter((r) => r.verdict === 'UNSAFE');
+  const lines = [
+    '<!-- RESULTS -->',
+    `**${board.unsafe} of ${board.shopsReached}** shops a twin could sign up to sent its email to an ad network or identity company, or to an outside company before submit, on two fresh visits, after the twin refused cookies or was offered no choice. Visitor: Netherlands (EU). The lock stopped ${board.locksClean} of ${board.locksTried} of those leaks.`,
+    '',
+    '| Shop | Who got the email | What the twin clicked |',
+    '|---|---|---|',
+    ...unsafe.map((r) => `| ${r.shop} | ${r.confirmed.join(', ')} | ${r.consent} |`),
+    '',
+    `Every row is recomputed by \`npx twins verify\` from \`evidence/\`. ${board.safe} shops were clean; ${board.notRun} could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.`,
+    '<!-- /RESULTS -->',
+  ];
+  const md = readFileSync('README.md', 'utf8');
+  const out = md.includes('<!-- /RESULTS -->') ? md.replace(/<!-- RESULTS -->[\s\S]*<!-- \/RESULTS -->/, lines.join('\n')) : md.replace('<!-- RESULTS -->', lines.join('\n'));
+  writeFileSync('README.md', out);
+  console.log(`README results updated: ${board.unsafe} of ${board.shopsReached}`);
 } else if (cmd === 'run') {
   const { Agent } = await import('../src/agent/agent.ts');
   const { OllamaModel } = await import('../src/connectors/ollama.ts');
@@ -31,6 +55,6 @@ if (cmd === 'verify' || cmd === 'board') {
   console.log(JSON.stringify(c.verdict));
   if (room instanceof LocalRoom) await room.stop();
 } else {
-  console.log('usage: twins verify | twins board | twins run <shop>');
+  console.log('usage: twins verify | twins board | twins readme | twins run <shop>');
   process.exit(cmd ? 1 : 0);
 }
