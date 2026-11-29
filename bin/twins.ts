@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// twins verify        recompute every verdict and board number from evidence/, fail on any change
+// twins board         print the board
+// twins run <shop>    send a twin (needs the model connector, so it runs on the home Sprite)
+import { buildBoard, EVIDENCE } from '../src/evidence.ts';
+
+const [cmd, ...rest] = process.argv.slice(2);
+
+if (cmd === 'verify' || cmd === 'board') {
+  const t0 = performance.now();
+  const { board, problems } = buildBoard(process.env.TWINS_EVIDENCE ?? EVIDENCE);
+  if (cmd === 'board' || process.argv.includes('--table')) {
+    for (const r of board.rows) console.log(`${r.verdict.padEnd(8)} ${r.shop.padEnd(28)} ${r.confirmed.join(', ') || '-'}  [${r.consent}; ${r.lock || 'no lock'}]`);
+  }
+  console.log(`\n${board.shopsTested} shops, ${board.shopsReached} reached the sign-up box, ${board.unsafe} unsafe, ${board.safe} safe, ${board.maybe} maybe, ${board.notRun} not run; lock stopped ${board.locksClean} of ${board.locksTried} leaks.`);
+  if (problems.length) {
+    console.log(`\nFAILED: ${problems.length} problems`);
+    for (const p of problems.slice(0, 40)) console.log(`  ${p.where}: ${p.what}`);
+    process.exit(1);
+  }
+  console.log(`Verified: every verdict recomputed from raw captures; every file matches its hash. (${((performance.now() - t0) / 1000).toFixed(1)} s)`);
+} else if (cmd === 'run') {
+  const { Agent } = await import('../src/agent/agent.ts');
+  const { OllamaModel } = await import('../src/connectors/ollama.ts');
+  const { SpriteRoom, LocalRoom } = await import('../src/room/client.ts');
+  const shop = rest[0]?.startsWith('http') ? rest[0] : `https://${rest[0]}/`;
+  const rooms = process.env.TWINS_ROOMS ?? 'local';
+  const room = rooms === 'local' ? new LocalRoom() : new SpriteRoom(rooms.split(',')[0].split(':')[0], rooms.split(',')[0].split(':')[1]);
+  const a = new Agent({ model: new OllamaModel(), room, shopUrl: shop, goal: `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.`, visitor: process.env.TWINS_VISITOR ?? 'NL (EU)', onStep: (s) => console.log(`${s.n}. ${s.tool}: ${s.result}`), onSay: (t) => console.log(`\n>> ${t}\n`) });
+  const c = await a.run();
+  console.log(JSON.stringify(c.verdict));
+  if (room instanceof LocalRoom) await room.stop();
+} else {
+  console.log('usage: twins verify | twins board | twins run <shop>');
+  process.exit(cmd ? 1 : 0);
+}

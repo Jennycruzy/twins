@@ -1,0 +1,18 @@
+{
+  "name": "twins",
+  "version": "0.1.0",
+  "description": "A personal agent that sends a fake you to every shop first, catches who your email really goes to, and fights back.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "bin": { "twins": "bin/twins.ts" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "verify": "node bin/twins.ts verify",
+    "home": "node src/home/server.ts",
+    "room": "node src/room/roomd.ts"
+  },
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

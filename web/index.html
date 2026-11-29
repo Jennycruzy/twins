@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINS: send a twin before you sign up</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
+<main class="wrap">
+  <h1>You clicked "Reject all". Your email went to Facebook anyway.</h1>
+  <p class="lede">TWINS is a personal agent that sends a fake you to a shop first, catches who your email really goes to, and fights back, so the real you never gets sold.</p>
+  <form class="check" id="f">
+    <input id="shop" name="shop" placeholder="Paste a shop's website, like allbirds.com" autocomplete="off" required>
+    <button class="primary" id="go">Send a twin</button>
+  </form>
+  <p class="hint" id="hint">Your twin refuses cookies, signs up with its own address, and shows you every company that got it. It takes about three minutes.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="run" id="run" hidden>
+    <div>
+      <div class="screen" id="screen"><div class="empty">Your twin's screen appears here.</div></div>
+      <p class="small" id="roomline"></p>
+    </div>
+    <div>
+      <h3 id="runtitle" style="margin:0 0 8px"></h3>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+  <div id="verdict"></div>
+</main>
+<footer><div class="wrap">Every number here is rebuilt from saved evidence. Check it yourself: <code>git clone https://github.com/Jennycruzy/twins && cd twins && npm ci && npx twins verify</code>. Runs on Fly.io Sprites.</div></footer>
+<script src="/app.js"></script>
+<script>
+TW.stats(document.getElementById('stats'));
+const f = document.getElementById('f');
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const go = document.getElementById('go');
+  go.disabled = true;
+  document.getElementById('hint').textContent = 'Sending a twin…';
+  const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ shop: document.getElementById('shop').value }) });
+  const j = await r.json();
+  if (!r.ok) { document.getElementById('hint').innerHTML = '<span class="err"></span>'; document.querySelector('#hint .err').textContent = j.error; go.disabled = false; return; }
+  history.replaceState(null, '', '/?live=' + j.id);
+  TW.watch(j.id, () => { go.disabled = false; });
+};
+const live = new URLSearchParams(location.search).get('live');
+if (live) TW.watch(live);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TWINS checks a shop</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
+<main class="wrap" style="max-width:820px">
+<h1>How a twin checks a shop</h1>
+<p class="lede">The agent decides every step. The recorder and the rules below are fixed code it cannot change.</p>
+<h2>The visit</h2>
+<p>Before every visit the sealed room, a Fly Sprite in Amsterdam, is restored to a clean checkpoint: a fresh browser that has never seen the shop. The recorder starts before the page loads. The twin reads the page, refuses cookies the way a careful person would (Reject all, Decline, or necessary only), finds the email sign-up box, types its own address, and presses submit.</p>
+<h2>What the recorder looks for</h2>
+<p>Every request the page sends is checked for the twin's email written as plain text, URL-encoded, base64, MD5, SHA-1 or SHA-256. Each match is written to an append-only log where every line carries a hash of the line before it, so no line can be changed or removed later. A request that never left the room (for example one the lock refused) is marked as blocked and not counted.</p>
+<h2>Who received it</h2>
+<p>Each host is matched against a fixed, published table of companies. Disguised hosts on the shop's own domain are unmasked by following their DNS records: <code>khmms.allbirds.com</code> points to Attentive.</p>
+<table>
+<tr><th>Role</th><th>Examples</th><th>Counted as a leak when</th></tr>
+<tr><td>Ad network</td><td>Meta, TikTok, Pinterest, Snap, AppLovin, X, Google Ads</td><td>the twin refused cookies, or no choice was offered</td></tr>
+<tr><td>Identity or data company</td><td>LiveRamp, identity graphs</td><td>the twin refused cookies, or no choice was offered</td></tr>
+<tr><td>The shop's own mail tool</td><td>Klaviyo, Attentive, HubSpot</td><td>only when it receives the email before the twin pressed submit</td></tr>
+<tr><td>The shop or its host</td><td>the shop's domain, Shopify, Akamai, CloudFront</td><td>never</td></tr>
+<tr><td>Unknown</td><td>anything not in the table</td><td>never (shown, not counted)</td></tr>
+</table>
+<h2>The self-check</h2>
+<p>A shop is marked unsafe only when the same company received the email on two separate fresh visits. Something seen once is a "maybe" and stays a maybe. Shops we measured clean are re-run as controls; if a control ever leaks, the run is not published.</p>
+<h2>The lock</h2>
+<p>After an unsafe result the agent sets the room's network policy to refuse the exact hosts that received the email, restores the clean checkpoint, and signs up again. A clean result means the same sign-up worked and nothing went to those companies.</p>
+<h2>Check it yourself</h2>
+<pre>git clone https://github.com/Jennycruzy/twins
+cd twins && npm ci && npx twins verify</pre>
+<p>This recomputes every verdict and every number on the board from the raw logs, and fails if any file was changed after its run.</p>
+</main>
+<footer><div class="wrap">Runs on Fly.io Sprites.</div></footer>
+</body></html>

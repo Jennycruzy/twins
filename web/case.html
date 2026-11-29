@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINS proof</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
+<main class="wrap" id="m"><p>Loading…</p></main>
+<footer><div class="wrap">Every file below is listed with its SHA-256 in the run's manifest. <code>npx twins verify</code> recomputes the verdict from them.</div></footer>
+<script src="/app.js"></script>
+<script>
+(async () => {
+  const [, , shop, id] = location.pathname.split('/');
+  const r = await fetch(`/api/case/${shop}/${id}`);
+  const m = document.getElementById('m');
+  if (!r.ok) { m.innerHTML = '<h1>Not found</h1>'; return; }
+  const c = await r.json();
+  const e = TW.esc;
+  const base = `/evidence/${e(shop)}/${e(id)}`;
+  let h = `<h1>${e(shop)}</h1><p class="lede">Goal: "${e(c.goal)}". Twin: ${e(c.twin.name)}.</p>` + TW.verdictHtml(c, shop, id);
+  const o = c.outcome || {};
+  if (o.said?.length) h += `<h2>What the agent told the owner</h2>` + o.said.map(s => `<p>${e(s)}</p>`).join('');
+  if (Object.keys(o.policyLines || {}).length) h += `<h2>What the shop's own policy says</h2>` + Object.entries(o.policyLines).map(([k, v]) => `<p><b>${e(k)}</b>: ${e(v)}</p>`).join('');
+  if (o.letters?.length) h += `<h2>Letters</h2>` + o.letters.map((l, i) => `<p>${l.sent ? 'Sent' : 'Written'} to ${e(l.to)}: "${e(l.subject)}" <a href="${base}/letter-${i + 1}.txt">read it</a></p>`).join('');
+  if (c.jev?.length) h += `<h2>Jev's typed answers</h2><table><tr><th>Question</th><th>Answer</th></tr>` + c.jev.map(j => `<tr><td>${e(j.question)}</td><td>${j.answer?.type === 'noul' ? Math.round(j.answer.noul * 100) + '% yes' : e(j.answer?.choice) + ' (' + Math.round((j.answer?.confidence || 0) * 100) + '%)'}</td></tr>`).join('') + `</table>`;
+  for (const [name, run] of Object.entries(c.runs)) {
+    const meta = run.meta;
+    const locked = c.lockRuns.includes(name);
+    h += `<h2>${locked ? 'Visit with the lock on' : 'Visit'} ${e(name.replace('run-', ''))}</h2>`;
+    h += `<p class="small">Visitor ${e(meta.visitor)} · ${meta.consentClicked ? `clicked "${e(meta.consentClicked)}"` : 'no cookie banner'} · room ${e(meta.room.name)} (${e(meta.room.kind)}) · ${e(meta.room.restoreHow)}${meta.lock.length ? ' · lock: ' + e(meta.lock.filter(x => x.action === 'deny').map(x => x.domain).join(', ')) : ''}</p>`;
+    const failed = new Set(run.capture.filter(x => x.failedSeq !== undefined).map(x => x.failedSeq));
+    h += `<table><tr><th>When</th><th>Host</th><th>Really</th><th>How the email was written</th><th>Request</th></tr>` + run.capture.filter(x => x.failedSeq === undefined).map(x => `<tr><td>${x.phase === 'submit' ? 'after submit' : x.phase === 'typing' ? '<b>before submit</b>' : 'page load'}</td><td>${e(x.host)}${failed.has(x.seq) ? ' <span class="tag SAFE">blocked</span>' : ''}</td><td class="small">${e((run.dns[x.host] || []).slice(1).join(' → '))}</td><td>${e(x.encoding)}</td><td class="small" style="word-break:break-all">${e(x.method)} ${e(x.url.slice(0, 160))}</td></tr>`).join('') + `</table>`;
+    h += `<div class="shots">` + run.screens.map(s => `<a href="${base}/${e(name)}/screens/${e(s)}"><img loading="lazy" src="${base}/${e(name)}/screens/${e(s)}" alt="${e(s)}"></a>`).join('') + `</div>`;
+    h += `<p class="small"><a href="${base}/${e(name)}/capture.jsonl">capture.jsonl</a> · <a href="${base}/${e(name)}/manifest.json">manifest.json</a> · <a href="${base}/${e(name)}/run.json">run.json</a> · <a href="${base}/${e(name)}/dns.json">dns.json</a></p>`;
+  }
+  h += `<h2>Every step the agent took</h2><div class="steps" style="max-height:none">` + c.steps.map(TW.stepHtml).join('') + `</div>`;
+  m.innerHTML = h;
+})();
+</script>
+</body></html>

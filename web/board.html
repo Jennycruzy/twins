@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINS Leak Board</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/board">Leak Board</a><a href="/method.html">How we check</a></nav></div></header>
+<main class="wrap">
+  <h1>Leak Board</h1>
+  <p class="lede">Every shop a twin has visited. A shop is unsafe only when the same company got the twin's email on two fresh visits after the twin refused cookies, or when no choice was offered.</p>
+  <div class="stats" id="stats"></div>
+  <p class="small" id="verified"></p>
+  <table><thead><tr><th>Shop</th><th>Result</th><th>Who got the email</th><th>What the twin clicked</th><th>Visitor</th><th>Lock</th><th>Checked</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<footer><div class="wrap">Rebuilt from evidence on every load. Check it yourself: <code>npx twins verify</code>.</div></footer>
+<script src="/app.js"></script>
+<script>
+(async () => {
+  TW.stats(document.getElementById('stats'));
+  const { board, verified, problems } = await (await fetch('/api/board')).json();
+  document.getElementById('verified').textContent = verified ? `All ${board.shopsTested} rows recomputed from raw evidence and checked against their hashes.` : `${problems.length} evidence problems found: ${problems.slice(0,3).map(p=>p.where+': '+p.what).join('; ')}`;
+  document.getElementById('rows').innerHTML = board.rows.map(r => `<tr><td><a href="/case/${TW.esc(r.shop)}/${TW.esc(r.case)}">${TW.esc(r.shop)}</a></td><td><span class="tag ${r.verdict}">${r.verdict.replace('_',' ')}</span></td><td class="who">${TW.esc(r.confirmed.join(', ') || '-')}</td><td>${TW.esc(r.consent)}</td><td>${TW.esc(r.visitor)}</td><td>${TW.esc(r.lock || '-')}</td><td class="small">${TW.esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC</td></tr>`).join('');
+})();
+</script>
+</body></html>
