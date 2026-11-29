@@ -9,7 +9,7 @@
 <h2>The visit</h2>
 <p>Before every visit the sealed room, a Fly Sprite in Amsterdam, is restored to a clean checkpoint: a fresh browser that has never seen the shop. The recorder starts before the page loads. The twin reads the page, refuses cookies the way a careful person would (Reject all, Decline, or necessary only), finds the email sign-up box, types its own address, and presses submit.</p>
 <h2>What the recorder looks for</h2>
-<p>Every request the page sends is checked for the twin's email written as plain text, URL-encoded, base64, MD5, SHA-1 or SHA-256. Each match is written to an append-only log where every line carries a hash of the line before it, so no line can be changed or removed later. A request that never left the room (for example one the lock refused) is marked as blocked and not counted.</p>
+<p>Every request the page sends is checked for the twin's email written as plain text, URL-encoded, base64, MD5, SHA-1 or SHA-256. Each match is written to an append-only log where every line carries a hash of the line before it, so no line can be changed or removed later. A request that never left the room (for example one the lock refused) is marked as blocked and not counted. When the visit is saved the log is sealed and its last hash is written into <code>run.json</code>; nothing after that hash is counted.</p>
 <h2>Who received it</h2>
 <p>Each host is matched against a fixed, published table of companies. Disguised hosts on the shop's own domain are unmasked by following their DNS records: <code>khmms.allbirds.com</code> points to Attentive.</p>
 <table>
@@ -21,9 +21,12 @@
 <tr><td>Unknown</td><td>anything not in the table</td><td>never (shown, not counted)</td></tr>
 </table>
 <h2>The self-check</h2>
-<p>A shop is marked unsafe only when the same company received the email on two separate fresh visits. Something seen once is a "maybe" and stays a maybe. A visit counts only if the shop's page loaded and the sister reached the sign-up box; a visit where the page never finished loading is kept in the evidence but does not count either way. Shops we measured clean are re-run as controls; if a control ever leaks, the run is not published.</p>
+<p>A shop is marked unsafe only when the same company received the email on two separate fresh visits. Something seen once is a "maybe" and stays a maybe. A visit counts only if the shop's page loaded and the sister reached the sign-up box; a visit where the page never finished loading is kept in the evidence but does not count either way. As a negative control, the test suite runs the whole agent against a test shop that never shares the address, and it must come back clean (<code>test/agent.test.ts</code>).</p>
 <h2>The lock</h2>
 <p>After an unsafe result the agent sets the room's network policy to refuse the exact hosts that received the email, restores the clean checkpoint, and signs up again. A clean result means the same sign-up worked and nothing went to those companies.</p>
+<h2>Measured on Fly</h2>
+<p>Read live from every saved visit.</p>
+<table id="timings"><tr><td>Loading…</td></tr></table>
 <h2>The obituary</h2>
 <p>Every verdict ends in the sister's obituary, or her good news if the shop kept her address. The model does not write it. Fixed code (<code>src/obituary.ts</code>) builds it from the case files only. Each line can be checked on the case page:</p>
 <ul>
@@ -39,5 +42,15 @@
 cd twins && npm ci && npx twins verify</pre>
 <p>This recomputes every verdict and every number on the board from the raw logs, and fails if any file was changed after its run.</p>
 </main>
+<script>
+fetch('/api/timings').then(r => r.json()).then(t => {
+  const s = (ms) => (ms / 1000).toFixed(1) + ' s', m = (ms) => Math.round(ms / 60000) + ' min';
+  const row = (name, x, f) => x.n ? `<tr><td>${name}</td><td>${f(x.fastest)}</td><td>${f(x.median)}</td><td>${f(x.slowest)}</td><td>${x.n}</td></tr>` : '';
+  document.getElementById('timings').innerHTML = '<tr><th></th><th>Fastest</th><th>Typical</th><th>Slowest</th><th>Times</th></tr>'
+    + row('Restore the sealed room to its clean checkpoint', t.restore, s)
+    + row('Set the lock (network policy, from outside)', t.lock, s)
+    + row('A whole check, start to finish', t.check, m);
+});
+</script>
 <footer><div class="wrap">Runs on Fly.io Sprites.</div></footer>
 </body></html>

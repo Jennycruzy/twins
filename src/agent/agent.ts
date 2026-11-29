@@ -103,7 +103,7 @@ How to work:
 - Do a second fresh visit the same way (restore, open, refuse, sign up, run_finish). A leak only counts if it repeats.
 - Then call verdict.
 - If UNSAFE: lock the hosts of the confirmed recipients (exact hosts shown in run_finish results), then one more fresh visit to prove the lock works, then research, policy_lookup for the main recipients, letter_send to the privacy address research found (if none, the general contact address it found), tell_owner with the result and the twin's address, schedule a re-test, and done.
-- If SAFE: tell_owner it is safe for this visitor, schedule a re-test later, done. If MAYBE: one more fresh visit before deciding. If NOT_RUN: tell_owner plainly why it could not be tested, done.
+- If SAFE: tell_owner it is safe for this visitor, schedule a re-test later, done. If MAYBE: one more fresh visit, then decide with what you have (at most 3 fresh visits in all); a MAYBE is told to the owner as a maybe. If NOT_RUN: tell_owner plainly why it could not be tested, done.
 - Write to the person in plain, short words. Name the shop, what you clicked, and who got the email.`;
 }
 
@@ -305,6 +305,10 @@ export class Agent {
       case 'room_open': {
         if (!this.twin) return { text: 'create the twin first' };
         if (!this.lastRestore) return { text: 'restore the room first so the visit starts clean' };
+        // Visits are capped so a run cannot loop: 3 fresh visits decide (4 if one did not count), 2 locked ones prove the lock.
+        const counted = this.runs.filter((r) => this.runClasses.get(r)).length;
+        if (!this.locked.length && (counted >= 3 || this.runs.length >= 4)) return { text: `no more fresh visits: ${this.runs.length} are done. Call verdict and act on it now: if UNSAFE lock and prove it; if SAFE or MAYBE tell the owner exactly that, schedule a re-test, and call done.` };
+        if (this.locked.length && this.lockRuns.length >= 2) return { text: 'the lock has been tested twice already. Carry on: research, policy_lookup, letter_send, tell_owner, schedule, done.' };
         const run = `run-${this.runs.length + this.lockRuns.length + 1}`;
         this.currentRun = run;
         this.lastLookBanner = '';

@@ -14,10 +14,12 @@
   <div>
     <h1>Her browser said “do not sell or share”. Allbirds gave her email to Meta anyway.</h1>
     <p class="lede">TWINS sends a sister who does not exist to a shop before you do. She refuses cookies, signs up with her own address, and a recorder she cannot touch writes down every company her email reaches. Your real address never goes near the shop.</p>
-    <div class="cta"><a class="btn go" href="/room">Send a sister to a shop</a><a class="btn ghost" href="/board">See the graveyard</a></div>
+    <div class="cta"><button class="btn go" id="watchbtn">Watch her last visit · 1 min</button><a class="btn ghost" href="/room">Send a sister to a shop</a></div>
   </div>
   <div class="catch" id="catch" hidden></div>
 </div></section>
+
+<section class="sec" id="rpsec" hidden style="padding-top:0"><div class="wrap"><div id="rp"></div></div></section>
 
 <section class="promise" id="promise" hidden><div class="wrap">
   <p class="who" id="pwho"></p>
@@ -51,7 +53,7 @@
 </div></section>
 
 <section class="sec use"><div class="wrap">
-  <div class="usecard"><h3>On this site</h3><p>Paste any shop. In a few minutes you see who got her email, what the shop’s own policy says, and the address to use there instead of yours.</p><a class="btn go" href="/room">Open the Twin Room</a></div>
+  <div class="usecard"><h3>On this site</h3><p>Paste any shop. In about ten minutes you see who got her email, what the shop’s own policy says, and the address to use there instead of yours.</p><a class="btn go" href="/room">Open the Twin Room</a></div>
   <div class="usecard"><h3>By email</h3><p>Write <code>check allbirds.com</code> to <code>twins@agentmail.to</code>. The answer comes back as her obituary, or her good news. Receipts sent to her reach you; the marketing stays with her.</p><a class="btn ghost" href="mailto:twins@agentmail.to?subject=check%20allbirds.com">Write to TWINS</a></div>
 </div></section>
 
@@ -96,6 +98,13 @@ cd twins && npm ci && npx twins verify</pre>
     <ul>${row.confirmed.map(x => `<li><b>${e(x)}</b><span>on 2 of 2 fresh visits</span></li>`).join('')}</ul>
     <p class="foot">${before.length ? `Before she pressed submit, it had already gone to ${e(before.join(', '))}. ` : ''}<a href="/case/${e(row.shop)}/${e(row.case)}">See every request</a></p>`;
   box.hidden = false;
+  document.getElementById('watchbtn').onclick = (ev) => {
+    ev.target.disabled = true;
+    const sec = document.getElementById('rpsec');
+    sec.hidden = false;
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    TW.replay(document.getElementById('rp'), row.shop, row.case);
+  };
 
   const gpc = sister?.ownWords?.quotes?.find(q => q.about === 'gpc') || sister?.ownWords?.quotes?.[0];
   if (gpc) {

@@ -57,7 +57,12 @@ async function frontDoor(id: string, from: string, subject: string, text: string
     await mail.reply(FRONT, id, 'Send me a shop\'s website, like "check allbirds.com", and I will send one of Mira\'s sisters there first and tell you who gets your email.');
     return;
   }
-  await mail.reply(FRONT, id, `On it. One of Mira's sisters is going to ${new URL(shop).hostname} for you now, so you never have to give them your email. I'll write back in a few minutes.`);
+  const { budgetLeft } = await import('../connectors/ollama.ts');
+  if (!isOwner && budgetLeft().calls < Number(process.env.TWINS_PUBLIC_FLOOR ?? 130)) {
+    await mail.reply(FRONT, id, 'The sisters are resting: today\'s model credit is used up. Every finished visit is on the Leak Board, with its proof.');
+    return;
+  }
+  await mail.reply(FRONT, id, `On it. One of Mira's sisters is going to ${new URL(shop).hostname} for you now, so you never have to give them your email. I'll write back in about fifteen minutes, when she has visited twice.`);
   const said: string[] = [];
   const l = startGoal(shop, `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.`, (t) => said.push(t));
   const public_ = process.env.TWINS_PUBLIC_URL ?? '';

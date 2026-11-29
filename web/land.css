@@ -7,7 +7,7 @@
 .hero h1 { font-size: 66px; line-height: 1; letter-spacing: -0.035em; margin: 0 0 24px; color: var(--forest); max-width: none; }
 .hero .lede { font-size: 22px; margin: 0 0 36px; color: var(--ink); max-width: 560px; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; }
+.btn { cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; }
 .btn.go { background: var(--lime); color: var(--forest); }
 .btn.go:hover { background: #8fdc5e; }
 .btn.ghost { border-color: var(--forest); color: var(--forest); }

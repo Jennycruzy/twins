@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { Agent, type Step } from '../agent/agent.ts';
 import { OllamaModel, budgetLeft } from '../connectors/ollama.ts';
 import { LocalRoom, SpriteRoom, type Room } from '../room/client.ts';
-import { buildBoard, loadCases, EVIDENCE } from '../evidence.ts';
+import { buildBoard, loadCases, classifyRunDir, EVIDENCE } from '../evidence.ts';
 import { handleInbound, startPolling, pollOnce } from './mailroom.ts';
 import { fileCase } from '../connectors/box.ts';
 import { family, dueGhosts } from './family.ts';
@@ -180,6 +180,8 @@ const server = createServer(async (req, res) => {
       if (!shop) return json(res, { error: "That doesn't look like a shop's website. Try something like allbirds.com" }, 400);
       const ip = String(req.headers['fly-client-ip'] ?? req.headers['x-forwarded-for'] ?? req.socket.remoteAddress);
       if (!rateOk(ip)) return json(res, { error: 'You have sent six twins this hour. Try again later.' }, 429);
+      // The last of the model credit is kept for the owner's own checks, so a busy day never leaves her without one.
+      if (budgetLeft().calls < Number(process.env.TWINS_PUBLIC_FLOOR ?? 130)) return json(res, { error: 'The sisters are resting: today\'s model credit is used up. Every finished visit is on the Leak Board, and each case page replays one in a minute.' }, 503);
       // The sister's browser can also send the Global Privacy Control signal ("do not sell or share").
       const gpc = b.gpc === true;
       const l = startGoal(shop, `Is it safe to sign up to ${new URL(shop).hostname}? Protect me there.${gpc ? ' My browser sends the Global Privacy Control signal (do not sell or share); refuse cookies as usual too.' : ''}`, undefined, false, gpc);
@@ -196,6 +198,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (p === '/api/family') return json(res, family());
+    if (p === '/api/timings') return json(res, timings());
     // A Sprite sleeps when nobody calls it, and its timers sleep with it. An outside clock calls this
     // once an hour: due re-checks start and new mail is read. "busy" tells the clock to keep calling
     // until the work is finished, so the Sprite stays awake only while there is work.
@@ -232,6 +235,8 @@ const server = createServer(async (req, res) => {
           capture: existsSync(join(rd, 'capture.jsonl')) ? readFileSync(join(rd, 'capture.jsonl'), 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)) : [],
           dns: existsSync(join(rd, 'dns.json')) ? JSON.parse(readFileSync(join(rd, 'dns.json'), 'utf8')) : {},
           screens: existsSync(join(rd, 'screens')) ? readdirSync(join(rd, 'screens')).sort() : [],
+          // Who each host really is, by the same fixed rules verify uses (for the replay).
+          recipients: (() => { try { return classifyRunDir(rd).cls.recipients.map((x) => ({ company: x.company, hosts: x.hosts, leak: x.leak, beforeSubmit: x.beforeSubmit })); } catch { return []; } })(),
         };
       }
       const { email, ...twin } = c.twin;
@@ -284,6 +289,27 @@ function triedAt(id: string): number {
 
 // The agent's own re-checks ("come back in 7 days"). Each one runs once: any later attempt at that shop,
 // finished or not, counts as done. They spend from the same limit and never touch the reserve.
+// Measured Fly numbers from every saved visit: how long a clean restore took, how long the lock took to set,
+// and how long a whole check took.
+function timings() {
+  const restores: number[] = [], locks: number[] = [], checks: number[] = [];
+  for (const { dir, c } of loadCases()) {
+    for (const r of [...c.runs, ...c.lockRuns]) {
+      try { const m = JSON.parse(readFileSync(join(dir, r, 'run.json'), 'utf8')); if (m.room?.kind === 'sprite' && m.room.restoreMs > 0) restores.push(m.room.restoreMs); } catch {}
+    }
+    const p = join(dir, 'steps.jsonl');
+    if (!existsSync(p)) continue;
+    const steps = readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    for (const st of steps) if (st.tool === 'lock' && /network policy/.test(String(st.result))) locks.push(st.ms);
+    if (steps.length > 1 && steps.some((st) => st.tool === 'done')) checks.push(Date.parse(steps[steps.length - 1].t) - Date.parse(steps[0].t));
+  }
+  const q = (xs: number[]) => {
+    const v = [...xs].sort((a, b) => a - b);
+    return v.length ? { n: v.length, fastest: v[0], median: v[Math.floor(v.length / 2)], slowest: v[v.length - 1] } : { n: 0 };
+  };
+  return { restore: q(restores), lock: q(locks), check: q(checks) };
+}
+
 let ghostsBusy = false;
 async function ghosts() {
   for (const g of dueGhosts()) {
