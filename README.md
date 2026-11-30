@@ -2,20 +2,48 @@
 
 **Mira dies so your email doesn't.**
 
-You never give a shop your email again. TWINS sends one of Mira's sisters instead: a woman who does not exist, born in a sealed Fly Sprite in Amsterdam, with her own address for that one shop. The agent clicks "Decline" on the cookie banner like a careful person, signs her up, and a recorder she cannot touch writes down every company her address reaches. When a shop hands her to Meta anyway, she dies: she is buried on the [Leak Board](https://twins-home-b65di.sprites.app/board) with the names of who got her. Fly locks the exits from outside her computer and brings her back clean to prove the shop still works without the leak. Her eulogy is a legal demand that quotes the shop's own privacy policy, and her ghost comes back to check. Receipts still reach you; no shop ever sees your real address.
+**[▶ Watch the 2-minute film](https://twins-home-b65di.sprites.app/twins-demo.mp4)** · **[Watch her die in one minute](https://twins-home-b65di.sprites.app)** · **[Ask before you sign up](https://twins-home-b65di.sprites.app/ask)** · **[The graveyard](https://twins-home-b65di.sprites.app/board)**
 
-> Her browser said "do not sell or share". She clicked "Decline". Allbirds gave her email to Attentive, Meta, Pinterest and TikTok anyway, on 2 of 2 fresh visits. Allbirds' own privacy policy: "We recognize the Global Privacy Control (GPC) browser signal as a valid request to opt out of the sale or sharing of personal information and of targeted advertising, where required by applicable law."
+<a href="https://twins-home-b65di.sprites.app"><img src="docs/landing.jpg" alt="The TWINS home page: Mira dies so your email doesn't, next to the gravestone of Mira #20, who died at allbirds.com" width="860"></a>
+
+TWINS is a personal agent that never lets a shop see your email. Before you sign up anywhere, it sends one of Mira's sisters instead: a woman who does not exist, born in a sealed Fly Sprite in Amsterdam, with an address that belongs to that one shop. She clicks "Reject all" like a careful person, signs up to the newsletter, and a recorder she cannot touch writes down every company her address reaches.
+
+When a shop hands her email to Meta after she said no, **she dies.** She gets a gravestone that names who got her. **Fly locks those exits from outside her computer and brings her back clean** to prove the sign-up still works without the leak. **Her eulogy is a legal demand**, sent from her own inbox, quoting the shop's own privacy policy. **Her ghost goes back** later to check. You use her address at that shop instead of yours: receipts reach you, the marketing stays with her.
+
+> **The Allbirds case.** Her browser said "do not sell or share" (Global Privacy Control). She clicked "Decline". Allbirds gave her email to Attentive, Meta, Pinterest and TikTok anyway, and Attentive had it **before she pressed submit**. Same companies on 2 of 2 fresh visits. Allbirds' own privacy policy: *"We recognize the Global Privacy Control (GPC) browser signal as a valid request to opt out of the sale or sharing of personal information and of targeted advertising, where required by applicable law."* Fly's lock stopped all four. The erasure demand went to help@allbirds.com from her inbox.
 
 ## Judges, start here (about a minute each)
 
-1. **Watch her die.** Open [the site](https://twins-home-b65di.sprites.app) and press **Watch her die · 1 min**: the real Allbirds visit, replayed from its own evidence (her screen, each request at the moment it left, the lock, her gravestone).
-2. **Ask before you sign up.** Type a shop into [Ask](https://twins-home-b65di.sprites.app/ask), say `everlane.com` or `harrys.com`. The answer is instant, with her address to use there instead of yours.
-3. **Send a sister.** In the [Twin Room](https://twins-home-b65di.sprites.app/room), paste a shop no sister has visited. She is born, refuses cookies, signs up twice in two fresh rooms, and you watch every step. It takes about ten minutes. You can also email `twins@agentmail.to` with "check <shop>".
-4. **Don't trust us.** `git clone https://github.com/Jennycruzy/twins && cd twins && npm ci && npx twins verify` recomputes every verdict and number below from the raw network logs, with no keys, and fails if one byte changed.
+1. **Watch the film.** [2:22, with a live run start to finish](https://twins-home-b65di.sprites.app/twins-demo.mp4).
+2. **Watch her die.** Open [the site](https://twins-home-b65di.sprites.app) and press **Watch her die · 1 min**: the real Allbirds visit replayed from its own evidence (her screen, each request at the moment it left, the lock, her gravestone), told by Mira.
+3. **Ask before you sign up.** Type a shop into [Ask](https://twins-home-b65di.sprites.app/ask), say `everlane.com` or `harrys.com`. The answer is instant, with her address to use there instead of yours. There is a one-click bookmarklet for any shop page.
+4. **Send a sister.** In the [Twin Room](https://twins-home-b65di.sprites.app/room), paste a shop no sister has visited and watch every step live (about ten minutes). Or email `twins@agentmail.to` with "check <shop>".
+5. **Don't trust us.** `git clone https://github.com/Jennycruzy/twins && cd twins && npm ci && npx twins verify` recomputes every verdict and every number below from the raw network logs, with no keys, in under a second, and fails if one byte changed.
 
-## What we show
+## Her life, and the machine under each part of it
 
-Every line below is written by `twins readme` from the evidence in this repo, and every one of them is re-checked by `npx twins verify` with no keys.
+```mermaid
+flowchart LR
+    A["Born<br/><sub>Sprite restored to a clean checkpoint</sub>"] --> B["Says no<br/><sub>agent clicks Reject all, or sends GPC</sub>"]
+    B --> C["Signs up<br/><sub>her own address for this shop</sub>"]
+    C --> D{"Dies?<br/><sub>recorder: same company on 2 fresh visits</sub>"}
+    D -- yes --> E["Funeral<br/><sub>gravestone + the shop's own policy sentence</sub>"]
+    E --> F["Reborn<br/><sub>Sprite network policy locks the exits, from outside</sub>"]
+    F --> G["Eulogy<br/><sub>erasure demand from her AgentMail inbox</sub>"]
+    G --> H["Haunts<br/><sub>the agent schedules her own re-check</sub>"]
+    D -- no --> I["Lives<br/><sub>her address is safe to use there</sub>"]
+```
+
+| | |
+|---|---|
+| <img src="docs/replay.jpg" alt="The one-minute replay: visit 2, Attentive before submit, then Meta, Pinterest, TikTok"> | <img src="docs/live-gravestone.jpg" alt="The gravestone of Mira #24 at the end of a live run on everlane.com, with Hear her eulogy"> |
+| **The replay.** Each request carrying her address lights up at the moment it really left. Visit 2 shows the same companies as visit 1. | **A live run, finished.** Mira #24, sent from the Twin Room to everlane.com tonight. Her obituary is written by fixed code from the case files. |
+| <img src="docs/ask.jpg" alt="Ask: is it safe to give everlane.com your email? No. Mira #24 died there, with her address to use instead"> | <img src="docs/graveyard.jpg" alt="The Leak Board as a graveyard of sisters, each with who got her and the shop's own policy sentence"> |
+| **Ask before you sign up.** An instant answer, and her address to use instead of yours. | **The graveyard.** Every shop, who got her, and the shop's own words beside it. |
+
+## What we found
+
+Every line below is written by `twins readme` from the evidence in this repo, and every one is re-checked by `npx twins verify` with no keys.
 
 <!-- SHOW -->
 - **7 of 12 shops gave a sister's email to ad or identity companies after she refused cookies or was offered no choice**, on 2 of 2 fresh visits: allbirds.com → Attentive, Meta (Facebook), Pinterest, TikTok; everlane.com → Attentive, Pinterest, TikTok; marinelayer.com → AppLovin, Meta (Facebook), TikTok, X (Twitter); ritual.com → Pinterest; ruggable.com → an identity-graph domain, Pinterest; taylorstitch.com → TikTok; tentree.com → Attentive.
@@ -57,13 +85,13 @@ How the shops were chosen: the shop lists are in `shops/` (58 US direct-to-consu
 ## What it does
 
 1. **You give it a goal in plain words.** "Is it safe to sign up to allbirds.com?" on the page, or by email.
-2. **It makes a twin.** A first name and a real inbox of its own (`mira.bc4943@agentmail.to`). The twin, not you, gives its email to the shop.
-3. **It sends the twin into a sealed room.** A Fly Sprite restored to a clean checkpoint before every visit: a browser that has never seen the shop, in Amsterdam, so the shop sees an EU visitor.
-4. **The twin behaves like a careful person.** The agent reads the page, refuses cookies ("Reject all", "Decline", "necessary only"), finds the newsletter box, types the twin's address and presses submit. Every step is chosen by the model and written down with its reason.
+2. **It makes a sister.** A first name and an address of her own for this one shop (`mira.bc4943+<shop>-<tag>@agentmail.to`). She, not you, gives her email to the shop.
+3. **It sends her into a sealed room.** A Fly Sprite restored to a clean checkpoint before every visit: a browser that has never seen the shop, in Amsterdam, so the shop sees an EU visitor.
+4. **She behaves like a careful person.** The agent reads the page, refuses cookies ("Reject all", "Decline", "necessary only"), finds the newsletter box, types her address, leaves the field and presses submit. Every step is chosen by the model and written down with its reason.
 5. **A recorder the agent cannot touch writes down every company that receives the address,** in plain text, URL-encoded, base64, MD5, SHA-1 or SHA-256, before and after submit, in a hash-chained log.
 6. **It checks itself.** Fresh restore, second visit. A company counts only if it shows up both times. Disguised hosts are unmasked through DNS (`khmms.allbirds.com` is really Attentive).
 7. **It locks the door.** It sets the room's Sprite network policy to refuse those exact hosts, restores the clean checkpoint, and signs up again to prove the sign-up still works and nothing leaves.
-8. **It fights back.** It reads the shop's own privacy policy (Apify), finds the line about each company (Pinecone), and writes an erasure demand from the twin's inbox under GDPR, UK GDPR or CCPA, quoting the policy and linking the public proof.
+8. **It fights back.** It reads the shop's own privacy policy (Apify), finds the line about each company (Pinecone), and writes an erasure demand from her inbox under GDPR, UK GDPR or CCPA, quoting the policy and linking the public proof.
 9. **It keeps watching.** Mail to each sister is tied to her shop by her own address: receipts come to you in your own thread, marketing is held, replies to her legal demands are read and judged (done, asks for more, refused, or auto-reply), and mail from a company she never met is flagged.
 10. **It files and comes back.** Each case is filed in your Box, and the agent sets its own date to re-check the shop. Home sleeps between jobs; an hourly outside clock (`ops/clock.sh`) wakes it, and it starts each re-check when it falls due.
 11. **It tells you in her words.** The answer is the sister's obituary (or her good news): what she clicked, who got her address, what the shop's own policy leaves out, the exits Fly locked, how many times she was wiped, when her ghost goes back, and the address to use instead. Fixed code writes it from the case files; the model never does.
@@ -96,6 +124,18 @@ Fly's pitch for connectors is that "credentials never enter the computer". TWINS
 
 Fly's gateway will not let a connector point back at the Sprites API itself, so one Sprite has to hold a Sprites key to reset and lock the room. The warden is that Sprite, and it can do only this: read a room, list its checkpoints, restore one, read or set its network policy, run `curl` against the room's own browser daemon, and read files under the room's evidence folder (`src/warden/warden.ts`, tested in `test/warden.test.ts`).
 
+### Measured on Fly
+
+Read live from every saved visit (`/api/timings`, also on the [method page](https://twins-home-b65di.sprites.app/method.html)):
+
+| | Fastest | Typical | Slowest | Times |
+|---|---|---|---|---|
+| Restore the sealed room to its clean checkpoint | 3.3 s | 4.4 s | 51.8 s | 61 |
+| Set the lock (network policy, from outside the room) | 0.4 s | 1.1 s | 19.4 s | 13 |
+| A whole check, start to finish | 7 s | 5 min | 16 min | 22 |
+
+Sprites sleep when nobody calls them, and their timers sleep too. An outside clock (`ops/clock.sh`, hourly) wakes home, which starts any re-check that is due and reads new mail, and keeps calling while home says it is busy.
+
 ## The connectors and what each one does
 
 | Connector | Job |
@@ -113,6 +153,20 @@ One model-driven loop (`src/agent/agent.ts`). It gets a goal in plain words, pic
 
 Every step is shown live in the Twin Room and saved in `steps.jsonl` with the model's reason.
 
+## The hard parts, and how we kept them honest
+
+A claim like "this shop sold my email" has to survive a hostile reader. These rules are fixed code the agent cannot change, and each one has a test:
+
+- **Two fresh visits or it does not count.** The room is restored to the same clean checkpoint before every visit. A company counts only if it got her address on every fresh visit; seen once is a "maybe" and stays a maybe (Chubbies is on the board as exactly that).
+- **A visit counts only if the shop's page loaded and she reached the sign-up box.** Knix never loaded in the room on three tries, so it is "not tested", not "safe".
+- **Every visit is done the same way.** Typing her address always ends by leaving the field with Tab, because some trackers fire on that; visits that differ would not be comparable.
+- **The recorder is sealed.** Every line of the network log carries a hash of the line before it. When a visit is saved the log is sealed and its last hash goes into `run.json`; nothing after that hash is counted, and `verify` fails if any line was changed.
+- **Disguised trackers are unmasked.** `khmms.allbirds.com` looks like Allbirds; its DNS says Attentive. Hosts are matched against a published table (`src/roles.ts`); unknown hosts are shown and never counted.
+- **A negative control.** The test suite runs the whole agent against a test shop that never shares the address, and it must come back clean.
+- **The model never writes the verdict or the obituary.** The verdict is the fixed self-check; the obituary is built by `src/obituary.ts` from the case files, so every line can be checked on the proof page.
+- **Nothing is sent in your name without you.** Letters go out only to shops the owner lists (`TWINS_SEND_LETTERS_TO`); every other letter is written, shown and held.
+- **How the shops were chosen is published** under the results above, including the ones added by hand.
+
 ## Check it yourself, no keys
 
 ```
@@ -128,6 +182,22 @@ cd twins && npm ci && npx twins verify
 - **Not a leak**: the shop itself, its host or CDN, and the shop's own mail tool after submit. Unknown hosts are shown, never counted.
 - Full table: `src/roles.ts`. Method page: `/method.html` in the Twin Room.
 
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `src/agent/agent.ts` | The agent: one model-driven loop, its tools, the visit cap, retries |
+| `src/room/roomd.ts` | The sealed room's browser and recorder (runs inside `twins-room`) |
+| `src/room/client.ts` | Driving the room through the warden: restore, lock, act |
+| `src/warden/warden.ts` | The only holder of the Sprites key; an allowlist of six room operations |
+| `src/classify.ts`, `src/roles.ts`, `src/unmask.ts` | Who received the address, and the self-check |
+| `src/evidence.ts` | Case files, hash-chained captures, manifests, `verify` |
+| `src/obituary.ts`, `src/letters.ts` | Her obituary and her eulogy, from the case files |
+| `src/home/` | The home Sprite: pages, live runs, mail, re-checks, the clock endpoint |
+| `web/` | Landing page, Twin Room, Ask, Leak Board, case pages, the replay |
+| `evidence/` | Every case, every visit, every screenshot and log |
+| `ops/clock.sh` | The outside clock that wakes the sleeping home Sprite |
+
 ## Run it on your own Fly account
 
 1. Create three Sprites: `twins-home`, `twins-room`, `twins-warden`.
@@ -138,6 +208,6 @@ cd twins && npm ci && npx twins verify
 
 ## Tests
 
-`npm test` (19 tests): needles and hashes, role table, CNAME unmask, self-check, letters, the warden allowlist, the full agent loop on local test shops (a leaky shop and a clean control), a tamper test, mail tied to the right shop, Box filing with a tampered Box copy caught, and the spending limit.
+`npm test` (38 tests): needles and hashes, role table, CNAME unmask, self-check, the page-loaded rule, the sealed recorder head, letters and who may receive them, the obituary against the raw captures, model-call retries and keeping a verdict when a run dies, the clock and lookup endpoints, the warden allowlist, the CLI, and the full agent loop on local test shops (a leaky shop and a clean control), plus a tamper test, mail tied to the right shop, Box filing with a tampered Box copy caught, and the spending limit.
 
 Built during Fly.io Hacksgiving 2026. MIT licence.
