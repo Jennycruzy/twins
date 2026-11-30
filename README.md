@@ -17,16 +17,9 @@ When a shop hands her email to Meta after she said no, **she dies.** She gets a 
 1. **Watch the film on YouTube:** [https://youtu.be/iRusls1uKSs](https://youtu.be/iRusls1uKSs) (2:59: a live run start to finish, and real commands on our Fly Sprites).
 2. **Watch her die.** Open [the site](https://twins-home-b65di.sprites.app) and press **Watch her die · 1 min**: the real Allbirds visit replayed from its own evidence (her screen, each request at the moment it left, the lock, her gravestone), told by Mira.
 3. **Ask before you sign up.** Type a shop into [Ask](https://twins-home-b65di.sprites.app/ask), say `everlane.com` or `harrys.com`. The answer is instant, with her address to use there instead of yours. There is a one-click bookmarklet for any shop page.
-4. **Send a sister.** In the [Twin Room](https://twins-home-b65di.sprites.app/room), paste a shop no sister has visited and watch every step live (about ten minutes). Or email `twins@agentmail.to` with "check <shop>".
+4. **Send a sister.** In the [Twin Room](https://twins-home-b65di.sprites.app/room), paste a shop no sister has visited and watch every step live (about ten minutes). Or email `twins@agentmail.to` with `check allbirds.com` (any shop).
 5. **Don't trust us.** `git clone https://github.com/Jennycruzy/twins && cd twins && npm ci && npx twins verify` recomputes every verdict and every number below from the raw network logs, with no keys, in under a second, and fails if one byte changed.
-
-## Judge's verification path
-
-**Start here, about a minute each:** open https://twins-home-b65di.sprites.app and press **"Watch her die · 1 min"** (the real Allbirds visit replayed from its own evidence); try https://twins-home-b65di.sprites.app/ask with `everlane.com` (an instant answer and her address to use instead of yours); or send a sister to a new shop in the [Twin Room](https://twins-home-b65di.sprites.app/room) (about ten minutes, every step live).
-
-**It runs on three Sprites:** `twins-home` (the agent and the site), `twins-room` (the sealed browser she lives and dies in, restored to a clean checkpoint before every visit, with no keys; every connector answers 403 from inside) and `twins-warden` (the only Sprites key). The lock is a Sprite network policy set from outside the room, and from inside the room the blocked trackers cannot be reached while the shop still loads.
-
-**Every number is recomputed** from the raw network logs by `npx twins verify` on a fresh clone, with no keys, in under a second. The rules that keep it honest (two fresh visits or it does not count, a visit counts only if the page loaded, a sealed hash-chained recorder, verdicts and obituaries written by fixed code, not the model) are in [The hard parts, and how we kept them honest](#the-hard-parts-and-how-we-kept-them-honest).
+6. **How it runs on Fly.** Three Sprites: `twins-home` (the agent and the site), `twins-room` (the sealed browser she lives and dies in, restored to a clean checkpoint before every visit, with no keys; every connector answers 403 from inside) and `twins-warden` (the only Sprites key). The lock is a Sprite network policy set from outside the room; from inside, the blocked trackers cannot be reached while the shop still loads. The rules that keep every verdict honest are in [The hard parts, and how we kept them honest](#the-hard-parts-and-how-we-kept-them-honest).
 
 ## Her life, and the machine under each part of it
 
