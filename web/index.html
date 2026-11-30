@@ -29,6 +29,13 @@
 
 <section class="numbers"><div class="wrap" id="nums"></div></section>
 
+<section class="sec asksec"><div class="wrap">
+  <h2>Ask before you sign up</h2>
+  <p class="intro">Type a shop. If a sister has been there, you get the answer now, and her address to use instead of yours. If not, send one. <a href="/ask">Get the one-click button for any shop</a>.</p>
+  <form class="askform" id="askf"><input id="askshop" placeholder="Try everlane.com or harrys.com" autocomplete="off" required><button class="btn go">Ask</button></form>
+  <div id="askanswer"></div>
+</div></section>
+
 <section class="sec"><div class="wrap">
   <h2>Her life, every visit</h2>
   <p class="intro">Every part of her story is a real part of the machine. Nothing here is acted.</p>
@@ -77,6 +84,7 @@ cd twins && npm ci && npx twins verify</pre>
 
 <script src="/app.js"></script>
 <script>
+document.getElementById('askf').onsubmit = (ev) => { ev.preventDefault(); TW.ask(document.getElementById('askanswer'), document.getElementById('askshop').value.trim()); };
 (async () => {
   const e = TW.esc;
   const [{ board }, fam] = await Promise.all([fetch('/api/board').then(r => r.json()), fetch('/api/family').then(r => r.json())]);

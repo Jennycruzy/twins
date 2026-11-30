@@ -35,6 +35,7 @@
   m.innerHTML = h;
   TW.funeral(shop, id, document.getElementById('grave'));
   document.getElementById('watchbtn').onclick = (ev) => { ev.target.disabled = true; document.getElementById('grave').innerHTML = ''; TW.replay(document.getElementById('rp'), shop, id); };
+  if (new URLSearchParams(location.search).get('watch')) { document.getElementById('watchbtn').click(); document.getElementById('rp').scrollIntoView({ behavior: 'smooth' }); }
 })();
 </script>
 </body></html>

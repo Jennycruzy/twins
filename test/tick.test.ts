@@ -16,5 +16,10 @@ test('tick on an idle home: nothing due, not busy', async () => {
   const { port } = server.address() as { port: number };
   const j = await (await fetch(`http://127.0.0.1:${port}/api/tick`)).json();
   assert.deepEqual(j, { due: 0, busy: false });
+  // Ask before you sign up: an unknown shop gets an offer, nonsense gets a plain error.
+  const u = await (await fetch(`http://127.0.0.1:${port}/api/lookup?shop=www.example-shop.com`)).json();
+  assert.deepEqual(u, { shop: 'example-shop.com', known: false });
+  const bad = await fetch(`http://127.0.0.1:${port}/api/lookup?shop=not a shop`);
+  assert.equal(bad.status, 400);
   server.close();
 });

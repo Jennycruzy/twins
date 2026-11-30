@@ -117,3 +117,26 @@
   .life { grid-template-columns: 1fr; }
   .ghostlist a { grid-template-columns: 1fr 1fr; gap: 2px 12px; }
 }
+
+/* Ask before you sign up */
+.askpage { max-width: 860px; padding-bottom: 64px; }
+.askpage h1 { font-size: 48px; letter-spacing: -0.035em; color: var(--forest); margin: 56px 0 24px; }
+.askform { display: flex; gap: 12px; margin-bottom: 24px; }
+.askform input { flex: 1; font: inherit; font-size: 19px; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 12px; outline: none; min-width: 0; }
+.askform input:focus { border-color: var(--forest); box-shadow: 0 0 0 3px var(--lime); }
+.answer { background: var(--soft); border-radius: 24px; padding: 28px; }
+.answer h3 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 10px; }
+.answer h3.no { color: var(--red); }
+.answer h3.yes { color: var(--forest); }
+.answer p { font-size: 18px; margin: 0 0 16px; }
+.answer .links { margin: 18px 0; }
+.useaddr { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+.useaddr span { grid-column: 1 / -1; font-weight: 700; }
+.useaddr code { font-size: 16px; overflow-wrap: anywhere; background: var(--soft); padding: 8px 10px; border-radius: 8px; }
+.useaddr .copy { font: inherit; font-weight: 700; border: 2px solid var(--forest); color: var(--forest); background: #fff; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.useaddr small { grid-column: 1 / -1; color: var(--muted); }
+.bm { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 32px; }
+.bm h2 { font-size: 28px; color: var(--forest); margin: 0 0 8px; }
+.asksec .askform { max-width: 720px; }
+@media (max-width: 900px) { .askpage h1 { font-size: 34px; } .askform { flex-direction: column; } }
+@media (max-width: 520px) { .useaddr { grid-template-columns: 1fr; } .useaddr .copy { justify-self: start; } }

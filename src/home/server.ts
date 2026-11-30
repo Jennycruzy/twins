@@ -199,6 +199,17 @@ const server = createServer(async (req, res) => {
     }
     if (p === '/api/family') return json(res, family());
     if (p === '/api/timings') return json(res, timings());
+    // Ask before you sign up: the latest finished visit to this shop, and the sister's address to use there.
+    if (p === '/api/lookup') {
+      const shopUrl = normaliseShop(String(url.searchParams.get('shop') ?? ''));
+      if (!shopUrl) return json(res, { error: "That doesn't look like a shop's website. Try something like allbirds.com" }, 400);
+      const host = new URL(shopUrl).hostname.replace(/^www\./, '');
+      const row = buildBoard().board.rows.find((r) => r.shop === host);
+      if (!row) return json(res, { shop: host, known: false });
+      const m = family().sisters.find((x) => x.case === row.case);
+      const c = loadCases().find((x) => x.c.shop === host && x.c.case === row.case)?.c;
+      return json(res, { shop: host, known: true, verdict: row.verdict, confirmed: row.confirmed, consent: row.consent, lock: row.lock, case: row.case, finishedAt: row.finishedAt, sister: m ? { name: m.name, n: m.n, state: m.state } : null, address: c?.twin.email ?? '' });
+    }
     // A Sprite sleeps when nobody calls it, and its timers sleep with it. An outside clock calls this
     // once an hour: due re-checks start and new mail is read. "busy" tells the clock to keep calling
     // until the work is finished, so the Sprite stays awake only while there is work.
@@ -270,7 +281,7 @@ const server = createServer(async (req, res) => {
         return res.end();
       }
     }
-    const page = p === '/' ? 'index.html' : p === '/room' ? 'room.html' : p === '/board' ? 'board.html' : p.startsWith('/case/') ? 'case.html' : p.slice(1);
+    const page = p === '/' ? 'index.html' : p === '/room' ? 'room.html' : p === '/ask' ? 'ask.html' : p === '/board' ? 'board.html' : p.startsWith('/case/') ? 'case.html' : p.slice(1);
     const fp = join(WEB, normalize(page));
     if (!fp.startsWith(WEB)) return json(res, { error: 'no' }, 400);
     return file(res, fp);

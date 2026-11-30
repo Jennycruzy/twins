@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask TWINS before you sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/land.css"></head>
+<body class="land">
+<header class="top"><div class="wrap"><a class="brand" href="/">TWINS</a><nav><a href="/room">Twin Room</a><a href="/board">Leak Board</a><a class="wide" href="/method.html">How we check</a></nav></div></header>
+<main class="wrap askpage">
+  <h1 id="q">Is it safe to give a shop your email?</h1>
+  <form class="askform" id="f"><input id="shop" placeholder="allbirds.com" autocomplete="off" required><button class="btn go">Ask</button></form>
+  <div id="answer"></div>
+  <section class="bm">
+    <h2>Ask from any shop, in one click</h2>
+    <p>Drag this button to your bookmarks bar. On any shop’s page, click it before you type your email.</p>
+    <p><a class="btn ghost" id="bm" href="#">Ask TWINS</a></p>
+  </section>
+</main>
+<footer><div class="wrap">Answers come from the latest finished visit on the <a href="/board">Leak Board</a>. A shop no sister has visited gets a fresh visit, about ten minutes.</div></footer>
+<script src="/app.js"></script>
+<script>
+const shopIn = document.getElementById('shop');
+const go = (shop) => {
+  document.getElementById('q').textContent = `Is it safe to give ${shop} your email?`;
+  history.replaceState(null, '', '/ask?shop=' + encodeURIComponent(shop));
+  TW.ask(document.getElementById('answer'), shop);
+};
+document.getElementById('f').onsubmit = (e) => { e.preventDefault(); go(shopIn.value.trim()); };
+const start = new URLSearchParams(location.search).get('shop');
+if (start) { shopIn.value = start; go(start); }
+document.getElementById('bm').href = `javascript:(()=>{window.open('${location.origin}/ask?shop='+encodeURIComponent(location.hostname),'_blank')})()`;
+document.getElementById('bm').onclick = (e) => { if (!e.target.href.startsWith('javascript:')) return; e.preventDefault(); alert('Drag this button to your bookmarks bar, then click it on any shop’s page.'); };
+</script>
+</body></html>

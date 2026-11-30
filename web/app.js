@@ -203,5 +203,34 @@ const TW = (() => {
     g.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  return { esc, watch, stats, verdictHtml, stepHtml, funeral, replay, NICE };
+  // Ask before you sign up: an instant answer from the latest finished visit, or an offer to send a sister.
+  async function ask(el, shop) {
+    el.innerHTML = '<p class="small">Looking…</p>';
+    const r = await fetch(`/api/lookup?shop=${encodeURIComponent(shop)}`);
+    const j = await r.json();
+    if (!r.ok) { el.innerHTML = `<div class="answer"><p>${esc(j.error)}</p></div>`; return; }
+    const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const who = j.sister ? `${esc(j.sister.name)} #${j.sister.n}` : 'A sister';
+    const cs = j.consent || '';
+    const clicked = /no banner|no cookie/i.test(cs) ? 'was offered no cookie choice' : /^GPC/.test(cs) ? `sent Global Privacy Control and ${esc(cs.replace(/^GPC signal on, /, ''))}` : esc(cs);
+    const addr = j.address ? `<div class="useaddr"><span>Her address there, to use instead of yours:</span><code>${esc(j.address)}</code><button class="copy" data-a="${esc(j.address)}">Copy</button><small>On your own TWINS, receipts sent to her are forwarded to you. The marketing stays with her.</small></div>` : '';
+    const links = j.known ? `<p class="links"><a class="btn go" href="/case/${esc(j.shop)}/${esc(j.case)}?watch=1">${j.verdict === 'UNSAFE' ? 'Watch her die · 1 min' : 'Watch her visit · 1 min'}</a></p>` : '';
+    let body;
+    if (!j.known) body = `<h3>No sister has been to ${esc(j.shop)} yet.</h3><p>Send one: she refuses cookies, signs up with her own address, and you see who gets it. It takes about ten minutes.</p><p><button class="btn go send">Send a sister to ${esc(j.shop)}</button></p>`;
+    else if (j.verdict === 'UNSAFE') body = `<h3 class="no">No. ${who} died there on ${day(j.finishedAt)}.</h3><p>She ${clicked}. ${esc(j.shop)} gave her email to <b>${esc(j.confirmed.join(', '))}</b> anyway, on 2 of 2 fresh visits.${j.lock === 'clean after lock' ? ' With those exits locked, the sign-up still worked and nothing got out.' : ''}</p>${links}${addr}`;
+    else if (j.verdict === 'SAFE') body = `<h3 class="yes">Looks safe. ${who} lived.</h3><p>She ${clicked}. On 2 of 2 fresh visits nobody outside ${esc(j.shop)} got her email (checked ${day(j.finishedAt)}).</p>${links}${addr}`;
+    else if (j.verdict === 'NOT_RUN') body = `<h3>${who} could not get in on ${day(j.finishedAt)}.</h3><p>A bot check or a missing sign-up box stopped her, so there is no verdict.</p><p><button class="btn go send">Send another sister</button></p>`;
+    else body = `<h3>Not sure yet about ${esc(j.shop)}.</h3><p>Something was seen on one visit only, so it does not count.</p>${links}`;
+    el.innerHTML = `<div class="answer">${body}</div>`;
+    el.querySelector('.copy')?.addEventListener('click', (e) => { navigator.clipboard?.writeText(e.target.dataset.a); e.target.textContent = 'Copied'; });
+    el.querySelector('.send')?.addEventListener('click', async (e) => {
+      e.target.disabled = true;
+      const s = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ shop: j.shop }) });
+      const k = await s.json();
+      if (!s.ok) { e.target.insertAdjacentHTML('afterend', `<p>${esc(k.error)}</p>`); return; }
+      location.href = '/room?live=' + encodeURIComponent(k.id);
+    });
+  }
+
+  return { esc, watch, stats, verdictHtml, stepHtml, funeral, replay, ask, NICE };
 })();
