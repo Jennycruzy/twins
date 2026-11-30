@@ -28,8 +28,6 @@ When a shop hands her email to Meta after she said no, **she dies.** She gets a 
 
 **Every number is recomputed** from the raw network logs by `npx twins verify` on a fresh clone, with no keys, in under a second. The rules that keep it honest (two fresh visits or it does not count, a visit counts only if the page loaded, a sealed hash-chained recorder, verdicts and obituaries written by fixed code, not the model) are in [The hard parts, and how we kept them honest](#the-hard-parts-and-how-we-kept-them-honest).
 
-**Demo video** (2:59, a live run start to finish and real commands on our Fly Sprites): https://youtu.be/iRusls1uKSs
-
 ## Her life, and the machine under each part of it
 
 ```mermaid
