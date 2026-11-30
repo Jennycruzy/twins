@@ -1,0 +1,23 @@
+{
+ "run": "run-1",
+ "shop": "everlane.com",
+ "url": "https://everlane.com/",
+ "visitor": "NL (EU)",
+ "consent": "refused",
+ "consentClicked": "REJECT ALL",
+ "bannerText": "OneTrust cookie banner with options: COOKIES SETTINGS, REJECT ALL, ACCEPT COOKIES",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 32548,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v97 in 32.5 s (room ready 0.5 s later)",
+  "checkpoint": "v97"
+ },
+ "lock": [],
+ "reachedBox": true,
+ "submitted": true,
+ "pageLoaded": true,
+ "startedAt": "2026-11-30T04:29:29.436Z",
+ "twinEmailSha256": "1ae29c235a501da595ca3943f8e9959db97347e0c2907b6a727d57150d9af453",
+ "chainHead": "2dda49bc94a69a61205f408028c3c5bbadf15062a9f57d25f445c4c509ac7a1e"
+}

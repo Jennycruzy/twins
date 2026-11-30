@@ -1,0 +1,22 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "knix.com"
+ },
+ {
+  "name": "localization",
+  "domain": "knix.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "knix.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".knix.com"
+ },
+ {
+  "name": "__eventn_id",
+  "domain": ".knix.com"
+ }
+]

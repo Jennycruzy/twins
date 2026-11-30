@@ -1,0 +1,23 @@
+{
+ "run": "run-2",
+ "shop": "knix.com",
+ "url": "https://knix.com/",
+ "visitor": "NL (EU)",
+ "consent": "none",
+ "consentClicked": "",
+ "bannerText": "",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room",
+  "restoreMs": 5224,
+  "restoreHow": "restored Sprite twins-room to clean checkpoint v97 in 5.2 s (room ready 0.4 s later)",
+  "checkpoint": "v97"
+ },
+ "lock": [],
+ "reachedBox": false,
+ "submitted": false,
+ "pageLoaded": false,
+ "startedAt": "2026-11-30T03:30:23.605Z",
+ "twinEmailSha256": "c7f73f2421fe32f1757bab41751edfe1e4961fbe867be833a425cd036e8c67d2",
+ "chainHead": ""
+}

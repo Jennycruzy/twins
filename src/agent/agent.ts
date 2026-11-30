@@ -98,7 +98,7 @@ How to work:
 - Call exactly one tool per turn and give a short reason. Read each result before choosing the next step.
 - Start with twin_create. Every visit starts with room_restore, then room_open.
 - On the page: room_look. If a cookie or consent banner is shown, refuse: pick the button that rejects/declines/allows only necessary cookies. If there is only "settings/preferences", open it and choose reject or save with everything off. Never accept. If no banner appears after looking twice (scroll once), consent is "none".
-- Close newsletter pop-ups that block the page only if they are not the sign-up box. Find an email sign-up box (newsletter pop-up, footer, or sign-up form). room_type_email into it, then room_key Tab, then room_key Enter (or click the submit button). Wait for the confirmation.
+- Close newsletter pop-ups that block the page only if they are not the sign-up box. Find an email sign-up box (newsletter pop-up, footer, or sign-up form). room_type_email into it (it leaves the field with Tab by itself), then room_key Enter or click the submit button. Do every visit the same way: type once, then submit. Wait for the confirmation.
 - Then run_finish with an honest account of what you clicked. If you cannot reach a box (bot check, captcha, no box), run_finish with reached_box=false. Never try to get around a bot check.
 - Do a second fresh visit the same way (restore, open, refuse, sign up, run_finish). A leak only counts if it repeats.
 - Then call verdict.
@@ -130,6 +130,7 @@ export class Agent {
   twin: { name: string; email: string; inbox?: string; local?: boolean } | null = null;
   runs: string[] = [];
   pageLoaded = true;
+  leftField = false;
   lockRuns: string[] = [];
   locked: string[] = [];
   lockRules: Array<Record<string, string>> = [];
@@ -273,6 +274,7 @@ export class Agent {
 
   async exec(name: string, a: Record<string, any>): Promise<{ text: string; data?: unknown; screenshot?: string }> {
     const room = this.o.room;
+    if (name !== 'room_key' && name !== 'room_type_email') this.leftField = false;
     switch (name) {
       case 'twin_create': {
         if (this.twin) return { text: `twin already exists: ${this.twin.name} <${this.twin.email}>` };
@@ -336,9 +338,16 @@ export class Agent {
       case 'room_type_email': {
         const r = await room.act('/type', { ref: a.ref, text: '{email}' });
         if (r.ok === false) return { text: `failed: ${r.error}` };
-        return { text: `typed the twin's email into ${a.ref}`, screenshot: this.shot(this.currentRun, r.screenshot) };
+        // Every visit leaves the field the same way a person moving on would (Tab), because some trackers fire
+        // when the field loses focus. Visits that differ here would not be comparable.
+        const k = await room.act('/key', { key: 'Tab' });
+        this.leftField = k.ok !== false;
+        return { text: `typed the twin's email into ${a.ref} and left the field (Tab)${k.ok === false ? ' (Tab failed)' : ''}`, screenshot: this.shot(this.currentRun, (k.ok !== false && k.screenshot) || r.screenshot) };
       }
       case 'room_key': {
+        // Typing already left the field with Tab; a second Tab straight after would move past the submit button.
+        if (a.key === 'Tab' && this.leftField) { this.leftField = false; return { text: 'pressed Tab (the field was already left after typing)' }; }
+        this.leftField = false;
         const r = await room.act('/key', { key: a.key });
         if (r.ok === false) return { text: `failed: ${r.error}` };
         return { text: `pressed ${a.key}`, screenshot: this.shot(this.currentRun, r.screenshot) };

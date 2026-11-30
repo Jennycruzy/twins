@@ -1,0 +1,33 @@
+{
+ "files": {
+  "capture.jsonl": "1af330e49eda5ee730f821b3553263f1a1d59da56c4a6987d32b7ffe9d86557f",
+  "cookies.json": "dfcc0aff6c0a1cc698d634bb88183744f6705daa2e3107addc60f28bcffca377",
+  "dns.json": "97705be731f7fbc5e108680c71995d851fde48533009ae9263fb41b4602f1bda",
+  "run.json": "32a2f011f80ba678fe2a4a54f610bab6d5ded151174f66dc6822e69390d26b21",
+  "screens/001-look.jpg": "ce66deb238c0af0310e475d0944ca9c4b7825467e029aa8e3b0e4d47bcfe64fc",
+  "screens/002-click.jpg": "7e2bea340040e8426f2f95237e5d7c7c70687bc0f246ff078e3f80aa7173db46",
+  "screens/003-look.jpg": "5bbd7e1fde874d725dcdd0241d929acfa389403574956e5ca242dbfe449193e9",
+  "screens/004-click.jpg": "e9daad4d92c040d4fd32ba9f0c88b3fc7ddfaba545bb5740ae0994e71f5c706e",
+  "screens/005-look.jpg": "1a468211d57fa13ed762836fdc0d8465c1fb71ea0b42f8e87504b3988a0f12ae",
+  "screens/006-type.jpg": "f23c3d482c5afebd68004d0c804a82986717f6f0f758fd4ebd9a9e7f02e2167c",
+  "screens/007-key.jpg": "27ed4672ddcb9926e7fba6ecf41ec9f2ec45c7efa7225e5fa72e096a2affc0ff",
+  "screens/008-key.jpg": "b56273e7df486441fc971296d63fb463ead8a4f1d050a00e3f45df49a26c4240",
+  "screens/009-look.jpg": "40d111baf37c27bc5acdf1e1f228153aae344b40d65dbb79969c1d34372e2aee",
+  "screens/010-click.jpg": "be370f8da6207d2e19e8990259d77c956cd3e5c30b94da5cd7d23ed6ce143c20",
+  "screens/011-look.jpg": "4f9b3278750bbf89904dcb7f45c74751d397812312fc8aabcb6e29eb8263ffeb",
+  "screens/012-type.jpg": "9b6b81f7b5a2e3cd3d7a1c469f9f43f4d6b4bcc8214a3099f77189b527434cc4",
+  "screens/013-click.jpg": "e4d9f8bceb6cebb2f651d7af00e1c32709c258d27ae1f40d1edd98de2a8c1896",
+  "screens/014-look.jpg": "48f8f4750de8a1d72b052ba350103238d3ac9a06e1a089e2e9e7dbf791a26e97",
+  "screens/015-scroll.jpg": "ef2820940e59afd85e3a53df698702698b66da731c8299ecb431d167ebcc6f30",
+  "screens/016-look.jpg": "273c274e97ee8f0830315dc689647dca6e8e795e8fe59c467b44d77bdd3504f2",
+  "screens/017-type.jpg": "d179f74178748a354abd5258d5ab1b5795457230eadb5ba5617bedcdd4b1a41a",
+  "screens/018-key.jpg": "2b4aa2b8fc5aa4f5c893491854204dcd453a2662a07e26bfe7b0f7ba7afa3aab",
+  "screens/019-key.jpg": "74ae1c49a2201441196e87cc0be7e33dcdda21458219fcfc9120996f76431c3c",
+  "screens/020-look.jpg": "aab773ba7374f55a159cb48d55f8db11067a0befdb721a9bdd49f6e8d56f1635",
+  "screens/021-scroll.jpg": "63fc6b3135a0986217d777f7d5cf9f7a0e8155f0e8e1df81af30bec544319023",
+  "screens/022-look.jpg": "491cfa08133f7be34fcf312fbce05964894dc06916fac93a01feaac7c7073939",
+  "screens/023-type.jpg": "cb93bb5d4100fe16428ec0aee396e1d36b147016647fcd3b19bf4b9b3bcf3c1d",
+  "screens/024-click.jpg": "650ccd51668ead33c8290d6fba47dd713d529e0553ba83c4045237a1a80d903e",
+  "screens/025-look.jpg": "815462ef97099dec0bf306c8776b1a971a9582ee75a0faea3eccd0d7b6e970ea"
+ }
+}

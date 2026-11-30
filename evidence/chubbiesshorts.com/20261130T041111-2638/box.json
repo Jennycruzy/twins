@@ -1,0 +1,34 @@
+{
+ "folder": "442467844588",
+ "filedAt": "",
+ "files": {
+  "case.json": {
+   "id": "2623702888154",
+   "sha256": "337e0145f2887054e444ccb44303b199e7a8d2cba16139d529a54ed6f14ba231"
+  },
+  "outcome.json": {
+   "id": "2623710519864",
+   "sha256": "372b0d9eac26f4e5cff4451516dd9fbcb556735b37ae300831903c2b3df5aac0"
+  },
+  "run-1/capture.jsonl": {
+   "id": "2623718056233",
+   "sha256": "1af330e49eda5ee730f821b3553263f1a1d59da56c4a6987d32b7ffe9d86557f"
+  },
+  "run-1/cookies.json": {
+   "id": "2623719546476",
+   "sha256": "dfcc0aff6c0a1cc698d634bb88183744f6705daa2e3107addc60f28bcffca377"
+  },
+  "run-1/dns.json": {
+   "id": "2623718817093",
+   "sha256": "97705be731f7fbc5e108680c71995d851fde48533009ae9263fb41b4602f1bda"
+  },
+  "run-1/manifest.json": {
+   "id": "2623721071192",
+   "sha256": "431251d1620a32155ae62b109d47db133c80fa83fbfaa7fcf8361f81841b37bc"
+  },
+  "run-1/run.json": {
+   "id": "2623709814735",
+   "sha256": "32a2f011f80ba678fe2a4a54f610bab6d5ded151174f66dc6822e69390d26b21"
+  }
+ }
+}

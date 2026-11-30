@@ -1,0 +1,37 @@
+{
+ "research": {
+  "privacyEmails": [],
+  "otherEmails": [
+   "support@everlane.com"
+  ],
+  "policyUrl": "https://everlane.com/policies/privacy-policy",
+  "pages": 6
+ },
+ "policyLines": {
+  "Attentive": "Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Attentive (checked: attentive, attentivemobile, attn, attntags; 6 pages).",
+  "Pinterest": "Your privacy policy (https://everlane.com/policies/privacy-policy) does not name Pinterest (checked: pinterest, pinimg; 6 pages).",
+  "TikTok": "Your privacy policy says: \"…or the purpose of displaying Facebook ads by contacting the following address while logged into your Facebook account:https://www.facebook.com/settings?tab=ads TikTok Analytics. For more information about information TikTok collects about you, please visit TikTok’s Privacy Policy. Sift Science. We use Sift Science to monitor your activities on the website for fraud prevention p…\" (https://everlane.com/pages/privacy)."
+ },
+ "letters": [
+  {
+   "to": "support@everlane.com",
+   "subject": "Erasure request for mira.bc4943+everlanecom-bf8b@agentmail.to",
+   "sent": false
+  }
+ ],
+ "said": [
+  "Everlane.com is NOT safe to sign up to right now.\n\nI sent a stand-in (Mira, mira.bc4943+everlanecom-bf8b@agentmail.to) to the site twice. Both times I clicked \"REJECT ALL\" on the cookie banner, then typed the email and pressed Subscribe.\n\nEven after refusing cookies, these companies got the email both times:\n- Attentive (a marketing tool, hidden as eqsdv.everlane.com) — got it before I even pressed submit\n- Pinterest (ad network)\n- TikTok (ad network)\n\nMeta (Facebook) also got it once.\n\nI have now blocked these companies for you. I tested again with the block on, and no outside company got the email — only Everlane itself.\n\nEverlane's privacy policy does not name Attentive or Pinterest. It only mentions TikTok Analytics in passing.\n\nI have written a demand to Everlane (support@everlane.com) asking them to erase the data they shared. It is waiting for your OK before it is sent.\n\nMy advice: do not sign up to everlane.com with your real email until they fix this."
+ ],
+ "reminders": [
+  {
+   "days": 30,
+   "why": "Re-test everlane.com to check if the email leaks to Attentive, Pinterest, and TikTok have been fixed."
+  }
+ ],
+ "summary": "Everlane.com is UNSAFE to sign up to. I tested it twice with a stand-in email (Mira, mira.bc4943+everlanecom-bf8b@agentmail.to). Both times I refused cookies (clicked \"REJECT ALL\") and signed up to the newsletter. Even after refusing cookies, three outside companies received the email both times: Attentive (a marketing tool, which got it before I even pressed submit), Pinterest, and TikTok (both ad networks). Meta (Facebook) also got it once. I have now blocked these companies for you and verified the block works — on a third test with the block on, no outside company received the email. Everlane's privacy policy does not name Attentive or Pinterest, and only mentions TikTok Analytics in passing. I have drafted an erasure demand to Everlane (support@everlane.com) asking them to erase the shared data; it is waiting for your approval. My advice: do not sign up to everlane.com with your real email until they fix this. I will re-test in 30 days.",
+ "model": "kimi-k3",
+ "room": {
+  "kind": "sprite",
+  "name": "twins-room"
+ }
+}

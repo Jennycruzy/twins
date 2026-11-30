@@ -1,0 +1,218 @@
+[
+ {
+  "name": "_shopify_essential",
+  "domain": "everlane.com"
+ },
+ {
+  "name": "_shopify_essential",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "_shopify_analytics",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "_shopify_marketing",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "localization",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "cart_currency",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "_shopify_cmp",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ig-location",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "ig-id",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ig-fv",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ig-pv",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ig-vars",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_shop_app_essential",
+  "domain": ".shop.app"
+ },
+ {
+  "name": "xnpe_644cd5a2-a3b9-11f0-a40d-fa0f948253b4",
+  "domain": "us3-api.eng.bloomreach.com"
+ },
+ {
+  "name": "__attn_eat_id",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "shopify_client_id",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "2c.cId",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "cart",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "__exponea_etc__",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_cs_c",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "GlobalE_Analytics",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".tangoo.it"
+ },
+ {
+  "name": "forterToken",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__apex_test__",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__kla_id",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "_fbp",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "shd_s",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_shd_y",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "osid",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__exponea_time2__",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_cs_id",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__uidcei",
+  "domain": ".aggle.net"
+ },
+ {
+  "name": "_gcl_au",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_ga",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_ga_WF5LJ1CEFC",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "forterToken",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "vv_session_id",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "vv_visitor_id",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "builderSessionId",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "_br_uid_2",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "builderSessionId",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ConstructorioID_client_id",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ConstructorioID_session_id",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "ConstructorioID_session",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__cf_bm",
+  "domain": ".www.everlane.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv6.mmapiws.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "__mmapiwsid",
+  "domain": "d-ipv4.mmapiws.com"
+ },
+ {
+  "name": "test",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "__attn_shp_cid",
+  "domain": "www.everlane.com"
+ },
+ {
+  "name": "OptanonAlertBoxClosed",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "OptanonConsent",
+  "domain": ".everlane.com"
+ },
+ {
+  "name": "_cs_s",
+  "domain": ".everlane.com"
+ }
+]

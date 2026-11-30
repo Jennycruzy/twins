@@ -57,7 +57,7 @@ if (cmd === 'verify' || cmd === 'board') {
     '',
     `Every row is recomputed by \`npx twins verify\` from \`evidence/\`. ${board.safe} shops were clean; ${board.notRun} could not be tested (bot checks or no sign-up box) and are shown as such on the Leak Board.`,
     '',
-    `How the shops were chosen: the shop lists are in \`shops/\` (58 US direct-to-consumer brands, 39 UK and EU shops). The agent's own sweep took the US list in order (Away to Gorjana). Allbirds, Everlane, Marine Layer, Taylor Stitch and Ritual were added by hand because an earlier scripted test of both lists caught them passing the email on; their verdicts here come only from the agent's own fresh visits.`,
+    `How the shops were chosen: the shop lists are in \`shops/\` (58 US direct-to-consumer brands, 39 UK and EU shops). The agent's own sweep took the US list in order (Away to Gorjana). Allbirds, Everlane, Marine Layer, Taylor Stitch, Ritual, Knix and Chubbies were added by hand because an earlier scripted test of both lists caught them passing the email on; their verdicts here come only from the agent's own fresh visits.`,
     '<!-- /RESULTS -->',
   ];
   const { family } = await import('../src/home/family.ts');

@@ -152,7 +152,7 @@ async function body(req: IncomingMessage): Promise<any> {
   return Object.fromEntries(new URLSearchParams(t));
 }
 
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.jsonl': 'text/plain; charset=utf-8' };
+const TYPES: Record<string, string> = { '.mp4': 'video/mp4', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.jsonl': 'text/plain; charset=utf-8' };
 
 function file(res: ServerResponse, p: string) {
   if (!existsSync(p) || !statSync(p).isFile()) {
