@@ -208,6 +208,6 @@ cd twins && npm ci && npx twins verify
 
 ## Tests
 
-`npm test` (38 tests): needles and hashes, role table, CNAME unmask, self-check, the page-loaded rule, the sealed recorder head, letters and who may receive them, the obituary against the raw captures, model-call retries and keeping a verdict when a run dies, the clock and lookup endpoints, the warden allowlist, the CLI, and the full agent loop on local test shops (a leaky shop and a clean control), plus a tamper test, mail tied to the right shop, Box filing with a tampered Box copy caught, and the spending limit.
+`npx playwright-core install chromium-headless-shell && npm test` (38 tests; the first command fetches the headless browser the room tests drive): needles and hashes, role table, CNAME unmask, self-check, the page-loaded rule, the sealed recorder head, letters and who may receive them, the obituary against the raw captures, model-call retries and keeping a verdict when a run dies, the clock and lookup endpoints, the warden allowlist, the CLI, and the full agent loop on local test shops (a leaky shop and a clean control), plus a tamper test, mail tied to the right shop, Box filing with a tampered Box copy caught, and the spending limit.
 
 Built during Fly.io Hacksgiving 2026. MIT licence.
