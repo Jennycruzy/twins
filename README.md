@@ -2,7 +2,7 @@
 
 **Mira dies so your email doesn't.**
 
-**[▶ Watch the film (3:08)](https://twins-home-b65di.sprites.app/twins-demo.mp4)** · **[Watch her die in one minute](https://twins-home-b65di.sprites.app)** · **[Ask before you sign up](https://twins-home-b65di.sprites.app/ask)** · **[The graveyard](https://twins-home-b65di.sprites.app/board)**
+**[▶ Watch the film (2:59)](https://twins-home-b65di.sprites.app/twins-demo.mp4)** · **[Watch her die in one minute](https://twins-home-b65di.sprites.app)** · **[Ask before you sign up](https://twins-home-b65di.sprites.app/ask)** · **[The graveyard](https://twins-home-b65di.sprites.app/board)**
 
 <a href="https://twins-home-b65di.sprites.app"><img src="docs/landing.jpg" alt="The TWINS home page: Mira dies so your email doesn't, next to the gravestone of Mira #20, who died at allbirds.com" width="860"></a>
 
@@ -14,7 +14,7 @@ When a shop hands her email to Meta after she said no, **she dies.** She gets a 
 
 ## Judges, start here (about a minute each)
 
-1. **Watch the film.** [3:08: a live run start to finish, and real commands on our Fly Sprites](https://twins-home-b65di.sprites.app/twins-demo.mp4).
+1. **Watch the film.** [2:59: a live run start to finish, and real commands on our Fly Sprites](https://twins-home-b65di.sprites.app/twins-demo.mp4).
 2. **Watch her die.** Open [the site](https://twins-home-b65di.sprites.app) and press **Watch her die · 1 min**: the real Allbirds visit replayed from its own evidence (her screen, each request at the moment it left, the lock, her gravestone), told by Mira.
 3. **Ask before you sign up.** Type a shop into [Ask](https://twins-home-b65di.sprites.app/ask), say `everlane.com` or `harrys.com`. The answer is instant, with her address to use there instead of yours. There is a one-click bookmarklet for any shop page.
 4. **Send a sister.** In the [Twin Room](https://twins-home-b65di.sprites.app/room), paste a shop no sister has visited and watch every step live (about ten minutes). Or email `twins@agentmail.to` with "check <shop>".
